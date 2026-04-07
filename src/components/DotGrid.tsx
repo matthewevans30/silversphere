@@ -11,8 +11,10 @@ const GRID_BASE_OPACITY = 0.2;
 const SPHERE_RADIUS_CSS = 180;
 const SPHERE_DOT_RADIUS = 1;
 const SPHERE_ROTATION_SPEED = 0.15;
-const PANEL_SUBDIVISION = 3;  // triangle panel size: 2=large, 3=medium, 4=small
-const EDGE_SAMPLES = 5;       // dots along each triangle edge (between corners)
+const SPHERE_ROTATION_SPEED_X = 0.075; // slow tilt on X axis
+const PANEL_SUBDIVISION = 0; // triangle panel size: 0=max (20 faces), 1=80, 2=320...
+const EDGE_SAMPLES = 21; // dots along each triangle edge (between corners)
+const PANEL_GAP = 3; // empty rows to skip near each edge (larger = more space between panels)
 
 // Cursor config
 const CURSOR_LIGHT_RADIUS = 100;
@@ -32,9 +34,18 @@ function generateGeodesic(subdivisions: number): {
 } {
   const t = (1 + Math.sqrt(5)) / 2;
   const baseVerts: [number, number, number][] = [
-    [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0],
-    [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
-    [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1],
+    [-1, t, 0],
+    [1, t, 0],
+    [-1, -t, 0],
+    [1, -t, 0],
+    [0, -1, t],
+    [0, 1, t],
+    [0, -1, -t],
+    [0, 1, -t],
+    [t, 0, -1],
+    [t, 0, 1],
+    [-t, 0, -1],
+    [-t, 0, 1],
   ];
 
   const normalize = (v: [number, number, number]): [number, number, number] => {
@@ -44,10 +55,26 @@ function generateGeodesic(subdivisions: number): {
 
   let vertices = baseVerts.map(normalize);
   let triangles: [number, number, number][] = [
-    [0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],
-    [1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],
-    [3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],
-    [4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1],
+    [0, 11, 5],
+    [0, 5, 1],
+    [0, 1, 7],
+    [0, 7, 10],
+    [0, 10, 11],
+    [1, 5, 9],
+    [5, 11, 4],
+    [11, 10, 2],
+    [10, 7, 6],
+    [7, 1, 8],
+    [3, 9, 4],
+    [3, 4, 2],
+    [3, 2, 6],
+    [3, 6, 8],
+    [3, 8, 9],
+    [4, 9, 5],
+    [2, 4, 11],
+    [6, 2, 10],
+    [8, 6, 7],
+    [9, 8, 1],
   ];
 
   for (let s = 0; s < subdivisions; s++) {
@@ -67,7 +94,9 @@ function generateGeodesic(subdivisions: number): {
       return idx;
     };
     for (const [a, b, c] of triangles) {
-      const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a);
+      const ab = mid(a, b),
+        bc = mid(b, c),
+        ca = mid(c, a);
       next.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]);
     }
     triangles = next;
@@ -76,7 +105,7 @@ function generateGeodesic(subdivisions: number): {
   return { vertices, triangles };
 }
 
-// Sample dots along triangle edges only (gaps in interiors = panel cutout look)
+// Sample dots inside triangle interiors only (edges empty = inverted panel look)
 function generatePanelPoints(
   subdivisions: number,
   edgeSamples: number
@@ -86,7 +115,6 @@ function generatePanelPoints(
   const points: [number, number, number][] = [];
 
   const addPoint = (p: [number, number, number]) => {
-    // Deduplicate by rounding to 4 decimal places
     const key = `${p[0].toFixed(4)},${p[1].toFixed(4)},${p[2].toFixed(4)}`;
     if (seen.has(key)) return;
     seen.add(key);
@@ -98,19 +126,27 @@ function generatePanelPoints(
     return [v[0] / len, v[1] / len, v[2] / len];
   };
 
-  const steps = edgeSamples + 1; // total divisions including endpoints
+  const N = edgeSamples + 1;
 
   for (const [ai, bi, ci] of triangles) {
-    const a = vertices[ai], b = vertices[bi], c = vertices[ci];
-    // Sample each of the 3 edges
-    for (let i = 0; i <= steps; i++) {
-      const t = i / steps;
-      // AB edge
-      addPoint(normalize([(a[0]*(1-t)+b[0]*t), (a[1]*(1-t)+b[1]*t), (a[2]*(1-t)+b[2]*t)]));
-      // BC edge
-      addPoint(normalize([(b[0]*(1-t)+c[0]*t), (b[1]*(1-t)+c[1]*t), (b[2]*(1-t)+c[2]*t)]));
-      // CA edge
-      addPoint(normalize([(c[0]*(1-t)+a[0]*t), (c[1]*(1-t)+a[1]*t), (c[2]*(1-t)+a[2]*t)]));
+    const a = vertices[ai],
+      b = vertices[bi],
+      c = vertices[ci];
+    // Barycentric grid — i, j, k are barycentric steps where i+j <= N
+    // Strictly interior: i > 0, j > 0, k = N-i-j > 0
+    for (let i = PANEL_GAP; i < N - PANEL_GAP + 1; i++) {
+      for (let j = PANEL_GAP; j < N - i - PANEL_GAP + 1; j++) {
+        const u = i / N,
+          v = j / N,
+          w = 1 - u - v;
+        addPoint(
+          normalize([
+            a[0] * u + b[0] * v + c[0] * w,
+            a[1] * u + b[1] * v + c[1] * w,
+            a[2] * u + b[2] * v + c[2] * w,
+          ])
+        );
+      }
     }
   }
 
@@ -164,6 +200,9 @@ export default function DotGrid() {
     const angleY = time * 0.001 * SPHERE_ROTATION_SPEED;
     const cosY = Math.cos(angleY);
     const sinY = Math.sin(angleY);
+    const angleX = time * 0.001 * SPHERE_ROTATION_SPEED_X;
+    const cosX = Math.cos(angleX);
+    const sinX = Math.sin(angleX);
 
     // Assembly animation progress
     const assembleStart = assembleStartRef.current;
@@ -272,9 +311,14 @@ export default function DotGrid() {
       }
 
       // Rotate
-      let x1 = px * cosY + pz * sinY;
-      let y1 = py;
-      let z1 = -px * sinY + pz * cosY;
+      // Rotate Y
+      const rx = px * cosY + pz * sinY;
+      const ry = py;
+      const rz = -px * sinY + pz * cosY;
+      // Rotate X
+      let x1 = rx;
+      let y1 = ry * cosX - rz * sinX;
+      let z1 = ry * sinX + rz * cosX;
 
       // Cursor warp
       const preScale = perspective / (perspective + z1);
