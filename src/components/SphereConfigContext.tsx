@@ -35,14 +35,14 @@ export const defaultConfig: SphereConfig = {
   rotationSpeedY: 0.15,
   rotationSpeedX: 0.075,
   panelSubdivision: 0,
-  edgeSamples: 12,
-  panelGap: 0.14,
+  edgeSamples: 13,
+  panelGap: 2,
   cursorLightRadius: 100,
   gridPullStrength: 0.15,
   warpRadius: 120,
   warpStrength: 0.35,
-  glowScale: 1.3,
-  glowOpacity: 0.18,
+  glowScale: 1.2,
+  glowOpacity: 0.16,
 };
 
 type SphereConfigContextType = {
