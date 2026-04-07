@@ -35,8 +35,8 @@ export const defaultConfig: SphereConfig = {
   rotationSpeedY: 0.15,
   rotationSpeedX: 0.075,
   panelSubdivision: 0,
-  edgeSamples: 21,
-  panelGap: 3,
+  edgeSamples: 12,
+  panelGap: 0.14,
   cursorLightRadius: 100,
   gridPullStrength: 0.15,
   warpRadius: 120,
@@ -55,7 +55,11 @@ const SphereConfigContext = createContext<SphereConfigContextType>({
   setConfig: () => {},
 });
 
-export function SphereConfigProvider({ children }: { children: React.ReactNode }) {
+export function SphereConfigProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [config, setConfigState] = useState<SphereConfig>(defaultConfig);
   const setConfig = (patch: Partial<SphereConfig>) =>
     setConfigState((prev) => ({ ...prev, ...patch }));

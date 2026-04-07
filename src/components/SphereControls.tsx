@@ -34,7 +34,7 @@ const CONTROLS: { group: string; items: SliderProps[] }[] = [
     items: [
       { label: "Subdivision", k: "panelSubdivision", min: 0, max: 4, step: 1 },
       { label: "Edge Samples", k: "edgeSamples", min: 4, max: 40, step: 1 },
-      { label: "Gap", k: "panelGap", min: 0, max: 10, step: 1 },
+      { label: "Gap", k: "panelGap", min: 0, max: 0.45, step: 0.01 },
     ],
   },
   {
@@ -60,8 +60,11 @@ function estimateDotCount(sub: number, samples: number, gap: number): number {
   const faces = 20 * Math.pow(4, sub);
   const N = samples + 1;
   let count = 0;
-  for (let i = gap; i < N - gap + 1; i++) {
-    for (let j = gap; j < N - i - gap + 1; j++) count++;
+  for (let i = 1; i < N; i++) {
+    for (let j = 1; j < N - i; j++) {
+      const u = i / N, v = j / N, w = 1 - u - v;
+      if (u >= gap && v >= gap && w >= gap) count++;
+    }
   }
   return faces * count;
 }

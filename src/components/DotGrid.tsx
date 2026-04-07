@@ -82,9 +82,12 @@ function generatePanelPoints(
 
   for (const [ai, bi, ci] of triangles) {
     const a = vertices[ai], b = vertices[bi], c = vertices[ci];
-    for (let i = panelGap; i < N - panelGap + 1; i++) {
-      for (let j = panelGap; j < N - i - panelGap + 1; j++) {
+    // panelGap is now a fractional barycentric threshold (0–0.4)
+    // a point is interior if all three barycentric coords exceed the threshold
+    for (let i = 1; i < N; i++) {
+      for (let j = 1; j < N - i; j++) {
         const u = i / N, v = j / N, w = 1 - u - v;
+        if (u < panelGap || v < panelGap || w < panelGap) continue;
         addPoint(normalize([
           a[0] * u + b[0] * v + c[0] * w,
           a[1] * u + b[1] * v + c[1] * w,
