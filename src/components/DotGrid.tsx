@@ -3,9 +3,9 @@
 import { useRef, useEffect, useCallback, useMemo } from "react";
 import { useSphereConfig } from "@/components/SphereConfigContext";
 
-const ASSEMBLE_DURATION = 2000;
-const ASSEMBLE_STAGGER = 800;
-const ASSEMBLE_KEY = "m";
+const ASSEMBLE_DURATION = 2200;
+const ASSEMBLE_STAGGER  = 900;
+const GRID_SWEEP_DURATION = 1600; // ms for grid dots to sweep left→right
 
 function generateGeodesic(subdivisions: number): {
   vertices: [number, number, number][];
@@ -110,6 +110,7 @@ export default function DotGrid() {
   const mouse = useRef({ x: -9999, y: -9999 });
   const animRef = useRef<number>(0);
   const assembleStartRef = useRef<number>(-1);
+  const sweepStartRef = useRef<number>(-1);
 
   const points = useMemo(
     () => generatePanelPoints(config.panelSubdivision, config.edgeSamples, config.panelGap),
@@ -174,6 +175,10 @@ export default function DotGrid() {
       ? time - assembleStart
       : ASSEMBLE_DURATION + ASSEMBLE_STAGGER;
 
+    // Grid sweep progress (left → right)
+    const sweepElapsed = sweepStartRef.current >= 0 ? time - sweepStartRef.current : GRID_SWEEP_DURATION;
+    const sweepProgress = Math.min(1, sweepElapsed / GRID_SWEEP_DURATION); // 0→1
+
     const sphereScreenR = radius * (perspective / (perspective - 1));
 
     // Grid dots
@@ -185,11 +190,19 @@ export default function DotGrid() {
         const baseX = col * cfg.dotSpacing * dpr;
         const baseY = row * cfg.dotSpacing * dpr;
 
+        // Left-to-right sweep: each dot fades in as the sweep front passes it
+        const dotXRatio = baseX / w;
+        // soft leading edge — dot starts fading in when front is 0.12 ahead of it
+        const edgeWidth = 0.15;
+        const sweepT = Math.max(0, Math.min(1, (sweepProgress - dotXRatio + edgeWidth) / edgeWidth));
+        const sweepOpacity = easeOutCubic(sweepT);
+        if (sweepOpacity <= 0) continue;
+
         const dxS = baseX - sphereCX;
         const dyS = baseY - sphereCY;
         const distToSphere = Math.sqrt(dxS * dxS + dyS * dyS);
 
-        let opacity = cfg.gridBaseOpacity;
+        let opacity = cfg.gridBaseOpacity * sweepOpacity;
 
         if (distToSphere < sphereScreenR) {
           const fadeZone = radius * 0.3;
@@ -211,7 +224,7 @@ export default function DotGrid() {
           const ct = 1 - cdist / cursorRadius;
           drawX += cdx * ct * cfg.gridPullStrength;
           drawY += cdy * ct * cfg.gridPullStrength;
-          opacity = Math.max(opacity, cfg.gridBaseOpacity + ct * 0.4);
+          opacity = Math.max(opacity, cfg.gridBaseOpacity * sweepOpacity + ct * 0.4);
         }
 
         ctx.beginPath();
@@ -326,22 +339,23 @@ export default function DotGrid() {
       mouse.current.y = e.clientY - rect.top;
     };
     const onLeave = () => { mouse.current.x = -9999; mouse.current.y = -9999; };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === ASSEMBLE_KEY) assembleStartRef.current = performance.now();
-    };
 
     resize();
+
+    // Auto-trigger both animations on mount
+    const t = performance.now();
+    sweepStartRef.current   = t;
+    assembleStartRef.current = t;
+
     window.addEventListener("resize", resize);
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseleave", onLeave);
-    window.addEventListener("keydown", onKey);
     animRef.current = requestAnimationFrame(draw);
 
     return () => {
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseleave", onLeave);
-      window.removeEventListener("keydown", onKey);
       cancelAnimationFrame(animRef.current);
     };
   }, [draw]);

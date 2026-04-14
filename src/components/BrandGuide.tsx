@@ -28,9 +28,14 @@ const gradients = [
     usage: "Hero headline, system label — simple two-stop silver. Applied via .metal-text with drop-shadow filter.",
   },
   {
-    name: "Button Fill",
-    css: "linear-gradient(to bottom, #F8F8F8, #849495)",
-    usage: "CTA buttons, consultation — matches the chrome palette",
+    name: "Halftone — Warm / Cyan (default)",
+    css: "linear-gradient(135deg, #e87040 0%, #8a5060 33%, #1a6878 66%, #00f0ff 100%)",
+    usage: "Hero background halftone dot grid. 4-stop gradient projected along a 135° axis across the canvas.",
+  },
+  {
+    name: "Hero Text Veil",
+    css: "radial-gradient(ellipse 55% 70% at 22% 50%, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.28) 55%, transparent 100%)",
+    usage: "Dark radial overlay behind hero text to lift it off the halftone pattern. Centered on left 22% of viewport.",
   },
 ];
 
@@ -68,27 +73,27 @@ const effects = [
   {
     name: "Metal Text",
     class: ".metal-text",
-    description: "5-stop gradient clipped to text. Simulates brushed metal with overhead highlight and dark base. Applied to hero h1 and system label.",
+    description: "Gradient clipped to text (180deg, #e8e8e8→#959595). Simulates brushed metal with overhead highlight and dark base. Applied to hero h1 and system label.",
   },
   {
-    name: "Geodesic Dot Sphere",
-    class: "<DotGrid />",
-    description: "Canvas 2D. Icosahedron-subdivided sphere rendered as filled triangle panels with empty edge gaps. Depth-based opacity/size, cursor warp, cursor flashlight, assembly animation (press M).",
+    name: "Colored Halftone + Sphere",
+    class: "<DotGridColor />",
+    description: "Single canvas pass. Colored halftone dot grid with 4-stop gradient, rectangular Lp-norm falloff, and cursor morph (dots pull toward mouse). Geodesic sphere assembles on top right at 78% viewport width — depth-shaded gray dots, cursor warp. Fully configurable via on-page panel (Edit Dots).",
   },
   {
-    name: "Background Dot Grid",
-    class: "<DotGrid />",
-    description: "Same canvas pass as sphere. Dots fade out inside sphere bounding area. Cursor pulls nearby dots toward it. Fades toward bottom of viewport.",
+    name: "Page Load Animation Sequence",
+    class: "Hero / DotGridColor",
+    description: "Three-phase entrance: (1) halftone dots sweep left→right with easeOutExpo over ~1.8s, (2) hero text stagger-fades up once sweep completes (0.15s → 0.8s delays), (3) sphere assembles from scattered positions after text animations finish (~1.6s after text start).",
+  },
+  {
+    name: "Nav Entrance",
+    class: ".animate-fade-down",
+    description: "Navbar drops in from above on page load. 0.6s cubic-bezier ease.",
   },
   {
     name: "HUD Brackets",
     class: ".hud-bracket-{tl,tr,bl,br}",
     description: "Corner accent lines in primary-container cyan. Used for framing UI elements in a technical/industrial style.",
-  },
-  {
-    name: "Light Overlay",
-    class: "bg-light.webp",
-    description: "Atmospheric light burst image that fades in on Consultation button hover via LightContext. Masked to fade from bottom.",
   },
 ];
 
@@ -103,7 +108,7 @@ const principles = [
   },
   {
     title: "Depth through motion",
-    body: "The sphere's 3D presence comes from depth-shading (back dots near-invisible, front dots full brightness) and perspective projection — not shadows or glows alone.",
+    body: "The hero entrance is a sequence, not a splash: halftone rushes in, then text, then the sphere assembles. Each layer earns its reveal. The sphere's depth comes from shading and perspective projection — not shadows or glows.",
   },
   {
     title: "Sparse > dense",
@@ -225,11 +230,11 @@ export default function BrandGuide() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-[#444] text-sm">
             <div>
               <div className="text-[#666] font-medium mb-1">Buttons</div>
-              <p>Primary: white pill, black text, rounded-full. Secondary: text link with → arrow. No outlined buttons with full border on dark bg — too heavy.</p>
+              <p>Primary (hero): white pill, black text, rounded-full. Hover: inset blue tint glow from bottom. Nav CTA: dark pill (#111), white border, hover: full white outer glow (0 0 28px rgba(255,255,255,0.08)). Secondary: text link with → arrow.</p>
             </div>
             <div>
               <div className="text-[#666] font-medium mb-1">Navigation</div>
-              <p>Uppercase, tracked out (tracking-[0.2em]), Space Grotesk. Active state: cyan underline. Inactive: outline gray, hover to near-white.</p>
+              <p>Links: Home, Services, Projects, Events. Uppercase, tracking-[0.2em], Space Grotesk. Hover: near-white with subtle white text-shadow glow. CTA: "Contact Us" → #contact.</p>
             </div>
             <div>
               <div className="text-[#666] font-medium mb-1">System Labels</div>
@@ -237,7 +242,7 @@ export default function BrandGuide() {
             </div>
             <div>
               <div className="text-[#666] font-medium mb-1">Backgrounds</div>
-              <p>Hero: pure black. Rest of site: #131313 (surface token). Never use white or light backgrounds — the brand lives in the dark.</p>
+              <p>Hero: pure black with colored halftone canvas overlay (warm→cyan default palette). Rest of site: #131313. Dark radial veil behind hero text. Never use white or light backgrounds.</p>
             </div>
           </div>
         </section>

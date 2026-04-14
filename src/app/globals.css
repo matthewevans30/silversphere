@@ -90,6 +90,103 @@ body {
     14px 14px 20px rgba(0, 0, 0, 0.5);
 }
 
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-down {
+  opacity: 0;
+  animation: fadeDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  opacity: 0;
+  animation: fadeIn 1.2s ease forwards;
+}
+
+/* ── Nav CTA button ──────────────────────────────────────────────────────────── */
+.nav-cta {
+  color: #ffffff;
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 1px 3px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    transform 0.1s ease;
+}
+
+.nav-cta:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 12px rgba(255, 255, 255, 0.15),
+    0 0 28px rgba(255, 255, 255, 0.08);
+}
+
+/* ── Nav link hover glow ─────────────────────────────────────────────────────── */
+.nav-link-glow {
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+.nav-link-glow:hover {
+  color: #f8f8f8;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.3),
+    0 0 24px rgba(255, 255, 255, 0.1);
+}
+
+/* ── Hero primary button glow ────────────────────────────────────────────────── */
+.hero-btn-primary {
+  transition: background 0.2s ease, box-shadow 0.25s ease, transform 0.1s ease;
+}
+.hero-btn-primary:hover {
+  background: #efefef;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15),
+    inset 0 -6px 14px -4px rgba(30, 90, 255, 0.45),
+    inset 0 -2px 6px -2px rgba(60, 130, 255, 0.3),
+    0 4px 20px rgba(255, 255, 255, 0.12);
+}
+
+/* ── Hero secondary link glow ────────────────────────────────────────────────── */
+.hero-btn-secondary {
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+.hero-btn-secondary:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.25),
+    0 0 20px rgba(255, 255, 255, 0.1);
+}
+
 .hud-bracket-tl {
   border-top: 1px solid #00f0ff;
   border-left: 1px solid #00f0ff;
