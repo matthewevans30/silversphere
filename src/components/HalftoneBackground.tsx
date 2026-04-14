@@ -30,7 +30,7 @@ const DEFAULTS: HalftoneCfg = {
   gridSpacing: 26,
   dotMaxSize: 0.44,
   dotMinSize: 0,
-  falloffExponent: 0.3,
+  falloffExponent: 0.6,
   centerDeadzone: 0.0,
   falloffAngle: 0,
   falloffShape: 7,
