@@ -390,7 +390,7 @@ function render(
       dotOpacity = Math.min(1, dotOpacity * sweepMask + cursorBrighten);
       // Y-position fade — dots disappear toward bottom of canvas
       const yRatio = py / h;
-      if (yRatio > 0.45) dotOpacity *= 1 - (yRatio - 0.45) / 0.55;
+      if (yRatio > 0.6) dotOpacity *= 1 - (yRatio - 0.6) / 0.25;
       if (dotOpacity < 0.01) continue;
 
       const dx = px - cx,

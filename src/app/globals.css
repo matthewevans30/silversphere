@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-surface: #131313;
-  --color-surface-dim: #131313;
+  --color-surface: #0c0c0c;
+  --color-surface-dim: #0c0c0c;
   --color-surface-bright: #3a3939;
   --color-surface-container: #201f1f;
   --color-surface-container-high: #2a2a2a;
@@ -50,8 +50,8 @@ body {
 }
 
 ::selection {
-  background: #00f0ff;
-  color: #006970;
+  background: rgba(200, 200, 200, 0.25);
+  color: #e5e2e1;
 }
 
 .metal-text {
@@ -150,8 +150,7 @@ body {
 .nav-cta:hover {
   border-color: rgba(255, 255, 255, 0.18);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 0 12px rgba(255, 255, 255, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 12px rgba(255, 255, 255, 0.15),
     0 0 28px rgba(255, 255, 255, 0.08);
 }
 
