@@ -35,8 +35,8 @@ const D: CubeCfg = {
   light1Dist: 1.6,
   light2Dist: 1.6,
   lightRadius: 2.2,
-  warpRadius: 150,
-  warpStrength: 0.4,
+  warpRadius: 80,
+  warpStrength: 0.15,
 };
 
 // ── Generate cube face points ────────────────────────────────────────────────
@@ -200,7 +200,8 @@ export default function DotCube({
     // Rotation kick — accumulates into persistent offset
     if (rippleActive) {
       const dt = time - lastKickTimeRef.current;
-      if (dt > 0 && dt < 100) { // guard against first frame / big jumps
+      if (dt > 0 && dt < 100) {
+        // guard against first frame / big jumps
         const kt = 1 - pulseElapsed / rippleDuration;
         const eased = kt * kt;
         rotOffsetRef.current.y += kickRef.current.dy * eased * dt * 0.001;

@@ -4,6 +4,8 @@ import { useRef, useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 
 const DotCube = dynamic(() => import("@/components/DotCube"), { ssr: false });
+const HalftoneBg = dynamic(() => import("@/components/HalftoneBg"), { ssr: false });
+
 
 const services = [
   {
@@ -42,8 +44,21 @@ export default function WhatWeDo() {
   }, []);
 
   return (
-    <section ref={ref} id="what-we-do" className="relative z-10 bg-surface px-6 md:px-12 py-24">
-      <div className="max-w-7xl mx-auto">
+    <section ref={ref} id="what-we-do" className="relative z-10 bg-surface px-6 md:px-12 py-24 overflow-hidden">
+      {/* Colored halftone background — flipped so cyan is on left */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <HalftoneBg
+          colorA="#3b494b"
+          colorB="#00363a"
+          colorC="#007668"
+          colorD="#00f0ff"
+          colorAngle={135}
+          opacity={0.25}
+          dotMax={0.25}
+        />
+      </div>
+
+      <div className="relative max-w-7xl mx-auto">
         {/* Header — full width, own row */}
         <div className="mb-16 text-center">
           <span
@@ -84,14 +99,16 @@ export default function WhatWeDo() {
           >
             {services.map((s, i) => {
               const isHovered = hovered === i;
+              const accent = "#007668";
               return (
                 <div
                   key={s.title}
                   onMouseEnter={() => setHovered(i)}
                   onMouseLeave={() => setHovered(null)}
-                  className={`cursor-default border-t border-white/5 transition-colors duration-300 ${
-                    isHovered ? "bg-surface-container" : ""
-                  }`}
+                  className="cursor-default border-t border-white/5 transition-all duration-300"
+                  style={{
+                    backgroundColor: isHovered ? "rgba(40,40,40,0.85)" : "transparent",
+                  }}
                 >
                   <div className="flex gap-4 py-6 px-5">
                     <div className="flex-1">
@@ -103,16 +120,16 @@ export default function WhatWeDo() {
                       </p>
                       <a
                         href={s.link}
-                        className="inline-flex items-center gap-1 mt-3 text-[#666] text-sm font-light hover:text-[#a0e8da] transition-colors"
+                        className="inline-flex items-center gap-1 mt-3 text-sm font-light transition-colors"
+                        style={{ color: isHovered ? accent : "#666" }}
                       >
                         Learn more <span aria-hidden>→</span>
                       </a>
                     </div>
                     {/* Accent bar — right side */}
                     <div
-                      className={`w-0.5 self-stretch shrink-0 transition-colors duration-300 ${
-                        isHovered ? "bg-[#007668]" : "bg-transparent"
-                      }`}
+                      className="w-0.5 self-stretch shrink-0 transition-colors duration-300"
+                      style={{ backgroundColor: isHovered ? accent : "transparent" }}
                     />
                   </div>
                 </div>
