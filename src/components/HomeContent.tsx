@@ -54,9 +54,9 @@ export default function HomeContent() {
 
           <Hero textReady={textReady} />
           <PartnerBanner />
-          <WhatWeDo />
         </div>
 
+        <WhatWeDo />
         <Pillars />
         <BottomCTA />
       </main>
