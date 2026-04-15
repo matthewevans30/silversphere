@@ -36,7 +36,7 @@ export default function PartnerBanner() {
   return (
     <section
       ref={ref}
-      className="relative z-10 py-16 md:py-20 bg-black border-t border-white/[0.06]"
+      className="relative z-10 py-8 md:py-12 border-t border-white/[0.06]"
     >
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <p
@@ -59,7 +59,7 @@ export default function PartnerBanner() {
                 transitionDelay: visible ? `${i * 150}ms` : "0ms",
               }}
               onMouseEnter={(e) =>
-                (e.currentTarget.style.filter = "brightness(0) invert(1) opacity(0.9)")
+                (e.currentTarget.style.filter = "opacity(0.9)")
               }
               onMouseLeave={(e) =>
                 (e.currentTarget.style.filter =

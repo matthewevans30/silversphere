@@ -2,6 +2,8 @@
 
 import { useRef, useState, useEffect } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
+import heroBg from "@/assets/e30b77a5-3bcb-4ded-8f93-776add6d8420.jpg";
 
 const DotCube = dynamic(() => import("@/components/DotCube"), { ssr: false });
 
@@ -47,9 +49,16 @@ export default function WhatWeDo() {
     <section
       ref={ref}
       id="what-we-do"
-      className="relative z-10 bg-surface px-6 md:px-12 py-24"
+      className="relative z-10 bg-surface px-6 md:px-12 py-24 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
+      <Image
+        src={heroBg}
+        alt=""
+        fill
+        className="object-cover opacity-10 pointer-events-none z-0"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto">
         {/* Header — centered */}
         <div className="mb-16 text-center">
           <span
@@ -57,7 +66,7 @@ export default function WhatWeDo() {
               visible ? "animate-fade-up" : "opacity-0"
             } block font-mono text-[10px] tracking-widest uppercase text-[#444]`}
           >
-            Services
+            Our Services
           </span>
           <h2
             className={`${
@@ -97,9 +106,7 @@ export default function WhatWeDo() {
 
           {/* Right — unified service block */}
           <div
-            className={`${
-              visible ? "animate-fade-up" : "opacity-0"
-            } relative`}
+            className={`${visible ? "animate-fade-up" : "opacity-0"} relative self-center`}
             style={{ animationDelay: visible ? "0.35s" : undefined }}
           >
             {/* Shared container */}

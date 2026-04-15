@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import bgHero from "@/assets/e30b77a5-3bcb-4ded-8f93-776add6d8420.jpg";
 
 const bullets = [
   "How small businesses are already using AI to save 5–10 hours a week",
@@ -18,23 +20,45 @@ export default function EventsPage() {
   return (
     <>
       <Navbar />
-      <main className="bg-surface min-h-screen pt-28">
-        <div className="max-w-4xl mx-auto px-6 md:px-12 pb-24">
-          {/* Page header */}
-          <span className="font-mono text-[10px] tracking-widest uppercase text-[#444]">
-            Events
-          </span>
-          <h1 className="font-headline font-black tracking-tighter uppercase metal-text text-5xl md:text-6xl mt-4 mb-4">
-            Free events in The Woodlands
-          </h1>
-          <p className="text-[#909090] font-light max-w-xl mb-16 leading-relaxed">
-            We run free events for business owners who want to learn what AI can
-            actually do for them. No hype. No sales pitch. Just practical stuff
-            you can use.
-          </p>
+      <main className="bg-black min-h-screen pt-20 relative overflow-hidden">
+        {/* Background image */}
+        <Image
+          src={bgHero}
+          alt=""
+          fill
+          className="object-cover opacity-10 pointer-events-none"
+          priority
+        />
 
-          {/* Event card */}
-          <div className="bg-surface-container border border-white/5 p-8 md:p-12 mb-16">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-24">
+          {/* Page header — centered */}
+          <div className="text-center mb-12">
+            <span className="font-mono text-[10px] tracking-widest uppercase text-[#444]">
+              Events
+            </span>
+            <h1 className="font-headline font-black tracking-tighter uppercase metal-text text-5xl md:text-6xl mt-4 mb-4">
+              Free events in The Woodlands
+            </h1>
+            <p className="text-[#909090] font-light leading-relaxed max-w-lg mx-auto">
+              We run free events for business owners who want to learn what AI can
+              actually do for them. No hype. No sales pitch. Just practical stuff
+              you can use.
+            </p>
+          </div>
+
+          {/* Event card — floating box */}
+          <div className="relative max-w-4xl mx-auto">
+            <div
+              className="relative bg-[#151515] border border-white/[0.06] p-8 md:p-12"
+              style={{
+                boxShadow: "0 4px 40px rgba(0,0,0,0.6)",
+              }}
+            >
+              {/* Corner brackets */}
+              <div className="absolute top-0 left-0 w-4 h-4 border-t border-l border-white/20" />
+              <div className="absolute top-0 right-0 w-4 h-4 border-t border-r border-white/20" />
+              <div className="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-white/20" />
+              <div className="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-white/20" />
             <span className="font-mono text-[10px] tracking-widest uppercase text-[#1a6878]">
               Upcoming
             </span>
@@ -92,10 +116,11 @@ export default function EventsPage() {
             >
               Save Your Spot →
             </a>
+            </div>
           </div>
 
           {/* More Events Coming */}
-          <div className="text-center py-16 border-t border-white/5">
+          <div className="text-center py-16 border-t border-white/5 mt-16 max-w-4xl mx-auto">
             <h3 className="font-headline font-bold metal-text text-xl mb-3">
               More Events Coming
             </h3>

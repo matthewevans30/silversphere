@@ -9,7 +9,7 @@ export default function Hero({ textReady }: { textReady: boolean }) {
       <div className="relative w-full max-w-7xl mx-auto">
         <div
           className={`${textClass} flex items-center gap-3 mb-6`}
-          style={{ animationDelay: textReady ? "0.15s" : undefined }}
+          style={{ animationDelay: textReady ? "0.1s" : undefined }}
         >
           <span className="w-12 h-px bg-[#787878]" />
           <span className="font-mono text-[10px] tracking-widest metal-text uppercase">
@@ -20,7 +20,7 @@ export default function Hero({ textReady }: { textReady: boolean }) {
         <h1
           className={`${textClass} text-5xl md:text-7xl font-black font-headline metal-text leading-[0.9] tracking-tighter uppercase mb-8 max-w-4xl`}
           style={{
-            animationDelay: textReady ? "0.35s" : undefined,
+            animationDelay: textReady ? "0.2s" : undefined,
             filter: [
               "drop-shadow(-1px 1px 0 #404040)",
               "drop-shadow(-2px 2px 0 #383838)",
@@ -32,7 +32,7 @@ export default function Hero({ textReady }: { textReady: boolean }) {
 
         <p
           className={`${textClass} text-[#909090] text-base max-w-xl font-light leading-relaxed mb-10`}
-          style={{ animationDelay: textReady ? "0.6s" : undefined }}
+          style={{ animationDelay: textReady ? "0.3s" : undefined }}
         >
           Custom AI systems built around your operations — automating workflows,
           eliminating manual overhead, and scaling with your business.
@@ -40,7 +40,7 @@ export default function Hero({ textReady }: { textReady: boolean }) {
 
         <div
           className={`${textClass} flex items-center gap-5`}
-          style={{ animationDelay: textReady ? "0.8s" : undefined }}
+          style={{ animationDelay: textReady ? "0.4s" : undefined }}
         >
           <a
             href="/contact"

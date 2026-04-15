@@ -35,17 +35,8 @@ export default function HomeContent() {
     <>
       <Navbar />
       <main>
-        {/* Canvas zone — hero + bleed into What We Do */}
+        {/* Canvas zone — hero + bleed into partner section */}
         <div className="relative bg-black">
-          {/* Background image */}
-          <Image
-            src={heroBg}
-            alt=""
-            fill
-            className="object-cover opacity-10 pointer-events-none"
-            priority
-          />
-
           {/* Halftone + sphere canvas — extends 40vh below hero */}
           <div className="absolute top-0 left-0 w-full h-[140vh] z-0 pointer-events-none overflow-hidden">
             <DotGridColor
@@ -64,25 +55,8 @@ export default function HomeContent() {
           />
 
           <Hero textReady={textReady} />
-
-          {/* Hero bottom fade to black */}
-          <div
-            className="absolute bottom-0 left-0 w-full h-[20vh] z-[22] pointer-events-none"
-            style={{
-              background: "linear-gradient(to bottom, transparent, black)",
-            }}
-          />
-
           <PartnerBanner />
         </div>
-
-        {/* Black → gray transition into services */}
-        <div
-          className="h-24 pointer-events-none"
-          style={{
-            background: "linear-gradient(to bottom, black, #131313)",
-          }}
-        />
 
         <WhatWeDo />
         <Pillars />
