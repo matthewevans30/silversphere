@@ -6,33 +6,27 @@ export default function Footer() {
       </div>
       <div className="flex gap-8">
         <a
-          className="font-mono text-[10px] uppercase tracking-widest text-outline hover:text-primary-container transition-opacity"
-          href="#"
+          className="font-mono text-[10px] uppercase tracking-widest text-outline hover:text-[#F8F8F8] transition-colors"
+          href="/#what-we-do"
         >
-          Systems
+          What We Do
         </a>
         <a
-          className="font-mono text-[10px] uppercase tracking-widest text-outline hover:text-primary-container transition-opacity"
-          href="#"
+          className="font-mono text-[10px] uppercase tracking-widest text-outline hover:text-[#F8F8F8] transition-colors"
+          href="/events"
         >
-          Protocols
+          Events
         </a>
         <a
-          className="font-mono text-[10px] uppercase tracking-widest text-outline hover:text-primary-container transition-opacity"
-          href="#"
+          className="font-mono text-[10px] uppercase tracking-widest text-outline hover:text-[#F8F8F8] transition-colors"
+          href="/contact"
         >
-          Privacy
-        </a>
-        <a
-          className="font-mono text-[10px] uppercase tracking-widest text-outline hover:text-primary-container transition-opacity"
-          href="#"
-        >
-          Terms
+          Contact
         </a>
       </div>
       <div className="text-center">
         <p className="font-mono text-[10px] uppercase tracking-widest text-outline opacity-50">
-          &copy;{new Date().getFullYear()} SILVER SPHERE TECH [DATA_REF_001]
+          &copy;{new Date().getFullYear()} SILVER SPHERE TECH
         </p>
       </div>
       {/* Ambient Glow Decor */}

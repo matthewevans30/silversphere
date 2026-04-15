@@ -1,35 +1,12 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useState } from "react";
-
-const DotGridColor = dynamic(() => import("@/components/DotGridColor"), {
-  ssr: false,
-});
-
-export default function Hero() {
-  const [textReady, setTextReady] = useState(false);
-
+export default function Hero({ textReady }: { textReady: boolean }) {
   const textClass = textReady ? "animate-fade-up" : "opacity-0";
 
   return (
-    <section className="relative min-h-screen flex items-center px-6 md:px-12 overflow-hidden bg-black">
-      {/* Colored halftone + sphere */}
-      <div className="absolute inset-0 z-2">
-        <DotGridColor onSweepComplete={() => setTextReady(true)} />
-      </div>
-
-      {/* Gradient veil behind text to lift it off the dot pattern */}
-      <div
-        className="absolute inset-0 z-3 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 55% 70% at 22% 50%, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.28) 55%, transparent 100%)",
-        }}
-      />
-
+    <section className="relative min-h-screen flex items-center px-6 md:px-12 z-[25]">
       {/* Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto">
+      <div className="relative w-full max-w-7xl mx-auto">
         <div
           className={`${textClass} flex items-center gap-3 mb-6`}
           style={{ animationDelay: textReady ? "0.15s" : undefined }}
@@ -66,16 +43,16 @@ export default function Hero() {
           style={{ animationDelay: textReady ? "0.8s" : undefined }}
         >
           <a
-            href="#solutions"
+            href="/contact"
             className="hero-btn-primary rounded-full bg-white text-black text-sm font-medium px-7 py-2.5 active:scale-95"
           >
-            Our Solutions
+            Book a Free Call
           </a>
           <a
-            href="#contact"
+            href="/events"
             className="hero-btn-secondary text-sm text-[#888] flex items-center gap-2"
           >
-            Get in Touch <span aria-hidden>→</span>
+            Join our next free event <span aria-hidden>→</span>
           </a>
         </div>
       </div>

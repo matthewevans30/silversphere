@@ -30,7 +30,7 @@ const gradients = [
   {
     name: "Halftone — Warm / Cyan (default)",
     css: "linear-gradient(135deg, #e87040 0%, #8a5060 33%, #1a6878 66%, #00f0ff 100%)",
-    usage: "Hero background halftone dot grid. 4-stop gradient projected along a 135° axis across the canvas.",
+    usage: "Hero background halftone dot grid. 4-stop gradient at 135°: #e87040 (warm orange) → #8a5060 (mauve) → #1a6878 (teal) → #00f0ff (cyan). These are the brand accent colors — used only for glows, borders, and background gradients, never as text fill.",
   },
   {
     name: "Hero Text Veil",
@@ -104,7 +104,7 @@ const principles = [
   },
   {
     title: "Metal over neon",
-    body: "Cyan (#00f0ff) is used sparingly — active nav links, HUD brackets, selection. The dominant palette is silver/gray gradients that read as premium metal.",
+    body: "All text is silver (metal-text gradient), gray, or white. The halftone accent colors — orange (#e87040), mauve (#8a5060), teal (#1a6878), cyan (#00f0ff) — are strictly for background gradients, glows, border accents, and hover highlights. Never use accent colors as text fill, button backgrounds, or card fills.",
   },
   {
     title: "Depth through motion",

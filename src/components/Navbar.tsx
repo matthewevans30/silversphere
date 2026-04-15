@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import logo from "@/assets/silversphereLogo.webp";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "Events", href: "#events" },
+  { label: "What We Do", href: "/#what-we-do" },
+  { label: "Events", href: "/events" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
@@ -16,9 +18,12 @@ export default function Navbar() {
     <nav className="animate-fade-down fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-xl border-b border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
       <div className="flex justify-between items-center px-8 h-20 max-w-screen-2xl mx-auto">
         {/* Logo */}
-        <div className="font-headline font-bold tracking-tighter text-xl bg-clip-text text-transparent bg-linear-to-b from-[#F8F8F8] to-outline">
-          SILVER SPHERE
-        </div>
+        <a href="/" className="flex items-center gap-2">
+          <Image src={logo} alt="Silver Sphere" width={44} height={44} className="opacity-90" />
+          <span className="font-headline font-bold tracking-tighter text-xl bg-clip-text text-transparent bg-linear-to-b from-[#F8F8F8] to-outline">
+            SILVER SPHERE
+          </span>
+        </a>
 
         {/* Desktop nav */}
         <div className="hidden md:flex gap-16 font-headline uppercase tracking-[0.2em] text-sm">
@@ -36,7 +41,7 @@ export default function Navbar() {
         {/* CTA */}
         <div className="hidden md:block">
           <a
-            href="#contact"
+            href="/contact"
             className="nav-cta font-headline uppercase tracking-[0.2em] text-xs px-6 py-2.5 rounded-full font-bold transition-all duration-200 active:scale-95"
           >
             Contact Us
@@ -77,7 +82,7 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="#contact"
+              href="/contact"
               className="nav-cta font-headline uppercase tracking-[0.2em] text-xs px-6 py-2.5 rounded-full font-bold w-fit mt-2"
             >
               Contact Us

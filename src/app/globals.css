@@ -203,3 +203,29 @@ body {
   border-bottom: 1px solid #00f0ff;
   border-right: 1px solid #00f0ff;
 }
+
+/* ── Form inputs ────────────────────────────────────────────────────────────── */
+.form-input {
+  background: #201f1f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: #e5e2e1;
+  font-weight: 300;
+  font-family: var(--font-body);
+  transition: border-color 0.2s ease;
+}
+.form-input:focus {
+  outline: none;
+  border-color: rgba(0, 240, 255, 0.3);
+}
+.form-input::placeholder {
+  color: #555;
+}
+select.form-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
