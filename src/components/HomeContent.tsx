@@ -41,7 +41,7 @@ export default function HomeContent() {
             <DotGridColor
               onSweepComplete={() => setTextReady(true)}
               viewportHeight={vh}
-              showControls
+
             />
           </div>
 

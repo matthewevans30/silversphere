@@ -99,7 +99,6 @@ export default function WhatWeDo() {
           >
             <DotCube
               className="w-full h-[600px]"
-              showControls
               pulse={hovered}
             />
           </div>

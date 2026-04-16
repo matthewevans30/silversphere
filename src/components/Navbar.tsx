@@ -20,7 +20,7 @@ export default function Navbar() {
         {/* Logo */}
         <a href="/" className="flex items-center gap-2">
           <Image src={logo} alt="Silver Sphere" width={44} height={44} className="opacity-90" />
-          <span className="font-headline font-bold tracking-tighter text-xl bg-clip-text text-transparent bg-linear-to-b from-[#F8F8F8] to-outline">
+          <span className="font-headline font-bold tracking-tighter text-xl text-[#F8F8F8]">
             SILVER SPHERE
           </span>
         </a>

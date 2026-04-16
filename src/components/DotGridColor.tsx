@@ -308,10 +308,13 @@ function render(
     cy = h / 2;
   const spacing = cfg.gridSpacing;
 
-  // Sphere metrics — cap Y to viewport center so sphere stays in hero area
-  const sphereCX = w * cfg.sphereX;
-  const sphereCY = Math.min(h * 0.5, viewportH * dpr * 0.5);
-  const radius = cfg.sphereR * dpr;
+  // Sphere metrics — on mobile: centered horizontally, upper third; desktop: right side
+  const isMobile = w / dpr < 768;
+  const sphereCX = isMobile ? w * 0.5 : w * cfg.sphereX;
+  const sphereCY = isMobile
+    ? viewportH * dpr * 0.3
+    : Math.min(h * 0.5, viewportH * dpr * 0.5);
+  const radius = (isMobile ? cfg.sphereR * 0.5 : cfg.sphereR) * dpr;
   const sphereScreenR = radius * (PERSPECTIVE / (PERSPECTIVE - 1));
 
   // Rotation
