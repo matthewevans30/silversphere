@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect, useCallback, useState, useMemo } from "react";
+import { createPortal } from "react-dom";
 
 // ── Halftone config ───────────────────────────────────────────────────────────
 interface Cfg {
@@ -36,8 +37,8 @@ interface Cfg {
 }
 
 const D: Cfg = {
-  gridSpacing: 26,
-  dotMaxSize: 0.3,
+  gridSpacing: 23,
+  dotMaxSize: 0.29,
   dotMinSize: 0,
   falloffExponent: 0.3,
   centerDeadzone: 0.0,
@@ -45,23 +46,23 @@ const D: Cfg = {
   falloffShape: 7,
   falloffW: 1.67,
   falloffH: 3.19,
-  colorA: "#00f0ff",
+  colorA: "#7cd6c5",
   colorB: "#007668",
   colorC: "#00363a",
-  colorD: "#3b494b",
+  colorD: "#201f1f",
   colorAngle: 135,
-  opacity: 0.66,
+  opacity: 0.48,
   jitter: 0,
-  sphereR: 180,
-  sphereDotR: 1.5,
+  sphereR: 200,
+  sphereDotR: 1.1,
   sphereX: 0.78,
-  rotY: 0.15,
-  rotX: 0.075,
-  sphereSamples: 13,
+  rotY: 0.25,
+  rotX: 0.125,
+  sphereSamples: 14,
   sphereGap: 2,
   sphereBaseOpacity: 0.03,
-  glowScale: 1.3,
-  glowOpacity: 0.14,
+  glowScale: 1.2,
+  glowOpacity: 0.06,
   light1Str: 2.55,
   light2Str: 2.55,
 };
@@ -76,8 +77,8 @@ const GRID_PULL_STR = 0.1; // how far dots pull toward cursor
 const ASSEMBLE_DURATION = 2500;
 const ASSEMBLE_STAGGER = 1000;
 const SWEEP_DURATION = 1800;
-// ms of text animation to let play before sphere assembles (max delay 0.8s + 0.7s anim)
-const TEXT_ANIM_MS = 1600;
+// ms after sweep STARTS before sphere assembly begins (overlap with sweep + text)
+const SPHERE_DELAY_MS = 1200;
 
 // ── Presets ───────────────────────────────────────────────────────────────────
 interface Preset {
@@ -298,7 +299,8 @@ function render(
   mouse: { x: number; y: number },
   dpr: number,
   sweepProgress: number,
-  viewportH: number
+  viewportH: number,
+  assembleStarted: boolean
 ) {
   ctx.clearRect(0, 0, w, h);
 
@@ -463,7 +465,12 @@ function render(
   const spot2Y = sphereCY + radius * 1.6;
   const spot2R = radius * 2.2;
 
-  // ── Sphere dots ───────────────────────────────────────────────────────────
+  // ── Sphere dots — skip entirely until assembly starts ──────────────────────
+  if (!assembleStarted) return;
+
+  // Global fade-in for sphere dots over first 600ms of assembly
+  const sphereFadeIn = Math.min(1, assembleElapsed / 600);
+
   const mx = mouse.x * dpr;
   const my = mouse.y * dpr;
   const cursorRadius = CURSOR_R * dpr;
@@ -559,7 +566,7 @@ function render(
 
     ctx.beginPath();
     ctx.arc(screenX, screenY, dotSize, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(200, 200, 200, ${spOpacity})`;
+    ctx.fillStyle = `rgba(200, 200, 200, ${spOpacity * sphereFadeIn})`;
     ctx.fill();
   }
 }
@@ -671,14 +678,15 @@ export default function DotGridColor({
         const rawSweep = Math.min(1, sweepElapsed / SWEEP_DURATION);
         const sweepProgress = easeOutExpo(rawSweep);
 
-        // Fire onSweepComplete once when sweep finishes
-        if (rawSweep >= 1 && !sweepFiredRef.current) {
+        // Fire onSweepComplete early — text comes in during sweep
+        if (rawSweep >= 0.15 && !sweepFiredRef.current) {
           sweepFiredRef.current = true;
           onSweepCompleteRef.current?.();
         }
 
         const assembleStart = assembleStartRef.current;
-        const assembleElapsed = assembleStart >= 0 ? time - assembleStart : 0;
+        const assembleStarted = assembleStart >= 0;
+        const assembleElapsed = assembleStarted ? time - assembleStart : 0;
 
         render(
           ctx,
@@ -693,7 +701,8 @@ export default function DotGridColor({
           mouseRef.current,
           window.devicePixelRatio || 1,
           sweepProgress,
-          viewportHRef.current
+          viewportHRef.current,
+          assembleStarted
         );
       }
     }
@@ -725,10 +734,10 @@ export default function DotGridColor({
     // Start dot sweep immediately
     sweepStartRef.current = performance.now();
 
-    // Sphere assembles after sweep + text animations finish
+    // Sphere assembles overlapping with sweep + text
     const sphereTimer = setTimeout(() => {
       assembleStartRef.current = performance.now();
-    }, SWEEP_DURATION + TEXT_ANIM_MS);
+    }, SPHERE_DELAY_MS);
 
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseleave", onLeave);
@@ -752,348 +761,353 @@ export default function DotGridColor({
         }`}
       />
 
-      {/* Tab toggle buttons — top-left (dev only) */}
-      {showControls && <>
-      <div className="absolute top-24 left-4 z-40 flex gap-1 pointer-events-auto">
-        {(["dots", "sphere"] as const).map((t) => (
-          <button
-            key={t}
-            onClick={() => setTab(tab === t ? null : t)}
-            className={`font-mono text-[8px] uppercase tracking-widest border px-3 py-1.5 transition-colors cursor-pointer ${
-              tab === t
-                ? "text-[#aaa] border-[#555] bg-black/80"
-                : "text-[#444] border-[#2a2a2a] bg-black/60 hover:text-[#aaa] hover:border-[#555]"
-            } backdrop-blur`}
-          >
-            {t}
-          </button>
-        ))}
-      </div>
+      {/* Controls — portaled to body to escape pointer-events-none parent */}
+      {showControls &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <>
+            <div className="fixed top-24 left-4 z-50 flex gap-1">
+              {(["dots", "sphere"] as const).map((t) => (
+                <button
+                  key={t}
+                  onClick={() => setTab(tab === t ? null : t)}
+                  className={`font-mono text-[8px] uppercase tracking-widest border px-3 py-1.5 transition-colors cursor-pointer ${
+                    tab === t
+                      ? "text-[#aaa] border-[#555] bg-black/80"
+                      : "text-[#444] border-[#2a2a2a] bg-black/60 hover:text-[#aaa] hover:border-[#555]"
+                  } backdrop-blur`}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
 
-      {/* Floating control panel — top-left */}
-      {tab && (
-        <div className="absolute top-32 left-4 z-40 bg-black/90 backdrop-blur border border-[#1a1a1a] p-4 flex flex-col gap-4 w-72 pointer-events-auto max-h-[80vh] overflow-y-auto">
-          {tab === "dots" && (
-            <>
-              {/* Presets */}
-              <div>
-                <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a] mb-2">
-                  Presets
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {PRESETS.map((p) => (
-                    <button
-                      key={p.name}
-                      onClick={() =>
-                        patch({
-                          colorA: p.colorA,
-                          colorB: p.colorB,
-                          colorC: p.colorC,
-                          colorD: p.colorD,
-                        })
-                      }
-                      className="flex items-center gap-1 border border-[#1a1a1a] hover:border-[#333] px-2 py-1 transition-colors group"
-                    >
-                      <span className="flex gap-0.5">
-                        {[p.colorA, p.colorB, p.colorC, p.colorD].map(
-                          (c, i) => (
-                            <span
-                              key={i}
-                              className="w-2 h-2 rounded-full"
-                              style={{ background: c }}
-                            />
-                          )
-                        )}
-                      </span>
-                      <span className="font-mono text-[8px] text-[#333] group-hover:text-[#666]">
-                        {p.name}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-              {/* Grid */}
-              <div className="flex flex-col gap-2">
-                <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a]">
-                  Grid
-                </p>
-                <Slider
-                  label="Spacing"
-                  min={6}
-                  max={60}
-                  step={1}
-                  value={cfg.gridSpacing}
-                  onChange={(v) => patch({ gridSpacing: v })}
-                  display={`${cfg.gridSpacing}px`}
-                />
-                <Slider
-                  label="Max Dot"
-                  min={0.1}
-                  max={0.95}
-                  step={0.01}
-                  value={cfg.dotMaxSize}
-                  onChange={(v) => patch({ dotMaxSize: v })}
-                  display={(cfg.dotMaxSize ?? 0).toFixed(2)}
-                />
-                <Slider
-                  label="Min Dot"
-                  min={0}
-                  max={0.5}
-                  step={0.01}
-                  value={cfg.dotMinSize}
-                  onChange={(v) => patch({ dotMinSize: v })}
-                  display={(cfg.dotMinSize ?? 0).toFixed(2)}
-                />
-                <Slider
-                  label="Jitter"
-                  min={0}
-                  max={0.9}
-                  step={0.01}
-                  value={cfg.jitter}
-                  onChange={(v) => patch({ jitter: v })}
-                  display={(cfg.jitter ?? 0).toFixed(2)}
-                />
-                <Slider
-                  label="Opacity"
-                  min={0}
-                  max={1}
-                  step={0.01}
-                  value={cfg.opacity}
-                  onChange={(v) => patch({ opacity: v })}
-                  display={(cfg.opacity ?? 0).toFixed(2)}
-                />
-              </div>
-              {/* Falloff */}
-              <div className="flex flex-col gap-2">
-                <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a]">
-                  Falloff
-                </p>
-                <Slider
-                  label="Exponent"
-                  min={0.3}
-                  max={6}
-                  step={0.05}
-                  value={cfg.falloffExponent}
-                  onChange={(v) => patch({ falloffExponent: v })}
-                  display={(cfg.falloffExponent ?? 0).toFixed(2)}
-                />
-                <Slider
-                  label="Deadzone"
-                  min={0}
-                  max={0.85}
-                  step={0.01}
-                  value={cfg.centerDeadzone}
-                  onChange={(v) => patch({ centerDeadzone: v })}
-                  display={(cfg.centerDeadzone ?? 0).toFixed(2)}
-                />
-                <Slider
-                  label="Angle"
-                  min={0}
-                  max={360}
-                  step={1}
-                  value={cfg.falloffAngle}
-                  onChange={(v) => patch({ falloffAngle: v })}
-                  display={`${cfg.falloffAngle ?? 0}°`}
-                />
-                <Slider
-                  label="Shape"
-                  min={2}
-                  max={20}
-                  step={0.5}
-                  value={cfg.falloffShape}
-                  onChange={(v) => patch({ falloffShape: v })}
-                  display={(cfg.falloffShape ?? 0).toFixed(1)}
-                />
-                <Slider
-                  label="Width"
-                  min={0.1}
-                  max={4}
-                  step={0.01}
-                  value={cfg.falloffW}
-                  onChange={(v) => patch({ falloffW: v })}
-                  display={(cfg.falloffW ?? 0).toFixed(2)}
-                />
-                <Slider
-                  label="Height"
-                  min={0.1}
-                  max={4}
-                  step={0.01}
-                  value={cfg.falloffH}
-                  onChange={(v) => patch({ falloffH: v })}
-                  display={(cfg.falloffH ?? 0).toFixed(2)}
-                />
-              </div>
-              {/* Color */}
-              <div className="flex flex-col gap-2">
-                <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a]">
-                  Color
-                </p>
-                {(["colorA", "colorB", "colorC", "colorD"] as const).map(
-                  (key, i) => (
-                    <label key={key} className="flex items-center gap-2">
-                      <span className="font-mono text-[8px] text-[#444] uppercase tracking-widest w-16">
-                        Stop {i + 1}
-                      </span>
-                      <input
-                        type="color"
-                        value={cfg[key]}
-                        onChange={(e) => patch({ [key]: e.target.value })}
-                        className="w-6 h-4 cursor-pointer border-0 bg-transparent p-0"
+            {/* Floating control panel — top-left */}
+            {tab && (
+              <div className="fixed top-32 left-4 z-50 bg-black/90 backdrop-blur border border-[#1a1a1a] p-4 flex flex-col gap-4 w-72 pointer-events-auto max-h-[80vh] overflow-y-auto">
+                {tab === "dots" && (
+                  <>
+                    {/* Presets */}
+                    <div>
+                      <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a] mb-2">
+                        Presets
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {PRESETS.map((p) => (
+                          <button
+                            key={p.name}
+                            onClick={() =>
+                              patch({
+                                colorA: p.colorA,
+                                colorB: p.colorB,
+                                colorC: p.colorC,
+                                colorD: p.colorD,
+                              })
+                            }
+                            className="flex items-center gap-1 border border-[#1a1a1a] hover:border-[#333] px-2 py-1 transition-colors group"
+                          >
+                            <span className="flex gap-0.5">
+                              {[p.colorA, p.colorB, p.colorC, p.colorD].map(
+                                (c, i) => (
+                                  <span
+                                    key={i}
+                                    className="w-2 h-2 rounded-full"
+                                    style={{ background: c }}
+                                  />
+                                )
+                              )}
+                            </span>
+                            <span className="font-mono text-[8px] text-[#333] group-hover:text-[#666]">
+                              {p.name}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    {/* Grid */}
+                    <div className="flex flex-col gap-2">
+                      <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a]">
+                        Grid
+                      </p>
+                      <Slider
+                        label="Spacing"
+                        min={6}
+                        max={60}
+                        step={1}
+                        value={cfg.gridSpacing}
+                        onChange={(v) => patch({ gridSpacing: v })}
+                        display={`${cfg.gridSpacing}px`}
                       />
-                      <span className="font-mono text-[8px] text-[#333]">
-                        {cfg[key]}
-                      </span>
-                    </label>
-                  )
+                      <Slider
+                        label="Max Dot"
+                        min={0.1}
+                        max={0.95}
+                        step={0.01}
+                        value={cfg.dotMaxSize}
+                        onChange={(v) => patch({ dotMaxSize: v })}
+                        display={(cfg.dotMaxSize ?? 0).toFixed(2)}
+                      />
+                      <Slider
+                        label="Min Dot"
+                        min={0}
+                        max={0.5}
+                        step={0.01}
+                        value={cfg.dotMinSize}
+                        onChange={(v) => patch({ dotMinSize: v })}
+                        display={(cfg.dotMinSize ?? 0).toFixed(2)}
+                      />
+                      <Slider
+                        label="Jitter"
+                        min={0}
+                        max={0.9}
+                        step={0.01}
+                        value={cfg.jitter}
+                        onChange={(v) => patch({ jitter: v })}
+                        display={(cfg.jitter ?? 0).toFixed(2)}
+                      />
+                      <Slider
+                        label="Opacity"
+                        min={0}
+                        max={1}
+                        step={0.01}
+                        value={cfg.opacity}
+                        onChange={(v) => patch({ opacity: v })}
+                        display={(cfg.opacity ?? 0).toFixed(2)}
+                      />
+                    </div>
+                    {/* Falloff */}
+                    <div className="flex flex-col gap-2">
+                      <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a]">
+                        Falloff
+                      </p>
+                      <Slider
+                        label="Exponent"
+                        min={0.3}
+                        max={6}
+                        step={0.05}
+                        value={cfg.falloffExponent}
+                        onChange={(v) => patch({ falloffExponent: v })}
+                        display={(cfg.falloffExponent ?? 0).toFixed(2)}
+                      />
+                      <Slider
+                        label="Deadzone"
+                        min={0}
+                        max={0.85}
+                        step={0.01}
+                        value={cfg.centerDeadzone}
+                        onChange={(v) => patch({ centerDeadzone: v })}
+                        display={(cfg.centerDeadzone ?? 0).toFixed(2)}
+                      />
+                      <Slider
+                        label="Angle"
+                        min={0}
+                        max={360}
+                        step={1}
+                        value={cfg.falloffAngle}
+                        onChange={(v) => patch({ falloffAngle: v })}
+                        display={`${cfg.falloffAngle ?? 0}°`}
+                      />
+                      <Slider
+                        label="Shape"
+                        min={2}
+                        max={20}
+                        step={0.5}
+                        value={cfg.falloffShape}
+                        onChange={(v) => patch({ falloffShape: v })}
+                        display={(cfg.falloffShape ?? 0).toFixed(1)}
+                      />
+                      <Slider
+                        label="Width"
+                        min={0.1}
+                        max={4}
+                        step={0.01}
+                        value={cfg.falloffW}
+                        onChange={(v) => patch({ falloffW: v })}
+                        display={(cfg.falloffW ?? 0).toFixed(2)}
+                      />
+                      <Slider
+                        label="Height"
+                        min={0.1}
+                        max={4}
+                        step={0.01}
+                        value={cfg.falloffH}
+                        onChange={(v) => patch({ falloffH: v })}
+                        display={(cfg.falloffH ?? 0).toFixed(2)}
+                      />
+                    </div>
+                    {/* Color */}
+                    <div className="flex flex-col gap-2">
+                      <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a]">
+                        Color
+                      </p>
+                      {(["colorA", "colorB", "colorC", "colorD"] as const).map(
+                        (key, i) => (
+                          <label key={key} className="flex items-center gap-2">
+                            <span className="font-mono text-[8px] text-[#444] uppercase tracking-widest w-16">
+                              Stop {i + 1}
+                            </span>
+                            <input
+                              type="color"
+                              value={cfg[key]}
+                              onChange={(e) => patch({ [key]: e.target.value })}
+                              className="w-6 h-4 cursor-pointer border-0 bg-transparent p-0"
+                            />
+                            <span className="font-mono text-[8px] text-[#333]">
+                              {cfg[key]}
+                            </span>
+                          </label>
+                        )
+                      )}
+                      <Slider
+                        label="Angle"
+                        min={0}
+                        max={360}
+                        step={1}
+                        value={cfg.colorAngle}
+                        onChange={(v) => patch({ colorAngle: v })}
+                        display={`${cfg.colorAngle ?? 0}°`}
+                      />
+                    </div>
+                  </>
                 )}
-                <Slider
-                  label="Angle"
-                  min={0}
-                  max={360}
-                  step={1}
-                  value={cfg.colorAngle}
-                  onChange={(v) => patch({ colorAngle: v })}
-                  display={`${cfg.colorAngle ?? 0}°`}
-                />
-              </div>
-            </>
-          )}
 
-          {tab === "sphere" && (
-            <>
-              <div className="flex flex-col gap-2">
-                <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a]">
-                  Geometry
-                </p>
-                <Slider
-                  label="Radius"
-                  min={60}
-                  max={400}
-                  step={5}
-                  value={cfg.sphereR ?? 180}
-                  onChange={(v) => patch({ sphereR: v })}
-                  display={`${cfg.sphereR ?? 180}px`}
-                />
-                <Slider
-                  label="Dot Size"
-                  min={0.3}
-                  max={4}
-                  step={0.1}
-                  value={cfg.sphereDotR ?? 1}
-                  onChange={(v) => patch({ sphereDotR: v })}
-                  display={(cfg.sphereDotR ?? 1).toFixed(1)}
-                />
-                <Slider
-                  label="Density"
-                  min={4}
-                  max={40}
-                  step={1}
-                  value={cfg.sphereSamples ?? 13}
-                  onChange={(v) => patch({ sphereSamples: v })}
-                  display={`${cfg.sphereSamples ?? 13}`}
-                />
-                <Slider
-                  label="Gap"
-                  min={0}
-                  max={6}
-                  step={1}
-                  value={cfg.sphereGap ?? 2}
-                  onChange={(v) => patch({ sphereGap: v })}
-                  display={`${cfg.sphereGap ?? 2}`}
-                />
-                <Slider
-                  label="X Pos"
-                  min={0.3}
-                  max={0.95}
-                  step={0.01}
-                  value={cfg.sphereX ?? 0.78}
-                  onChange={(v) => patch({ sphereX: v })}
-                  display={(cfg.sphereX ?? 0.78).toFixed(2)}
-                />
+                {tab === "sphere" && (
+                  <>
+                    <div className="flex flex-col gap-2">
+                      <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a]">
+                        Geometry
+                      </p>
+                      <Slider
+                        label="Radius"
+                        min={60}
+                        max={400}
+                        step={5}
+                        value={cfg.sphereR ?? 180}
+                        onChange={(v) => patch({ sphereR: v })}
+                        display={`${cfg.sphereR ?? 180}px`}
+                      />
+                      <Slider
+                        label="Dot Size"
+                        min={0.3}
+                        max={4}
+                        step={0.1}
+                        value={cfg.sphereDotR ?? 1}
+                        onChange={(v) => patch({ sphereDotR: v })}
+                        display={(cfg.sphereDotR ?? 1).toFixed(1)}
+                      />
+                      <Slider
+                        label="Density"
+                        min={4}
+                        max={40}
+                        step={1}
+                        value={cfg.sphereSamples ?? 13}
+                        onChange={(v) => patch({ sphereSamples: v })}
+                        display={`${cfg.sphereSamples ?? 13}`}
+                      />
+                      <Slider
+                        label="Gap"
+                        min={0}
+                        max={6}
+                        step={1}
+                        value={cfg.sphereGap ?? 2}
+                        onChange={(v) => patch({ sphereGap: v })}
+                        display={`${cfg.sphereGap ?? 2}`}
+                      />
+                      <Slider
+                        label="X Pos"
+                        min={0.3}
+                        max={0.95}
+                        step={0.01}
+                        value={cfg.sphereX ?? 0.78}
+                        onChange={(v) => patch({ sphereX: v })}
+                        display={(cfg.sphereX ?? 0.78).toFixed(2)}
+                      />
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a]">
+                        Motion
+                      </p>
+                      <Slider
+                        label="Spin Y"
+                        min={0}
+                        max={0.5}
+                        step={0.005}
+                        value={cfg.rotY ?? 0.15}
+                        onChange={(v) => patch({ rotY: v })}
+                        display={(cfg.rotY ?? 0.15).toFixed(3)}
+                      />
+                      <Slider
+                        label="Spin X"
+                        min={0}
+                        max={0.5}
+                        step={0.005}
+                        value={cfg.rotX ?? 0.075}
+                        onChange={(v) => patch({ rotX: v })}
+                        display={(cfg.rotX ?? 0.075).toFixed(3)}
+                      />
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a]">
+                        Shading
+                      </p>
+                      <Slider
+                        label="Base Op"
+                        min={0}
+                        max={1.5}
+                        step={0.005}
+                        value={cfg.sphereBaseOpacity ?? 0.03}
+                        onChange={(v) => patch({ sphereBaseOpacity: v })}
+                        display={(cfg.sphereBaseOpacity ?? 0.03).toFixed(3)}
+                      />
+                      <Slider
+                        label="Light 1"
+                        min={0}
+                        max={5}
+                        step={0.01}
+                        value={cfg.light1Str ?? 0.55}
+                        onChange={(v) => patch({ light1Str: v })}
+                        display={(cfg.light1Str ?? 0.55).toFixed(2)}
+                      />
+                      <Slider
+                        label="Light 2"
+                        min={0}
+                        max={5}
+                        step={0.01}
+                        value={cfg.light2Str ?? 0.55}
+                        onChange={(v) => patch({ light2Str: v })}
+                        display={(cfg.light2Str ?? 0.55).toFixed(2)}
+                      />
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a]">
+                        Glow
+                      </p>
+                      <Slider
+                        label="Intensity"
+                        min={0}
+                        max={0.5}
+                        step={0.01}
+                        value={cfg.glowOpacity ?? 0.14}
+                        onChange={(v) => patch({ glowOpacity: v })}
+                        display={(cfg.glowOpacity ?? 0.14).toFixed(2)}
+                      />
+                      <Slider
+                        label="Size"
+                        min={0.5}
+                        max={3}
+                        step={0.05}
+                        value={cfg.glowScale ?? 1.3}
+                        onChange={(v) => patch({ glowScale: v })}
+                        display={(cfg.glowScale ?? 1.3).toFixed(2)}
+                      />
+                    </div>
+                  </>
+                )}
               </div>
-              <div className="flex flex-col gap-2">
-                <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a]">
-                  Motion
-                </p>
-                <Slider
-                  label="Spin Y"
-                  min={0}
-                  max={0.5}
-                  step={0.005}
-                  value={cfg.rotY ?? 0.15}
-                  onChange={(v) => patch({ rotY: v })}
-                  display={(cfg.rotY ?? 0.15).toFixed(3)}
-                />
-                <Slider
-                  label="Spin X"
-                  min={0}
-                  max={0.5}
-                  step={0.005}
-                  value={cfg.rotX ?? 0.075}
-                  onChange={(v) => patch({ rotX: v })}
-                  display={(cfg.rotX ?? 0.075).toFixed(3)}
-                />
-              </div>
-              <div className="flex flex-col gap-2">
-                <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a]">
-                  Shading
-                </p>
-                <Slider
-                  label="Base Op"
-                  min={0}
-                  max={1.5}
-                  step={0.005}
-                  value={cfg.sphereBaseOpacity ?? 0.03}
-                  onChange={(v) => patch({ sphereBaseOpacity: v })}
-                  display={(cfg.sphereBaseOpacity ?? 0.03).toFixed(3)}
-                />
-                <Slider
-                  label="Light 1"
-                  min={0}
-                  max={5}
-                  step={0.01}
-                  value={cfg.light1Str ?? 0.55}
-                  onChange={(v) => patch({ light1Str: v })}
-                  display={(cfg.light1Str ?? 0.55).toFixed(2)}
-                />
-                <Slider
-                  label="Light 2"
-                  min={0}
-                  max={5}
-                  step={0.01}
-                  value={cfg.light2Str ?? 0.55}
-                  onChange={(v) => patch({ light2Str: v })}
-                  display={(cfg.light2Str ?? 0.55).toFixed(2)}
-                />
-              </div>
-              <div className="flex flex-col gap-2">
-                <p className="font-mono text-[8px] uppercase tracking-widest text-[#2a2a2a]">
-                  Glow
-                </p>
-                <Slider
-                  label="Intensity"
-                  min={0}
-                  max={0.5}
-                  step={0.01}
-                  value={cfg.glowOpacity ?? 0.14}
-                  onChange={(v) => patch({ glowOpacity: v })}
-                  display={(cfg.glowOpacity ?? 0.14).toFixed(2)}
-                />
-                <Slider
-                  label="Size"
-                  min={0.5}
-                  max={3}
-                  step={0.05}
-                  value={cfg.glowScale ?? 1.3}
-                  onChange={(v) => patch({ glowScale: v })}
-                  display={(cfg.glowScale ?? 1.3).toFixed(2)}
-                />
-              </div>
-            </>
-          )}
-        </div>
-      )}
-      </>}
+            )}
+          </>,
+          document.body
+        )}
     </>
   );
 }

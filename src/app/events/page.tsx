@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import bgHero from "@/assets/e30b77a5-3bcb-4ded-8f93-776add6d8420.jpg";
+import bgHero from "@/assets/bg-custom.jpg";
 
 const bullets = [
   "How small businesses are already using AI to save 5–10 hours a week",
@@ -40,9 +40,9 @@ export default function EventsPage() {
               Free events in The Woodlands
             </h1>
             <p className="text-[#909090] font-light leading-relaxed max-w-2xl mx-auto">
-              We run free events for business owners who want to learn what AI can
-              actually do for them. No hype. No sales pitch. Just practical stuff
-              you can use.
+              We run free events for business owners who want to learn what AI
+              can actually do for them. No hype. No sales pitch. Just practical
+              stuff you can use.
             </p>
           </div>
 
@@ -59,63 +59,63 @@ export default function EventsPage() {
               <div className="absolute top-0 right-0 w-4 h-4 border-t border-r border-white/20" />
               <div className="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-white/20" />
               <div className="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-white/20" />
-            <span className="font-mono text-[10px] tracking-widest uppercase text-[#1a6878]">
-              Upcoming
-            </span>
-            <h2 className="font-headline font-black text-3xl md:text-4xl metal-text mt-3 mb-8">
-              What AI Can Actually Do For Your Business
-            </h2>
+              <span className="font-mono text-[10px] tracking-widest uppercase text-[#1a6878]">
+                Upcoming
+              </span>
+              <h2 className="font-headline font-black text-3xl md:text-4xl metal-text mt-3 mb-8">
+                What AI Can Actually Do For Your Business
+              </h2>
 
-            {/* Detail grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
-              {[
-                { label: "Date", value: "Friday, May 16, 2026" },
-                { label: "Time", value: "6:00 PM" },
-                { label: "Location", value: "The Woodlands, TX" },
-                { label: "Cost", value: "Free" },
-              ].map((d) => (
-                <div key={d.label}>
-                  <div className="font-mono text-[10px] tracking-widest uppercase text-[#444] mb-1">
-                    {d.label}
+              {/* Detail grid */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+                {[
+                  { label: "Date", value: "Friday, May 16, 2026" },
+                  { label: "Time", value: "6:00 PM" },
+                  { label: "Location", value: "The Woodlands, TX" },
+                  { label: "Cost", value: "Free" },
+                ].map((d) => (
+                  <div key={d.label}>
+                    <div className="font-mono text-[10px] tracking-widest uppercase text-[#444] mb-1">
+                      {d.label}
+                    </div>
+                    <div className="text-[#c8c8c8] text-sm font-light">
+                      {d.value}
+                    </div>
                   </div>
-                  <div className="text-[#c8c8c8] text-sm font-light">
-                    {d.value}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <p className="text-[#909090] font-light leading-relaxed mb-6">
-              In 90 minutes, we&rsquo;ll walk through real examples of how small
-              businesses are using AI to save time and grow — without needing a
-              tech background. You&rsquo;ll leave with specific ideas you can
-              apply to your business the same week.
-            </p>
-
-            {/* What you'll learn */}
-            <div className="mb-10">
-              <h3 className="font-headline font-bold text-sm uppercase tracking-wide text-[#c8c8c8] mb-4">
-                What you&rsquo;ll learn
-              </h3>
-              <ul className="space-y-3">
-                {bullets.map((b) => (
-                  <li
-                    key={b}
-                    className="text-[#909090] text-sm font-light flex gap-3"
-                  >
-                    <span className="text-[#1a6878] shrink-0">—</span>
-                    {b}
-                  </li>
                 ))}
-              </ul>
-            </div>
+              </div>
 
-            <a
-              href="/contact?reason=event"
-              className="hero-btn-primary inline-block rounded-full bg-white text-black text-sm font-medium px-8 py-3 active:scale-95"
-            >
-              Save Your Spot →
-            </a>
+              <p className="text-[#909090] font-light leading-relaxed mb-6">
+                In 90 minutes, we&rsquo;ll walk through real examples of how
+                small businesses are using AI to save time and grow — without
+                needing a tech background. You&rsquo;ll leave with specific
+                ideas you can apply to your business the same week.
+              </p>
+
+              {/* What you'll learn */}
+              <div className="mb-10">
+                <h3 className="font-headline font-bold text-sm uppercase tracking-wide text-[#c8c8c8] mb-4">
+                  What you&rsquo;ll learn
+                </h3>
+                <ul className="space-y-3">
+                  {bullets.map((b) => (
+                    <li
+                      key={b}
+                      className="text-[#909090] text-sm font-light flex gap-3"
+                    >
+                      <span className="text-[#1a6878] shrink-0">—</span>
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <a
+                href="/contact?reason=event"
+                className="hero-btn-primary inline-block rounded-full bg-white text-black text-sm font-medium px-8 py-3 active:scale-95"
+              >
+                Save Your Spot →
+              </a>
             </div>
           </div>
 
