@@ -46,11 +46,11 @@ const D: Cfg = {
   falloffShape: 7,
   falloffW: 1.67,
   falloffH: 3.19,
-  colorA: "#7cd6c5",
-  colorB: "#007668",
-  colorC: "#00363a",
-  colorD: "#201f1f",
-  colorAngle: 135,
+  colorA: "#201f1f",
+  colorB: "#00363a",
+  colorC: "#007668",
+  colorD: "#7cd6c5",
+  colorAngle: 206,
   opacity: 0.48,
   jitter: 0,
   sphereR: 200,
@@ -74,11 +74,11 @@ const WARP_STR = 0.35;
 const PERSPECTIVE = 3.5;
 const GRID_CURSOR_R = 100; // logical px — halftone morph radius
 const GRID_PULL_STR = 0.1; // how far dots pull toward cursor
-const ASSEMBLE_DURATION = 2500;
+const ASSEMBLE_DURATION = 1000;
 const ASSEMBLE_STAGGER = 1000;
 const SWEEP_DURATION = 1800;
 // ms after sweep STARTS before sphere assembly begins (overlap with sweep + text)
-const SPHERE_DELAY_MS = 1200;
+const SPHERE_DELAY_MS = 300;
 
 // ── Presets ───────────────────────────────────────────────────────────────────
 interface Preset {

@@ -7,10 +7,11 @@ import Footer from "@/components/Footer";
 import bgHero from "@/assets/bg-custom.jpg";
 
 const bullets = [
-  "How small businesses are already using AI to save 5–10 hours a week",
-  "Real examples of automations you can apply immediately",
-  "What tools are worth using — and which ones are just hype",
-  "How to evaluate whether AI makes sense for your business",
+  "Where AI actually is right now — the big players and what's changed",
+  "Plain-English basics: LLMs, MCP, and n8n — what they are and why they matter",
+  "A live, working AI automation built in front of you",
+  "A live workflow sketch for a volunteer's real business",
+  "A workflow template to take home and use",
 ];
 
 export default function EventsPage() {
@@ -63,14 +64,14 @@ export default function EventsPage() {
                 Upcoming
               </span>
               <h2 className="font-headline font-black text-3xl md:text-4xl metal-text mt-3 mb-8">
-                What AI Can Actually Do For Your Business
+                Practical AI for Businesses &amp; Professionals
               </h2>
 
               {/* Detail grid */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-4">
                 {[
-                  { label: "Date", value: "Friday, May 16, 2026" },
-                  { label: "Time", value: "6:00 PM" },
+                  { label: "Date", value: "Saturday, May 16, 2026" },
+                  { label: "Time", value: "10:00 – 11:30 AM" },
                   { label: "Location", value: "The Woodlands, TX" },
                   { label: "Cost", value: "Free" },
                 ].map((d) => (
@@ -85,11 +86,15 @@ export default function EventsPage() {
                 ))}
               </div>
 
+              <p className="text-[#555] font-mono text-[10px] tracking-widest uppercase mb-10">
+                90-min lecture · 30-min Q&amp;A · 30-min open floor
+              </p>
+
               <p className="text-[#909090] font-light leading-relaxed mb-6">
-                In 90 minutes, we&rsquo;ll walk through real examples of how
-                small businesses are using AI to save time and grow — without
-                needing a tech background. You&rsquo;ll leave with specific
-                ideas you can apply to your business the same week.
+                Most people are using AI like a fancy search engine. There&rsquo;s
+                a real gap between what AI can do and what most businesses are
+                actually doing with it. This seminar is about closing that gap —
+                no pitch, no tech lecture, just practical stuff you can use.
               </p>
 
               {/* What you'll learn */}
@@ -110,8 +115,13 @@ export default function EventsPage() {
                 </ul>
               </div>
 
+              <p className="text-[#666] font-light text-sm italic mb-8">
+                For business owners and professionals who&rsquo;ve used ChatGPT
+                but feel like they&rsquo;re scratching the surface.
+              </p>
+
               <a
-                href="/contact?reason=event"
+                href="/events/may-16"
                 className="hero-btn-primary inline-block rounded-full bg-white text-black text-sm font-medium px-8 py-3 active:scale-95"
               >
                 Save Your Spot →

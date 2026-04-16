@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Submission {
+  id               String   @id @default(cuid())
+  createdAt        DateTime @default(now())
+  kind             String   // "contact" | "event_signup"
+  name             String?
+  email            String
+  phone            String?
+  preferredContact String?
+  reason           String?
+  message          String?
+  company          String?
+  eventId          String?  // e.g. "may-16-2026"
+  hopes            String?  // event signup: what they hope to get
+  subscribeOptIn   Boolean  @default(false)
+  source           String?  // referrer or form URL
+  meta             Json?
+
+  @@index([kind])
+  @@index([email])
+  @@index([createdAt])
+}
+
+model NewsletterSubscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  name           String?
+  createdAt      DateTime  @default(now())
+  unsubscribedAt DateTime?
+  source         String?   // "home" | "contact" | "subscribe" | "event_signup"
+
+  @@index([createdAt])
+}

@@ -8,6 +8,7 @@ import heroBg from "@/assets/e30b77a5-3bcb-4ded-8f93-776add6d8420.jpg";
 import Hero from "@/components/Hero";
 import WhatWeDo from "@/components/WhatWeDo";
 import MidCTA from "@/components/MidCTA";
+import NewsletterSection from "@/components/NewsletterSection";
 import Footer from "@/components/Footer";
 import PartnerBanner from "@/components/PartnerBanner";
 
@@ -41,7 +42,6 @@ export default function HomeContent() {
             <DotGridColor
               onSweepComplete={() => setTextReady(true)}
               viewportHeight={vh}
-
             />
           </div>
 
@@ -59,6 +59,7 @@ export default function HomeContent() {
         </div>
 
         <WhatWeDo />
+        <NewsletterSection source="home" />
         <MidCTA />
       </main>
       <Footer />

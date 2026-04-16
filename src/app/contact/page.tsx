@@ -1,15 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import bgHero from "@/assets/bg-custom.jpg";
-
-const HalftoneBg = dynamic(() => import("@/components/HalftoneBg"), {
-  ssr: false,
-});
 
 const reasons = [
   "AI Automation",
@@ -23,12 +18,50 @@ const contactMethods = ["Email", "Phone", "Either"];
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (loading) return;
+    setLoading(true);
+    setError(null);
+
+    const formData = new FormData(e.currentTarget);
+    const payload = {
+      name: (formData.get("name") as string) ?? "",
+      email: (formData.get("email") as string) ?? "",
+      phone: (formData.get("phone") as string) || undefined,
+      preferred_contact:
+        (formData.get("preferred_contact") as string) || undefined,
+      reason: (formData.get("reason") as string) || undefined,
+      message: (formData.get("message") as string) ?? "",
+      subscribe: formData.get("subscribe") === "on",
+      source: "/contact",
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data?.error ?? "Something went wrong");
+      }
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <>
       <Navbar />
       <main className="bg-surface min-h-screen pt-20 relative overflow-hidden">
-        {/* Background image */}
         <Image
           src={bgHero}
           alt=""
@@ -37,33 +70,7 @@ export default function ContactPage() {
           priority
         />
 
-        {/* Halftone background */}
-        {/* <div className="absolute inset-0 z-0 pointer-events-none">
-          <HalftoneBg
-            colorA="#3b494b"
-            colorB="#00363a"
-            colorC="#007668"
-            colorD="#00f0ff"
-            colorAngle={135}
-            opacity={0.2}
-            dotMax={0.22}
-          />
-        </div> */}
-
-        {/* Big gradient wash — top-left to bottom-right */}
-        {/* <div
-          className="absolute inset-0 z-[1] pointer-events-none"
-          style={{
-            background: [
-              "radial-gradient(circle at 15% 20%, rgba(0,240,255,0.12) 0%, transparent 50%)",
-              "radial-gradient(circle at 85% 80%, rgba(0,118,104,0.15) 0%, transparent 50%)",
-              "radial-gradient(circle at 50% 50%, rgba(0,54,58,0.10) 0%, transparent 60%)",
-            ].join(", "),
-          }}
-        /> */}
-
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-24">
-          {/* Header — centered */}
           <div className="text-center mb-12">
             <span className="font-mono text-[10px] tracking-widest uppercase text-[#444]">
               Contact
@@ -77,15 +84,11 @@ export default function ContactPage() {
             </p>
           </div>
 
-          {/* Floating box */}
           <div className="relative max-w-4xl mx-auto">
             <div
               className="relative bg-[#151515] border border-white/[0.06] p-8 md:p-12"
-              style={{
-                boxShadow: "0 4px 40px rgba(0,0,0,0.6)",
-              }}
+              style={{ boxShadow: "0 4px 40px rgba(0,0,0,0.6)" }}
             >
-              {/* Corner brackets */}
               <div className="absolute top-0 left-0 w-4 h-4 border-t border-l border-white/20" />
               <div className="absolute top-0 right-0 w-4 h-4 border-t border-r border-white/20" />
               <div className="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-white/20" />
@@ -102,13 +105,7 @@ export default function ContactPage() {
                   </p>
                 </div>
               ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    setSubmitted(true);
-                  }}
-                  className="flex flex-col gap-5"
-                >
+                <form onSubmit={onSubmit} className="flex flex-col gap-5">
                   <div className="grid md:grid-cols-2 gap-5">
                     <input
                       name="name"
@@ -163,14 +160,30 @@ export default function ContactPage() {
                   <textarea
                     name="message"
                     rows={5}
+                    required
                     placeholder="Message"
                     className="form-input bg-[#0e0e0e] border-white/[0.06] resize-none"
                   />
+
+                  <label className="flex items-center gap-3 cursor-pointer text-[#909090] font-light text-sm">
+                    <input
+                      type="checkbox"
+                      name="subscribe"
+                      className="w-4 h-4 accent-[#007668]"
+                    />
+                    Send me the weekly newsletter — practical AI, once a week.
+                  </label>
+
+                  {error && (
+                    <p className="text-[#ffb4ab] text-sm font-light">{error}</p>
+                  )}
+
                   <button
                     type="submit"
-                    className="hero-btn-primary rounded-full bg-white text-black text-sm font-medium px-8 py-3 w-fit mx-auto active:scale-95"
+                    disabled={loading}
+                    className="hero-btn-primary rounded-full bg-white text-black text-sm font-medium px-8 py-3 w-fit mx-auto active:scale-95 disabled:opacity-60"
                   >
-                    Send
+                    {loading ? "Sending…" : "Send"}
                   </button>
                 </form>
               )}
