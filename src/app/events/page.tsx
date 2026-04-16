@@ -39,7 +39,7 @@ export default function EventsPage() {
             <h1 className="font-headline font-black tracking-tighter uppercase metal-text text-5xl md:text-6xl mt-4 mb-4">
               Free events in The Woodlands
             </h1>
-            <p className="text-[#909090] font-light leading-relaxed max-w-lg mx-auto">
+            <p className="text-[#909090] font-light leading-relaxed max-w-2xl mx-auto">
               We run free events for business owners who want to learn what AI can
               actually do for them. No hype. No sales pitch. Just practical stuff
               you can use.

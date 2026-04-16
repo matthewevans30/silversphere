@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="w-full px-6 md:px-12 py-16 flex flex-col items-center gap-8 bg-surface-container-lowest border-t border-surface-container-highest/15 relative">
+    <footer className="w-full px-6 md:px-12 py-16 flex flex-col items-center gap-8 bg-black relative">
       <div className="text-lg font-bold text-[#F8F8F8] font-headline">
         SILVER SPHERE
       </div>

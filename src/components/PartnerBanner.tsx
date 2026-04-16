@@ -36,7 +36,7 @@ export default function PartnerBanner() {
   return (
     <section
       ref={ref}
-      className="relative z-10 pt-8 pb-16 md:pt-12 md:pb-20 border-t border-white/[0.06]"
+      className="relative z-10 pt-8 pb-24 md:pt-12 md:pb-24 border-t border-white/[0.06]"
     >
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <p

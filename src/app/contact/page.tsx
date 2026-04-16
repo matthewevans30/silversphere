@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import bgHero from "@/assets/e30b77a5-3bcb-4ded-8f93-776add6d8420.jpg";
+import bgHero from "@/assets/bg-custom.jpg";
 
 const HalftoneBg = dynamic(() => import("@/components/HalftoneBg"), {
   ssr: false,
@@ -27,7 +27,7 @@ export default function ContactPage() {
   return (
     <>
       <Navbar />
-      <main className="bg-black min-h-screen pt-20 relative overflow-hidden">
+      <main className="bg-surface min-h-screen pt-20 relative overflow-hidden">
         {/* Background image */}
         <Image
           src={bgHero}
@@ -71,7 +71,7 @@ export default function ContactPage() {
             <h1 className="font-headline font-black tracking-tighter uppercase metal-text text-5xl md:text-6xl mt-4 mb-4">
               Let&rsquo;s talk
             </h1>
-            <p className="text-[#909090] font-light leading-relaxed max-w-lg mx-auto">
+            <p className="text-[#909090] font-light leading-relaxed max-w-2xl mx-auto">
               Got a project in mind, or just want to see what&rsquo;s possible?
               Reach out — I&rsquo;ll get back to you within 24 hours.
             </p>

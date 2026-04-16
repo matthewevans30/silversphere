@@ -3,7 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import heroBg from "@/assets/e30b77a5-3bcb-4ded-8f93-776add6d8420.jpg";
+import heroBg from "@/assets/bg-custom.jpg";
 
 const DotCube = dynamic(() => import("@/components/DotCube"), { ssr: false });
 
@@ -106,7 +106,9 @@ export default function WhatWeDo() {
 
           {/* Right — unified service block */}
           <div
-            className={`${visible ? "animate-fade-up" : "opacity-0"} relative self-center`}
+            className={`${
+              visible ? "animate-fade-up" : "opacity-0"
+            } relative self-center`}
             style={{ animationDelay: visible ? "0.35s" : undefined }}
           >
             {/* Shared container */}

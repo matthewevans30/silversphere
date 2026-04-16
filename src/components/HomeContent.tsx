@@ -7,8 +7,7 @@ import Navbar from "@/components/Navbar";
 import heroBg from "@/assets/e30b77a5-3bcb-4ded-8f93-776add6d8420.jpg";
 import Hero from "@/components/Hero";
 import WhatWeDo from "@/components/WhatWeDo";
-import Pillars from "@/components/Pillars";
-import BottomCTA from "@/components/BottomCTA";
+import MidCTA from "@/components/MidCTA";
 import Footer from "@/components/Footer";
 import PartnerBanner from "@/components/PartnerBanner";
 
@@ -59,8 +58,7 @@ export default function HomeContent() {
         </div>
 
         <WhatWeDo />
-        <Pillars />
-        <BottomCTA />
+        <MidCTA />
       </main>
       <Footer />
     </>
