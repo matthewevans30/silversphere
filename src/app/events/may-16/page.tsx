@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -18,6 +19,7 @@ export default function May16Page() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const pathname = usePathname();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -34,7 +36,7 @@ export default function May16Page() {
       hopes: (formData.get("hopes") as string) || undefined,
       subscribe: formData.get("subscribe") === "on",
       eventId: "may-16-2026",
-      source: "/events/may-16",
+      source: pathname ?? "/events/may-16",
     };
 
     try {
