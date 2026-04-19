@@ -13,7 +13,7 @@ export default function Hero({ textReady }: { textReady: boolean }) {
         >
           <span className="w-12 h-px bg-[#787878]" />
           <span className="font-mono text-[10px] tracking-widest metal-text uppercase">
-            Intelligent Automation Systems
+            Based in The Woodlands, Texas
           </span>
         </div>
 
@@ -34,8 +34,9 @@ export default function Hero({ textReady }: { textReady: boolean }) {
           className={`${textClass} text-[#909090] text-base max-w-xl font-light leading-relaxed mb-10`}
           style={{ animationDelay: textReady ? "0.3s" : undefined }}
         >
-          Custom AI systems built around your operations — automating workflows,
-          eliminating manual overhead, and scaling with your business.
+          We build automations around how your business actually runs. Spend
+          less time on manual work and more time on the things that move the
+          needle.
         </p>
 
         <div

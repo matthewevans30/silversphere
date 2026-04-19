@@ -56,8 +56,8 @@ const D: Cfg = {
   sphereR: 200,
   sphereDotR: 1.1,
   sphereX: 0.78,
-  rotY: 0.25,
-  rotX: 0.125,
+  rotY: 0.125,
+  rotX: 0.0625,
   sphereSamples: 14,
   sphereGap: 2,
   sphereBaseOpacity: 0.03,
@@ -670,9 +670,10 @@ export default function DotGridColor({
   originsRef.current = origins;
   staggerRef.current = staggerDelays;
 
+  const inViewRef = useRef(true);
   const draw = useCallback((time: number) => {
     const canvas = canvasRef.current;
-    if (canvas) {
+    if (canvas && inViewRef.current) {
       const ctx = canvas.getContext("2d");
       if (ctx) {
         // Sweep progress (left→right reveal, easeOutExpo for non-linear rush)
@@ -734,6 +735,14 @@ export default function DotGridColor({
 
     observer.observe(canvas.parentElement ?? canvas);
 
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+      },
+      { threshold: 0 }
+    );
+    io.observe(canvas.parentElement ?? canvas);
+
     // Start dot sweep immediately
     sweepStartRef.current = performance.now();
 
@@ -748,6 +757,7 @@ export default function DotGridColor({
 
     return () => {
       observer.disconnect();
+      io.disconnect();
       clearTimeout(sphereTimer);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseleave", onLeave);

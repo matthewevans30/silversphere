@@ -9,18 +9,18 @@ const DotCube = dynamic(() => import("@/components/DotCube"), { ssr: false });
 
 const services = [
   {
-    title: "AI Automations",
-    body: "If you're doing the same thing twice, you probably shouldn't be. We find where your time is going and build workflows that handle it — so your team can focus on the work that actually needs a human.",
-    link: "/contact",
-  },
-  {
     title: "Custom Web Development",
     body: "Clean, fast websites and web apps built around your business — not a template someone else already used. If what you have isn't working, we'll build something that does.",
     link: "/contact",
   },
   {
-    title: "Deep Tech & Complex Integrations",
-    body: "APIs, data pipelines, systems that don't talk to each other — the harder technical problems most agencies pass on. We get into it.",
+    title: "AI Automations & Workflows",
+    body: "If you're doing the same thing twice, you probably shouldn't be. We find where your time is going and build workflows that handle it — so your team can focus on the work that actually needs a human.",
+    link: "/contact",
+  },
+  {
+    title: "On-site Workshops & Training",
+    body: "We come to your team and show you how to actually use these tools. Hands-on sessions built around your real workflows — so your people leave knowing what to use, when, and how.",
     link: "/contact",
   },
 ];
@@ -82,9 +82,8 @@ export default function WhatWeDo() {
             } text-[#909090] font-light max-w-2xl leading-relaxed mx-auto`}
             style={{ animationDelay: visible ? "0.2s" : undefined }}
           >
-            We work with small businesses and growing teams — bringing
-            best-in-class AI and automation to the people who need it most,
-            without the enterprise price tag or the overhead.
+            We work with small businesses and growing teams, bringing
+            best-in-class AI and automation to the people who need it most.
           </p>
         </div>
 

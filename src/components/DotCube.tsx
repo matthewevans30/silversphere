@@ -165,9 +165,10 @@ export default function DotCube({
   const pointsRef = useRef(points);
   pointsRef.current = points;
 
+  const inViewRef = useRef(true);
   const draw = useCallback((time: number) => {
     const canvas = canvasRef.current;
-    if (!canvas) {
+    if (!canvas || !inViewRef.current) {
       rafRef.current = requestAnimationFrame(draw);
       return;
     }
@@ -333,12 +334,22 @@ export default function DotCube({
     };
 
     observer.observe(canvas.parentElement ?? canvas);
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+      },
+      { threshold: 0 }
+    );
+    io.observe(canvas.parentElement ?? canvas);
+
     canvas.addEventListener("mousemove", onMove);
     canvas.addEventListener("mouseleave", onLeave);
     rafRef.current = requestAnimationFrame(draw);
 
     return () => {
       observer.disconnect();
+      io.disconnect();
       canvas.removeEventListener("mousemove", onMove);
       canvas.removeEventListener("mouseleave", onLeave);
       cancelAnimationFrame(rafRef.current);

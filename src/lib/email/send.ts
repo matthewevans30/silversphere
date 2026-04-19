@@ -3,7 +3,7 @@ import { Resend } from "resend";
 const resendKey = process.env.RESEND_API_KEY;
 const resend = resendKey ? new Resend(resendKey) : null;
 
-const FROM = process.env.EMAIL_FROM ?? "matthew@silversphere.com";
+const FROM = process.env.EMAIL_FROM ?? "matthew@silversphere.tech";
 const FROM_NAME = process.env.EMAIL_FROM_NAME ?? "Matthew — Silver Sphere";
 
 export interface SendArgs {

@@ -1,7 +1,8 @@
 // Branded HTML email templates. Dark theme matches the SilverSphere site.
 // Asset references use NEXT_PUBLIC_SITE_URL so they work in production.
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://silversphere.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://silversphere.tech";
+const SITE_LABEL = SITE.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const LOGO = `${SITE}/silversphereLogo.webp`;
 
 const BG = "#0a0a0a";
@@ -34,7 +35,7 @@ function shell(body: string, preheader = ""): string {
       </td></tr>
       <tr><td style="padding-top:24px; text-align:center; color:${DIM}; font-size:11px; line-height:1.6;">
         Silver Sphere Tech · The Woodlands, TX<br/>
-        <a href="${SITE}" style="color:${DIM}; text-decoration:underline;">silversphere.com</a>
+        <a href="${SITE}" style="color:${DIM}; text-decoration:underline;">${SITE_LABEL}</a>
       </td></tr>
     </table>
   </td></tr>
@@ -90,7 +91,7 @@ export function contactNotification(data: {
   return shell(
     `
     ${heading("New contact form submission")}
-    ${para("A new inquiry came in through silversphere.com.")}
+    ${para(`A new inquiry came in through ${SITE_LABEL}.`)}
     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%; margin:16px 0 24px; border-top:1px solid ${BORDER};">
       ${rows}
     </table>
