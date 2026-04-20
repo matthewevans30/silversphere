@@ -10,17 +10,17 @@ const DotCube = dynamic(() => import("@/components/DotCube"), { ssr: false });
 const services = [
   {
     title: "Custom Web Development",
-    body: "Clean, fast websites and web apps built around your business — not a template someone else already used. If what you have isn't working, we'll build something that does.",
+    body: "Custom websites and web apps built around your business. We discover exactly what you need, design it around your brand, and build it to look right and load fast. If what you have isn't working, we'll build something that does — and if it mostly works, we'll keep it running.",
     link: "/contact",
   },
   {
     title: "AI Automations & Workflows",
-    body: "If you're doing the same thing twice, you probably shouldn't be. We find where your time is going and build workflows that handle it — so your team can focus on the work that actually needs a human.",
+    body: "If you're doing the same thing twice, you most likely don't have to. We find where your time is going and build workflows that handle it, so your team can focus on the work that actually needs a human.",
     link: "/contact",
   },
   {
     title: "On-site Workshops & Training",
-    body: "We come to your team and show you how to actually use these tools. Hands-on sessions built around your real workflows — so your people leave knowing what to use, when, and how.",
+    body: "We come to your team and show you how to actually use these tools. Hands-on sessions built around your real workflows so your people leave knowing what to use, when, and how.",
     link: "/contact",
   },
 ];
@@ -96,10 +96,7 @@ export default function WhatWeDo() {
             } hidden md:block`}
             style={{ animationDelay: visible ? "0.3s" : undefined }}
           >
-            <DotCube
-              className="w-full h-[600px]"
-              pulse={hovered}
-            />
+            <DotCube className="w-full h-[600px]" pulse={hovered} />
           </div>
 
           {/* Right — unified service block */}
