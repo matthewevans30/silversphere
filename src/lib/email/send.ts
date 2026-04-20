@@ -6,14 +6,27 @@ const resend = resendKey ? new Resend(resendKey) : null;
 const FROM = process.env.EMAIL_FROM ?? "matthew@silversphere.tech";
 const FROM_NAME = process.env.EMAIL_FROM_NAME ?? "Matthew — Silver Sphere";
 
+export interface EmailAttachment {
+  filename: string;
+  content: string; // base64-encoded
+  contentType?: string;
+}
+
 export interface SendArgs {
   to: string | string[];
   subject: string;
   html: string;
   replyTo?: string;
+  attachments?: EmailAttachment[];
 }
 
-export async function sendEmail({ to, subject, html, replyTo }: SendArgs) {
+export async function sendEmail({
+  to,
+  subject,
+  html,
+  replyTo,
+  attachments,
+}: SendArgs) {
   if (!resend) {
     console.warn("[email] RESEND_API_KEY not set — skipping send:", subject);
     return { success: false, error: "RESEND_API_KEY not configured" };
@@ -26,6 +39,7 @@ export async function sendEmail({ to, subject, html, replyTo }: SendArgs) {
       subject,
       html,
       replyTo,
+      attachments,
     });
     if (result.error) {
       console.error("[email] send failed:", result.error);

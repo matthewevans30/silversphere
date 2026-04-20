@@ -6,6 +6,7 @@ import {
   eventSignupNotification,
   eventSignupConfirmation,
 } from "@/lib/email/templates";
+import { buildMay16Ics } from "@/lib/email/ics";
 import { addContactToBrevo } from "@/lib/brevo";
 
 export async function POST(req: Request) {
@@ -67,6 +68,13 @@ export async function POST(req: Request) {
     to: data.email,
     subject: "You're signed up — May 16 seminar",
     html: eventSignupConfirmation({ name: data.name }),
+    attachments: [
+      {
+        filename: "silversphere-may-16.ics",
+        content: Buffer.from(buildMay16Ics()).toString("base64"),
+        contentType: "text/calendar",
+      },
+    ],
   });
 
   if (data.subscribe) {

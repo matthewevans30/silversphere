@@ -5,13 +5,12 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://silversphere.tech";
 const SITE_LABEL = SITE.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const LOGO = `${SITE}/silversphereLogo.webp`;
 
-const BG = "#0a0a0a";
 const BOX = "#151515";
 const BORDER = "rgba(255,255,255,0.08)";
 const TEXT = "#e5e2e1";
-const MUTED = "#909090";
-const DIM = "#666";
-const ACCENT = "#007668";
+const MUTED = "#b8b8b8";
+const DIM = "#7a7a7a";
+const ACCENT = "#7cd6c5";
 
 function shell(body: string, preheader = ""): string {
   return `<!DOCTYPE html>
@@ -19,22 +18,24 @@ function shell(body: string, preheader = ""): string {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Silver Sphere</title>
+<meta name="color-scheme" content="dark light" />
+<meta name="supported-color-schemes" content="dark light" />
+<title>silversphere.tech</title>
 </head>
-<body style="margin:0; padding:0; background:${BG}; color:${TEXT}; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
-<span style="display:none; font-size:1px; color:${BG}; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden;">${preheader}</span>
-<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${BG};">
-  <tr><td align="center" style="padding:40px 20px;">
-    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;">
-      <tr><td style="padding-bottom:32px; text-align:center;">
-        <img src="${LOGO}" alt="Silver Sphere" width="48" height="48" style="display:inline-block; border:0;" />
-        <div style="font-family:'Space Grotesk',Helvetica,Arial,sans-serif; font-weight:700; font-size:16px; letter-spacing:-0.02em; color:${TEXT}; margin-top:8px;">SILVER SPHERE</div>
+<body style="margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+<span style="display:none; font-size:1px; color:#151515; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden;">${preheader}</span>
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+  <tr><td align="center" style="padding:48px 20px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:560px;">
+      <tr><td align="center" style="padding-bottom:28px;">
+        <img src="${LOGO}" alt="silversphere.tech" width="56" height="56" style="display:block; border:0; margin:0 auto;" />
+        <div style="font-family:'Space Grotesk',Helvetica,Arial,sans-serif; font-weight:700; font-size:14px; letter-spacing:0.08em; color:${TEXT}; margin-top:12px; text-transform:uppercase;">silversphere.tech</div>
       </td></tr>
-      <tr><td style="background:${BOX}; border:1px solid ${BORDER}; padding:40px 32px;">
+      <tr><td style="background:${BOX}; border:1px solid ${BORDER}; border-radius:4px; padding:48px 40px; text-align:center;">
         ${body}
       </td></tr>
-      <tr><td style="padding-top:24px; text-align:center; color:${DIM}; font-size:11px; line-height:1.6;">
-        Silver Sphere Tech · The Woodlands, TX<br/>
+      <tr><td style="padding:24px 16px 0; text-align:center; color:${DIM}; font-size:11px; line-height:1.7; letter-spacing:0.02em;">
+        Silver Sphere Tech &middot; The Woodlands, TX<br/>
         <a href="${SITE}" style="color:${DIM}; text-decoration:underline;">${SITE_LABEL}</a>
       </td></tr>
     </table>
@@ -45,15 +46,15 @@ function shell(body: string, preheader = ""): string {
 }
 
 function heading(text: string): string {
-  return `<h1 style="margin:0 0 16px; font-family:'Space Grotesk',Helvetica,Arial,sans-serif; font-weight:800; font-size:24px; color:${TEXT}; letter-spacing:-0.02em;">${text}</h1>`;
+  return `<h1 style="margin:0 0 20px; font-family:'Space Grotesk',Helvetica,Arial,sans-serif; font-weight:700; font-size:26px; line-height:1.25; color:${TEXT}; letter-spacing:-0.02em; text-align:center;">${text}</h1>`;
 }
 
 function para(text: string): string {
-  return `<p style="margin:0 0 16px; color:${MUTED}; font-size:15px; line-height:1.6;">${text}</p>`;
+  return `<p style="margin:0 0 16px; color:${MUTED}; font-size:15px; line-height:1.65; text-align:center;">${text}</p>`;
 }
 
 function row(label: string, value: string): string {
-  return `<tr><td style="padding:8px 16px 8px 0; color:${DIM}; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-family:monospace; vertical-align:top; width:120px;">${label}</td><td style="padding:8px 0; color:${TEXT}; font-size:14px;">${escapeHtml(
+  return `<tr><td style="padding:10px 20px 10px 0; color:${DIM}; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; font-family:monospace; vertical-align:top; width:110px; text-align:left;">${label}</td><td style="padding:10px 0; color:${TEXT}; font-size:14px; text-align:left;">${escapeHtml(
     value
   )}</td></tr>`;
 }
@@ -171,31 +172,19 @@ export function eventSignupConfirmation(data: { name: string }): string {
     ${para(
       `You're signed up for <strong style="color:${TEXT};">Practical AI for Businesses &amp; Professionals</strong> on <strong style="color:${TEXT};">${EVENT_DATE}</strong>.`
     )}
-    <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%; margin:16px 0 24px;">
-      <tr>
-        <td style="padding:8px 16px 8px 0; color:${DIM}; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-family:monospace; vertical-align:top; width:120px;">Date</td>
-        <td style="padding:8px 0; color:${TEXT}; font-size:14px;">${EVENT_DATE}</td>
-      </tr>
-      <tr>
-        <td style="padding:8px 16px 8px 0; color:${DIM}; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-family:monospace; vertical-align:top;">Time</td>
-        <td style="padding:8px 0; color:${TEXT}; font-size:14px;">${EVENT_TIME}</td>
-      </tr>
-      <tr>
-        <td style="padding:8px 16px 8px 0; color:${DIM}; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-family:monospace; vertical-align:top;">Venue</td>
-        <td style="padding:8px 0; color:${TEXT}; font-size:14px;">${EVENT_VENUE}<br/><span style="color:${MUTED};">${EVENT_LOCATION}</span></td>
-      </tr>
-      <tr>
-        <td style="padding:8px 16px 8px 0; color:${DIM}; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-family:monospace; vertical-align:top;">Cost</td>
-        <td style="padding:8px 0; color:${TEXT}; font-size:14px;">Free</td>
-      </tr>
+    <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:24px auto 28px; border-top:1px solid ${BORDER}; border-bottom:1px solid ${BORDER};">
+      ${row("Date", EVENT_DATE)}
+      ${row("Time", EVENT_TIME)}
+      <tr><td style="padding:10px 20px 10px 0; color:${DIM}; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; font-family:monospace; vertical-align:top; width:110px; text-align:left;">Venue</td><td style="padding:10px 0; color:${TEXT}; font-size:14px; text-align:left;">${EVENT_VENUE}<br/><span style="color:${MUTED};">${EVENT_LOCATION}</span></td></tr>
+      <tr><td style="padding:10px 20px 10px 0; color:${DIM}; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; font-family:monospace; vertical-align:top; text-align:left;">Cost</td><td style="padding:10px 0; color:${ACCENT}; font-size:14px; font-weight:600; text-align:left;">Free</td></tr>
     </table>
     ${para(
-      "90-minute seminar followed by 30 minutes of Q&amp;A and 30 minutes of open floor time for one-on-one conversations. You'll leave with a working automation idea and a template you can actually use."
+      "90-minute seminar followed by 30 minutes of Q&amp;A and 30 minutes of open floor time for one-on-one conversations."
     )}
     ${para(
-      "We'll send a calendar invite as we get closer. If you have questions between now and then, just reply to this email."
+      `A calendar invite is attached to this email. If you have any questions between now and then, just reply.`
     )}
-    ${para("— Matthew · silversphere.tech")}
+    ${para(`— Matthew · <a href="${SITE}" style="color:${ACCENT}; text-decoration:none;">${SITE_LABEL}</a>`)}
     `,
     `You're signed up for May 16`
   );

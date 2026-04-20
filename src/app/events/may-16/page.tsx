@@ -124,8 +124,9 @@ export default function May16Page() {
                     You&rsquo;re signed up
                   </h2>
                   <p className="text-[#909090] font-light">
-                    Check your inbox for confirmation. I&rsquo;ll send venue
-                    details and a calendar invite as we get closer.
+                    Check your inbox — we&rsquo;ve sent a confirmation with all
+                    the event details and a calendar invite attached.
+                    We&rsquo;ll follow up with reminders as we get closer.
                   </p>
                 </div>
               ) : (
