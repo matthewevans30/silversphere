@@ -56,7 +56,7 @@ export async function POST(req: Request) {
   void sendEmail({
     to: data.email,
     subject: "Got your message — we'll be in touch",
-    html: contactConfirmation({ name: data.name }),
+    html: contactConfirmation({ name: data.name, email: data.email }),
   });
 
   // Only AWAIT the notification to Matthew — that's the critical path

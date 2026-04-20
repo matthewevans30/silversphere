@@ -3,16 +3,26 @@
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://silversphere.tech";
 const SITE_LABEL = SITE.replace(/^https?:\/\//, "").replace(/\/$/, "");
-const LOGO = `${SITE}/silversphereLogo.webp`;
+const LOGO = `${SITE}/android-chrome-192x192.png`;
 
-const BOX = "#151515";
+const PAGE_BG = "#2a2a2a";
+const BOX = "#1c1c1c";
 const BORDER = "rgba(255,255,255,0.08)";
 const TEXT = "#e5e2e1";
 const MUTED = "#b8b8b8";
-const DIM = "#7a7a7a";
+const DIM = "#8a8a8a";
 const ACCENT = "#7cd6c5";
 
-function shell(body: string, preheader = ""): string {
+import { unsubscribeUrl } from "@/lib/unsubscribe";
+
+function shell(body: string, preheader = "", recipientEmail?: string): string {
+  const unsubBlock = recipientEmail
+    ? `<div style="margin-top:14px; color:${DIM}; font-size:11px; line-height:1.7;">
+          Didn&rsquo;t sign up for this? <a href="${unsubscribeUrl(
+            recipientEmail
+          )}" style="color:${DIM}; text-decoration:underline;">Unsubscribe</a> and we won&rsquo;t email you again.
+        </div>`
+    : "";
   return `<!DOCTYPE html>
 <html>
 <head>
@@ -22,21 +32,22 @@ function shell(body: string, preheader = ""): string {
 <meta name="supported-color-schemes" content="dark light" />
 <title>silversphere.tech</title>
 </head>
-<body style="margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
-<span style="display:none; font-size:1px; color:#151515; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden;">${preheader}</span>
-<table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+<body style="margin:0; padding:0; background:${PAGE_BG}; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+<span style="display:none; font-size:1px; color:${PAGE_BG}; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden;">${preheader}</span>
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${PAGE_BG};">
   <tr><td align="center" style="padding:48px 20px;">
-    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:560px;">
-      <tr><td align="center" style="padding-bottom:28px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:560px; background:${BOX}; border:1px solid ${BORDER}; border-radius:6px;">
+      <tr><td align="center" style="padding:40px 40px 8px;">
         <img src="${LOGO}" alt="silversphere.tech" width="56" height="56" style="display:block; border:0; margin:0 auto;" />
         <div style="font-family:'Space Grotesk',Helvetica,Arial,sans-serif; font-weight:700; font-size:14px; letter-spacing:0.08em; color:${TEXT}; margin-top:12px; text-transform:uppercase;">silversphere.tech</div>
       </td></tr>
-      <tr><td style="background:${BOX}; border:1px solid ${BORDER}; border-radius:4px; padding:48px 40px; text-align:center;">
+      <tr><td style="padding:24px 40px 40px; text-align:center;">
         ${body}
       </td></tr>
-      <tr><td style="padding:24px 16px 0; text-align:center; color:${DIM}; font-size:11px; line-height:1.7; letter-spacing:0.02em;">
+      <tr><td style="padding:20px 40px 28px; text-align:center; color:${DIM}; font-size:11px; line-height:1.7; letter-spacing:0.02em; border-top:1px solid ${BORDER};">
         Silver Sphere Tech &middot; The Woodlands, TX<br/>
         <a href="${SITE}" style="color:${DIM}; text-decoration:underline;">${SITE_LABEL}</a>
+        ${unsubBlock}
       </td></tr>
     </table>
   </td></tr>
@@ -105,18 +116,20 @@ export function contactNotification(data: {
   );
 }
 
-export function contactConfirmation(data: { name: string }): string {
+export function contactConfirmation(data: {
+  name: string;
+  email: string;
+}): string {
   return shell(
     `
     ${heading(
       `Thanks for reaching out, ${escapeHtml(data.name.split(" ")[0])}.`
     )}
-    ${para(
-      "We received your message and will be in contact shortly."
-    )}
+    ${para("We received your message and will be in contact shortly.")}
     ${para("— The Silver Sphere Team")}
     `,
-    "Got your message — we'll be in touch soon."
+    "Got your message — we'll be in touch soon.",
+    data.email
   );
 }
 
@@ -165,7 +178,10 @@ export function eventSignupNotification(data: {
   );
 }
 
-export function eventSignupConfirmation(data: { name: string }): string {
+export function eventSignupConfirmation(data: {
+  name: string;
+  email: string;
+}): string {
   return shell(
     `
     ${heading(`You're in, ${escapeHtml(data.name.split(" ")[0])}.`)}
@@ -184,15 +200,18 @@ export function eventSignupConfirmation(data: { name: string }): string {
     ${para(
       `A calendar invite is attached to this email. If you have any questions between now and then, just reply.`
     )}
-    ${para(`— Matthew · <a href="${SITE}" style="color:${ACCENT}; text-decoration:none;">${SITE_LABEL}</a>`)}
+    ${para(
+      `Matthew · <a href="${SITE}" style="color:${ACCENT}; text-decoration:none;">${SITE_LABEL}</a>`
+    )}
     `,
-    `You're signed up for May 16`
+    `You're signed up for May 16`,
+    data.email
   );
 }
 
 // ── Newsletter ───────────────────────────────────────────────────────────────
 
-export function newsletterWelcome(): string {
+export function newsletterWelcome(data: { email: string }): string {
   return shell(
     `
     ${heading("Welcome to the list.")}
@@ -204,6 +223,7 @@ export function newsletterWelcome(): string {
     )}
     ${para("— Matthew")}
     `,
-    "You're on the list."
+    "You're on the list.",
+    data.email
   );
 }
