@@ -101,7 +101,7 @@ export default function ContactPage() {
                     Message sent
                   </h2>
                   <p className="text-[#909090] font-light">
-                    Thanks for reaching out. I&rsquo;ll be in touch within 24
+                    Thanks for reaching out. We&rsquo;ll be in touch within 24
                     hours.
                   </p>
                 </div>

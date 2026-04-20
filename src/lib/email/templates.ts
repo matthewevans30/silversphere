@@ -52,12 +52,10 @@ function para(text: string): string {
   return `<p style="margin:0 0 16px; color:${MUTED}; font-size:15px; line-height:1.6;">${text}</p>`;
 }
 
-function button(href: string, label: string): string {
-  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0;"><tr><td style="border-radius:999px; background:#ffffff;"><a href="${href}" style="display:inline-block; padding:12px 28px; font-size:14px; font-weight:600; color:#000; text-decoration:none; border-radius:999px;">${label}</a></td></tr></table>`;
-}
-
 function row(label: string, value: string): string {
-  return `<tr><td style="padding:8px 16px 8px 0; color:${DIM}; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-family:monospace; vertical-align:top; width:120px;">${label}</td><td style="padding:8px 0; color:${TEXT}; font-size:14px;">${escapeHtml(value)}</td></tr>`;
+  return `<tr><td style="padding:8px 16px 8px 0; color:${DIM}; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-family:monospace; vertical-align:top; width:120px;">${label}</td><td style="padding:8px 0; color:${TEXT}; font-size:14px;">${escapeHtml(
+    value
+  )}</td></tr>`;
 }
 
 function escapeHtml(s: string): string {
@@ -97,7 +95,9 @@ export function contactNotification(data: {
     </table>
     <div style="border-top:1px solid ${BORDER}; padding-top:16px;">
       <div style="color:${DIM}; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-family:monospace; margin-bottom:8px;">Message</div>
-      <div style="color:${TEXT}; font-size:14px; line-height:1.6; white-space:pre-wrap;">${escapeHtml(data.message)}</div>
+      <div style="color:${TEXT}; font-size:14px; line-height:1.6; white-space:pre-wrap;">${escapeHtml(
+      data.message
+    )}</div>
     </div>
     `,
     `Contact from ${data.name}`
@@ -107,13 +107,15 @@ export function contactNotification(data: {
 export function contactConfirmation(data: { name: string }): string {
   return shell(
     `
-    ${heading(`Thanks for reaching out, ${escapeHtml(data.name.split(" ")[0])}.`)}
-    ${para("Got your message. I'll read it carefully and get back to you within 24 hours — usually sooner.")}
-    ${para("If it's urgent or you'd rather talk live, book a 30-min call below and we'll figure out what's worth building.")}
-    ${button(`${SITE}/contact`, "Book a Call")}
-    ${para("— Matthew")}
+    ${heading(
+      `Thanks for reaching out, ${escapeHtml(data.name.split(" ")[0])}.`
+    )}
+    ${para(
+      "We received your message and will be in contact shortly."
+    )}
+    ${para("— The Silver Sphere Team")}
     `,
-    "Got your message — I'll be in touch soon."
+    "Got your message — we'll be in touch soon."
   );
 }
 
@@ -150,7 +152,9 @@ export function eventSignupNotification(data: {
       data.hopes
         ? `<div style="border-top:1px solid ${BORDER}; padding-top:16px;">
            <div style="color:${DIM}; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-family:monospace; margin-bottom:8px;">Hopes</div>
-           <div style="color:${TEXT}; font-size:14px; line-height:1.6; white-space:pre-wrap;">${escapeHtml(data.hopes)}</div>
+           <div style="color:${TEXT}; font-size:14px; line-height:1.6; white-space:pre-wrap;">${escapeHtml(
+            data.hopes
+          )}</div>
          </div>`
         : ""
     }
@@ -163,7 +167,9 @@ export function eventSignupConfirmation(data: { name: string }): string {
   return shell(
     `
     ${heading(`You're in, ${escapeHtml(data.name.split(" ")[0])}.`)}
-    ${para(`You're signed up for <strong style="color:${TEXT};">Practical AI for Businesses &amp; Professionals</strong> on <strong style="color:${TEXT};">${EVENT_DATE}</strong>.`)}
+    ${para(
+      `You're signed up for <strong style="color:${TEXT};">Practical AI for Businesses &amp; Professionals</strong> on <strong style="color:${TEXT};">${EVENT_DATE}</strong>.`
+    )}
     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%; margin:16px 0 24px;">
       <tr>
         <td style="padding:8px 16px 8px 0; color:${DIM}; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-family:monospace; vertical-align:top; width:120px;">Date</td>
@@ -182,8 +188,12 @@ export function eventSignupConfirmation(data: { name: string }): string {
         <td style="padding:8px 0; color:${TEXT}; font-size:14px;">Free</td>
       </tr>
     </table>
-    ${para("90-min lecture · 30-min Q&amp;A · 30-min open floor. You'll leave with a working automation idea and a template you can actually use.")}
-    ${para("I'll send venue details and a calendar invite as we get closer. If you have questions between now and then, just reply to this email.")}
+    ${para(
+      "90-min lecture · 30-min Q&amp;A · 30-min open floor. You'll leave with a working automation idea and a template you can actually use."
+    )}
+    ${para(
+      "I'll send venue details and a calendar invite as we get closer. If you have questions between now and then, just reply to this email."
+    )}
     ${para("— Matthew")}
     `,
     `You're signed up for May 16`
@@ -196,8 +206,12 @@ export function newsletterWelcome(): string {
   return shell(
     `
     ${heading("Welcome to the list.")}
-    ${para("One short email a week. New tools, practical workflows, and what's actually worth paying attention to in AI and automation for businesses.")}
-    ${para("No pitch, no fluff. If it's not useful, unsubscribe anytime — no hard feelings.")}
+    ${para(
+      "One short email a week. New tools, practical workflows, and what's actually worth paying attention to in AI and automation for businesses."
+    )}
+    ${para(
+      "No pitch, no fluff. If it's not useful, unsubscribe anytime — no hard feelings."
+    )}
     ${para("— Matthew")}
     `,
     "You're on the list."
