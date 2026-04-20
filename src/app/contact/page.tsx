@@ -98,11 +98,10 @@ export default function ContactPage() {
               {submitted ? (
                 <div className="text-center py-8">
                   <h2 className="font-headline font-bold text-xl metal-text mb-3">
-                    Message sent
+                    Message sent.
                   </h2>
                   <p className="text-[#909090] font-light">
-                    Thanks for reaching out. We&rsquo;ll be in touch within 24
-                    hours.
+                    Thanks for reaching out. We&rsquo;ll be in touch shortly.
                   </p>
                 </div>
               ) : (
