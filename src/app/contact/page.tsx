@@ -76,11 +76,12 @@ export default function ContactPage() {
               Contact
             </span>
             <h1 className="font-headline font-black tracking-tighter uppercase metal-text text-5xl md:text-6xl mt-4 mb-4">
-              Let&rsquo;s talk
+              Get In Touch
             </h1>
             <p className="text-[#909090] font-light leading-relaxed max-w-2xl mx-auto">
               Got a project in mind, or just want to see what&rsquo;s possible?
-              Reach out — I&rsquo;ll get back to you within 24 hours.
+              <br />
+              Reach out and we&rsquo;ll get back to you within 24 hours.
             </p>
           </div>
 
@@ -190,7 +191,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <p className="mt-10 text-center text-[#555] text-sm font-light max-w-4xl mx-auto">
+          {/* <p className="mt-10 text-center text-[#555] text-sm font-light max-w-4xl mx-auto">
             Prefer to just book a call?{" "}
             <a
               href="#"
@@ -198,7 +199,7 @@ export default function ContactPage() {
             >
               Schedule here →
             </a>
-          </p>
+          </p> */}
         </div>
       </main>
       <Footer />

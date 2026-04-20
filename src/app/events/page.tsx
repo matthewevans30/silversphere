@@ -38,12 +38,12 @@ export default function EventsPage() {
               Events
             </span>
             <h1 className="font-headline font-black tracking-tighter uppercase metal-text text-5xl md:text-6xl mt-4 mb-4">
-              Free events in The Woodlands
+              Upcoming Events
             </h1>
             <p className="text-[#909090] font-light leading-relaxed max-w-2xl mx-auto">
               We run free events for business owners who want to learn what AI
-              can actually do for them. No hype. No sales pitch. Just practical
-              stuff you can use.
+              can actually do for them. Come to learn, network, and see
+              first-hand how real automations are being used.
             </p>
           </div>
 
@@ -91,10 +91,11 @@ export default function EventsPage() {
               </p>
 
               <p className="text-[#909090] font-light leading-relaxed mb-6">
-                Most people are using AI like a fancy search engine. There&rsquo;s
-                a real gap between what AI can do and what most businesses are
-                actually doing with it. This seminar is about closing that gap —
-                no pitch, no tech lecture, just practical stuff you can use.
+                Most people are using AI like a fancy search engine or chat bot.
+                There&rsquo;s a real gap between what AI can do now and what
+                most businesses are actually doing with it. This seminar is
+                about closing that gap — showcasing the tools that save your
+                business time and expand what you can do.
               </p>
 
               {/* What you'll learn */}
@@ -116,12 +117,14 @@ export default function EventsPage() {
               </div>
 
               <p className="text-[#666] font-light text-sm italic mb-8">
-                For business owners and professionals who&rsquo;ve used ChatGPT
-                but feel like they&rsquo;re scratching the surface.
+                For business owners and professionals who have used or are
+                curious about AI. No technical experience required.
               </p>
 
               <a
-                href="/events/may-16"
+                href="https://www.meetup.com/automating-your-business-processes-in-the-woodlands/events/314372491/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hero-btn-primary inline-block rounded-full bg-white text-black text-sm font-medium px-8 py-3 active:scale-95"
               >
                 Save Your Spot →
