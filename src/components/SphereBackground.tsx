@@ -15,12 +15,6 @@ const SPHERE_CX = W / 2;
 const SPHERE_CY = H / 2;
 const PERSPECTIVE = 3.5;
 
-// ── Vignette — black fades to transparent toward edges ────────────────────────
-// inner: fraction of half-width where black starts going transparent
-// outer: fraction of half-width where it reaches fully transparent
-const VIGNETTE_INNER = 0.62;
-const VIGNETTE_OUTER = 0.98;
-
 // ── Spotlights ────────────────────────────────────────────────────────────────
 const SPOTLIGHT_DEFAULT_OX = SPHERE_R * 0.62;
 const SPOTLIGHT_DEFAULT_OY = SPHERE_R * 0.62;
@@ -272,26 +266,6 @@ function render(
 
   // ── Clear to transparent ───────────────────────────────────────────────────
   ctx.clearRect(0, 0, w, h);
-
-  // ── Black background with alpha vignette (solid center → transparent edge) ─
-  const halfW = w / 2;
-  const innerR = halfW * VIGNETTE_INNER;
-  const outerR = halfW * VIGNETTE_OUTER;
-  const vignette = ctx.createRadialGradient(cx, cy, innerR, cx, cy, outerR);
-  vignette.addColorStop(0, "rgba(0,0,0,1)");
-  vignette.addColorStop(1, "rgba(0,0,0,0)");
-  // Solid black fill first, then punch out the vignette
-  ctx.fillStyle = "#000";
-  ctx.fillRect(0, 0, w, h);
-  // Now use destination-out to carve out the transparent edge
-  ctx.save();
-  ctx.globalCompositeOperation = "destination-out";
-  const mask = ctx.createRadialGradient(cx, cy, innerR, cx, cy, outerR);
-  mask.addColorStop(0, "rgba(0,0,0,0)"); // keep black in center
-  mask.addColorStop(1, "rgba(0,0,0,1)"); // erase to transparent at edge
-  ctx.fillStyle = mask;
-  ctx.fillRect(0, 0, w, h);
-  ctx.restore();
 
   // ── Glow ──────────────────────────────────────────────────────────────────
   if (glow.strength > 0) {
