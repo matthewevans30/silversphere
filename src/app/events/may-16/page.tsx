@@ -8,11 +8,13 @@ import Footer from "@/components/Footer";
 import bgHero from "@/assets/bg-custom.jpg";
 
 const bullets = [
-  "Where AI actually is right now — the big players and what's changed",
-  "Plain-English basics: LLMs, MCP, and n8n — what they are and why they matter",
-  "A live, working AI automation built in front of you",
-  "A live workflow sketch for a volunteer's real business",
-  "A workflow template to take home and use",
+  "Why most professionals are only scratching the surface of what AI can actually do — and what's sitting on the other side of that gap",
+  "The shift from AI as a writing tool to AI as an agent that takes action on your behalf",
+  "Real tools that connect AI directly to your workflow: email, calendar, files, social media, and more",
+  "A live demo of a working automation built and running in a production environment",
+  "A live workflow sketch built around a real volunteer from the audience, in real time",
+  "Key concepts explained in plain English: LLMs, MCP, N8N — no technical background required",
+  "How to identify your own first workflow before you walk out the door",
 ];
 
 export default function May16Page() {
@@ -76,35 +78,34 @@ export default function May16Page() {
               Seminar · The Woodlands
             </span>
             <h1 className="font-headline font-black tracking-tighter uppercase metal-text text-4xl md:text-5xl mt-4 mb-4">
-              Practical AI for Businesses &amp; Professionals
+              Practical AI for Businesses
+              <br />
+              &amp; Professionals
             </h1>
-            <p className="text-[#909090] font-light leading-relaxed max-w-2xl mx-auto">
-              90 minutes. No pitch, no tech lecture — just practical stuff you
-              can actually use.
+            <p className="text-[#909090] font-light leading-relaxed max-w-lg mx-auto">
+              Learn the real workflows and automations that change AI from a
+              tool to an agent working for you.
             </p>
-          </div>
 
-          {/* Event details grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-4 max-w-3xl mx-auto">
-            {[
-              { label: "Date", value: "Saturday, May 16, 2026" },
-              { label: "Time", value: "10:00 – 11:30 AM" },
-              { label: "Location", value: "The Woodlands, TX" },
-              { label: "Cost", value: "Free" },
-            ].map((d) => (
-              <div key={d.label}>
-                <div className="font-mono text-[10px] tracking-widest uppercase text-[#444] mb-1">
-                  {d.label}
-                </div>
-                <div className="text-[#c8c8c8] text-sm font-light">
-                  {d.value}
-                </div>
-              </div>
-            ))}
+            {/* Event quick-facts strip */}
+            <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 py-3 border-y border-white/10">
+              <span className="text-[#c8c8c8] text-sm font-light">
+                Saturday, May 16
+              </span>
+              <span className="text-[#333]">·</span>
+              <span className="text-[#c8c8c8] text-sm font-light">
+                10:00 – 11:30 AM
+              </span>
+              <span className="text-[#333]">·</span>
+              <span className="text-[#c8c8c8] text-sm font-light">
+                The Woodlands, TX
+              </span>
+              <span className="text-[#333]">·</span>
+              <span className="font-mono text-[10px] tracking-widest uppercase text-[#7cd6c5]">
+                Free
+              </span>
+            </div>
           </div>
-          <p className="text-center text-[#555] font-mono text-[10px] tracking-widest uppercase mb-14">
-            90-min lecture · 30-min Q&amp;A · 30-min open floor
-          </p>
 
           {/* Signup box */}
           <div className="relative max-w-2xl mx-auto">
@@ -130,7 +131,7 @@ export default function May16Page() {
               ) : (
                 <>
                   <h2 className="font-headline font-bold text-xl metal-text mb-6 text-center">
-                    Save your spot
+                    Save Your Spot
                   </h2>
                   <form onSubmit={onSubmit} className="flex flex-col gap-5">
                     <div className="grid md:grid-cols-2 gap-5">
@@ -172,7 +173,6 @@ export default function May16Page() {
                       <input
                         type="checkbox"
                         name="subscribe"
-                        defaultChecked
                         className="w-4 h-4 accent-[#007668]"
                       />
                       Also send me the weekly newsletter.
@@ -197,10 +197,23 @@ export default function May16Page() {
             </div>
           </div>
 
-          {/* What you'll learn */}
-          <div className="max-w-2xl mx-auto mt-20">
-            <h3 className="font-headline font-bold text-sm uppercase tracking-wide text-[#c8c8c8] mb-6 text-center">
-              What you&rsquo;ll learn
+          {/* Details — framed block */}
+          <div className="max-w-2xl mx-auto mt-16 border-y border-white/10 py-10 px-2">
+            <p className="text-[#909090] font-light leading-relaxed text-sm mb-6">
+              In this free 90-minute seminar, we will be covering the tools,
+              techniques, and workflows that are now available to professionals
+              through the recent advancements in AI. We will be discussing and
+              demoing custom tool configurations, tailored skills, and automated
+              workflows that go beyond just AI-generated email drafts. Apply
+              these systems to your personal and professional life to save time,
+              reduce overhead, and expand what you&rsquo;re capable of getting
+              done in a day. There will be emphasis on human-in-the-loop
+              approval to ensure quality and consistency in everything we
+              implement.
+            </p>
+
+            <h3 className="font-headline font-bold text-sm uppercase tracking-wide text-[#c8c8c8] mt-8 mb-4">
+              What we&rsquo;ll cover
             </h3>
             <ul className="space-y-3">
               {bullets.map((b) => (
@@ -213,7 +226,8 @@ export default function May16Page() {
                 </li>
               ))}
             </ul>
-            <p className="text-[#666] font-light text-sm italic mt-8 text-center">
+
+            <p className="text-[#666] font-light text-sm italic mt-8">
               For business owners and professionals who&rsquo;ve used ChatGPT
               but feel like they&rsquo;re scratching the surface.
             </p>

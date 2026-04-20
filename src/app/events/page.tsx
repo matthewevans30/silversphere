@@ -122,9 +122,7 @@ export default function EventsPage() {
               </p>
 
               <a
-                href="https://www.meetup.com/automating-your-business-processes-in-the-woodlands/events/314372491/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/events/may-16"
                 className="hero-btn-primary inline-block rounded-full bg-white text-black text-sm font-medium px-8 py-3 active:scale-95"
               >
                 Save Your Spot →

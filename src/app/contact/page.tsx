@@ -7,11 +7,13 @@ import Footer from "@/components/Footer";
 import bgHero from "@/assets/bg-custom.jpg";
 
 const reasons = [
-  "AI Automation",
-  "Web Development",
-  "Deep Tech",
-  "Not sure yet",
+  "Web / App Development",
+  "Automated Workflows & AI",
+  "On-site Workshop / Training",
+  "Technical Consulting",
+  "Site Maintenance / Takeover",
   "Attending an event",
+  "Not sure yet",
 ];
 
 const contactMethods = ["Email", "Phone", "Either"];

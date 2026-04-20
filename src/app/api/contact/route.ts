@@ -25,8 +25,9 @@ export async function POST(req: Request) {
   }
   const data = parsed.data;
 
-  try {
-    await prisma.submission.create({
+  // Fire DB write + user confirmation + Brevo in background — don't block response
+  void prisma.submission
+    .create({
       data: {
         kind: "contact",
         name: data.name,
@@ -38,38 +39,33 @@ export async function POST(req: Request) {
         subscribeOptIn: data.subscribe ?? false,
         source: data.source,
       },
-    });
+    })
+    .catch((err) => console.error("[api/contact] db error:", err));
 
-    if (data.subscribe) {
-      await prisma.newsletterSubscriber.upsert({
+  if (data.subscribe) {
+    void prisma.newsletterSubscriber
+      .upsert({
         where: { email: data.email },
         create: { email: data.email, name: data.name, source: "contact" },
         update: { unsubscribedAt: null },
-      });
-    }
-  } catch (err) {
-    console.error("[api/contact] db error:", err);
-    return NextResponse.json({ error: "Database error" }, { status: 500 });
+      })
+      .catch((err) => console.error("[api/contact] newsletter upsert:", err));
+    void addContactToBrevo(data.email, data.name);
   }
 
-  // Matthew notification
   void sendEmail({
+    to: data.email,
+    subject: "Got your message — we'll be in touch",
+    html: contactConfirmation({ name: data.name }),
+  });
+
+  // Only AWAIT the notification to Matthew — that's the critical path
+  await sendEmail({
     to: getNotifyEmails(),
     subject: `New contact: ${data.name}`,
     html: contactNotification(data),
     replyTo: data.email,
   });
-
-  // User confirmation
-  void sendEmail({
-    to: data.email,
-    subject: "Got your message — I'll be in touch",
-    html: contactConfirmation({ name: data.name }),
-  });
-
-  if (data.subscribe) {
-    void addContactToBrevo(data.email, data.name);
-  }
 
   return NextResponse.json({ success: true });
 }

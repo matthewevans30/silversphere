@@ -123,6 +123,7 @@ export function contactConfirmation(data: { name: string }): string {
 
 const EVENT_DATE = "Saturday, May 16, 2026";
 const EVENT_TIME = "10:00 – 11:30 AM";
+const EVENT_VENUE = "Kevin Brady Community Center, Room #121";
 const EVENT_LOCATION = "The Woodlands, TX";
 
 export function eventSignupNotification(data: {
@@ -180,8 +181,8 @@ export function eventSignupConfirmation(data: { name: string }): string {
         <td style="padding:8px 0; color:${TEXT}; font-size:14px;">${EVENT_TIME}</td>
       </tr>
       <tr>
-        <td style="padding:8px 16px 8px 0; color:${DIM}; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-family:monospace; vertical-align:top;">Location</td>
-        <td style="padding:8px 0; color:${TEXT}; font-size:14px;">${EVENT_LOCATION}</td>
+        <td style="padding:8px 16px 8px 0; color:${DIM}; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-family:monospace; vertical-align:top;">Venue</td>
+        <td style="padding:8px 0; color:${TEXT}; font-size:14px;">${EVENT_VENUE}<br/><span style="color:${MUTED};">${EVENT_LOCATION}</span></td>
       </tr>
       <tr>
         <td style="padding:8px 16px 8px 0; color:${DIM}; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-family:monospace; vertical-align:top;">Cost</td>
@@ -189,12 +190,12 @@ export function eventSignupConfirmation(data: { name: string }): string {
       </tr>
     </table>
     ${para(
-      "90-min lecture · 30-min Q&amp;A · 30-min open floor. You'll leave with a working automation idea and a template you can actually use."
+      "90-minute seminar followed by 30 minutes of Q&amp;A and 30 minutes of open floor time for one-on-one conversations. You'll leave with a working automation idea and a template you can actually use."
     )}
     ${para(
-      "I'll send venue details and a calendar invite as we get closer. If you have questions between now and then, just reply to this email."
+      "We'll send a calendar invite as we get closer. If you have questions between now and then, just reply to this email."
     )}
-    ${para("— Matthew")}
+    ${para("— Matthew · silversphere.tech")}
     `,
     `You're signed up for May 16`
   );

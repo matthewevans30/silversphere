@@ -335,6 +335,45 @@ export default function BrandGuide() {
           </div>
         </section>
 
+        {/* Patterns */}
+        <section className="mb-20">
+          <h2 className="font-mono text-[10px] tracking-widest text-[#444] uppercase mb-8">
+            Patterns
+          </h2>
+          <div className="flex flex-col gap-8">
+            <div>
+              <div className="text-[#888] text-sm font-medium mb-1">
+                Quick-facts strip
+              </div>
+              <p className="text-[#555] text-sm leading-relaxed mb-6">
+                Inline row of key details separated by thin dots, framed with
+                top/bottom hairline borders. For event pages, pricing summaries,
+                or any compact metadata block. Keep to 3–5 items; promote the
+                most important one with mono caps + teal accent.
+              </p>
+              <div className="border border-white/5 p-10 bg-black flex justify-center">
+                <div className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 py-3 border-y border-white/10">
+                  <span className="text-[#c8c8c8] text-sm font-light">
+                    Saturday, May 16
+                  </span>
+                  <span className="text-[#333]">·</span>
+                  <span className="text-[#c8c8c8] text-sm font-light">
+                    10:00 – 11:30 AM
+                  </span>
+                  <span className="text-[#333]">·</span>
+                  <span className="text-[#c8c8c8] text-sm font-light">
+                    The Woodlands, TX
+                  </span>
+                  <span className="text-[#333]">·</span>
+                  <span className="font-mono text-[10px] tracking-widest uppercase text-[#7cd6c5]">
+                    Free
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Spacing / misc note */}
         <section>
           <h2 className="font-mono text-[10px] tracking-widest text-[#444] uppercase mb-8">
