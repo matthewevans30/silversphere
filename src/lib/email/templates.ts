@@ -146,12 +146,14 @@ export function eventSignupNotification(data: {
   phone?: string;
   company?: string;
   hopes?: string;
+  heardFrom?: string;
 }): string {
   const rows = [
     row("Name", data.name),
     row("Email", data.email),
     data.phone ? row("Phone", data.phone) : "",
     data.company ? row("Company", data.company) : "",
+    data.heardFrom ? row("Heard via", data.heardFrom) : "",
   ]
     .filter(Boolean)
     .join("");

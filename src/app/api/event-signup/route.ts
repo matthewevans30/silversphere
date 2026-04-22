@@ -35,6 +35,7 @@ export async function POST(req: Request) {
         phone: data.phone,
         company: data.company,
         hopes: data.hopes,
+        heardFrom: data.heardFrom,
         eventId: data.eventId,
         subscribeOptIn: data.subscribe ?? true,
         source: data.source,

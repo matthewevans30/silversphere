@@ -19,6 +19,7 @@ model Submission {
   company          String?
   eventId          String?  // e.g. "may-16-2026"
   hopes            String?  // event signup: what they hope to get
+  heardFrom        String?  // event signup: how they heard about it
   subscribeOptIn   Boolean  @default(false)
   source           String?  // referrer or form URL
   meta             Json?

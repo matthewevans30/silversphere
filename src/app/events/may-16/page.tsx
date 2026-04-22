@@ -7,6 +7,17 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import bgHero from "@/assets/bg-custom.jpg";
 
+const heardFromOptions = [
+  "Word of mouth",
+  "Flyer",
+  "TikTok / Instagram",
+  "Reddit",
+  "Meetup.com",
+  "Woodlands Online",
+  "Email list",
+  "Other",
+];
+
 const bullets = [
   "Why most professionals are only scratching the surface of what AI can actually do — and what's sitting on the other side of that gap",
   "The shift from AI as a writing tool to AI as an agent that takes action on your behalf",
@@ -36,6 +47,7 @@ export default function May16Page() {
       phone: (formData.get("phone") as string) || undefined,
       company: (formData.get("company") as string) || undefined,
       hopes: (formData.get("hopes") as string) || undefined,
+      heardFrom: (formData.get("heardFrom") as string) || undefined,
       subscribe: formData.get("subscribe") === "on",
       eventId: "may-16-2026",
       source: pathname ?? "/events/may-16",
@@ -169,6 +181,20 @@ export default function May16Page() {
                       placeholder="Anything you're hoping to get out of this? (optional)"
                       className="form-input bg-[#0e0e0e] border-white/[0.06] resize-none"
                     />
+                    <select
+                      name="heardFrom"
+                      defaultValue=""
+                      className="form-input bg-[#0e0e0e] border-white/[0.06]"
+                    >
+                      <option value="" disabled>
+                        How did you hear about us? (optional)
+                      </option>
+                      {heardFromOptions.map((o) => (
+                        <option key={o} value={o}>
+                          {o}
+                        </option>
+                      ))}
+                    </select>
 
                     <label className="flex items-center gap-3 cursor-pointer text-[#909090] font-light text-sm">
                       <input

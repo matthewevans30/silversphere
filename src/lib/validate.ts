@@ -26,6 +26,7 @@ export const eventSignupSchema = z.object({
   phone: optStr,
   company: optStr,
   hopes: optStr,
+  heardFrom: optStr,
   subscribe: z.boolean().optional().default(true),
   eventId: z.string().default("may-16-2026"),
   source: optStr,
