@@ -85,6 +85,15 @@ export default function ContactPage() {
               <br />
               Reach out and we&rsquo;ll get back to you within 24 hours.
             </p>
+            <p className="mt-6 text-[#666] font-light text-sm">
+              Or{" "}
+              <a
+                href="/calendar"
+                className="text-[#7cd6c5] hover:text-[#a0e8da] transition-colors"
+              >
+                book a call directly →
+              </a>
+            </p>
           </div>
 
           <div className="relative max-w-4xl mx-auto">
