@@ -216,12 +216,12 @@ export function eventSignupConfirmation(data: {
 export function newsletterWelcome(data: { email: string }): string {
   return shell(
     `
-    ${heading("Welcome to the list.")}
+    ${heading("Hello and welcome from silversphere.tech!")}
     ${para(
-      "One short email a week. New tools, practical workflows, and what's actually worth paying attention to in AI and automation for businesses."
+      "We'll be sharing one short email a week regarding new tools, practical workflows, and what's worth paying attention to in AI and automation for businesses."
     )}
     ${para(
-      "No pitch, no fluff. If it's not useful, unsubscribe anytime — no hard feelings."
+      "If this landed in your spam, be sure to add us to your contacts to ensure you get our future emails."
     )}
     ${para("— Matthew")}
     `,

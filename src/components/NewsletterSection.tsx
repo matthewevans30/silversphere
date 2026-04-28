@@ -57,7 +57,9 @@ export default function NewsletterSection({
     >
       <div className="relative max-w-3xl mx-auto">
         <div
-          className={`${visible ? "animate-fade-up" : "opacity-0"} relative bg-[#151515] border border-white/[0.06] p-10 md:p-14 text-center`}
+          className={`${
+            visible ? "animate-fade-up" : "opacity-0"
+          } relative bg-[#151515] border border-white/[0.06] p-10 md:p-14 text-center`}
           style={{ boxShadow: "0 4px 40px rgba(0,0,0,0.6)" }}
         >
           <div className="absolute top-0 left-0 w-4 h-4 border-t border-l border-white/20" />
@@ -72,13 +74,14 @@ export default function NewsletterSection({
             Practical AI, weekly
           </h2>
           <p className="text-[#909090] font-light mb-8 max-w-lg mx-auto">
-            One short email a week — new tools, workflows, and what&rsquo;s
-            actually worth paying attention to.
+            One short email a week — new tools, workflows, local events and
+            what&rsquo;s worth paying attention to.
           </p>
 
           {status === "done" ? (
             <p className="text-[#7cd6c5] text-sm font-light">
-              You&rsquo;re on the list. Check your inbox.
+              You&rsquo;re on the list. Check your inbox (and spam folder, just
+              in case) for a welcome email.
             </p>
           ) : (
             <form

@@ -69,6 +69,7 @@ export async function POST(req: Request) {
     to: data.email,
     subject: "You're signed up — May 16 seminar",
     html: eventSignupConfirmation({ name: data.name, email: data.email }),
+    unsubscribeEmail: data.email,
     attachments: [
       {
         filename: "silversphere-may-16.ics",

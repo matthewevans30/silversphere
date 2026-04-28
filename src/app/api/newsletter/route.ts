@@ -38,6 +38,7 @@ export async function POST(req: Request) {
     to: email,
     subject: "Welcome to the list",
     html: newsletterWelcome({ email }),
+    unsubscribeEmail: email,
   });
   void addContactToBrevo(email, name);
 

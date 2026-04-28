@@ -21,9 +21,8 @@ export default function SubscribePage() {
             Stay in the loop
           </h1>
           <p className="text-[#909090] font-light leading-relaxed max-w-xl mx-auto">
-            Drop your email below for a weekly short on what&rsquo;s worth
-            paying attention to in AI and automation for businesses. Real
-            workflows, real tools. No fluff.
+            Drop your email below for weekly updates on what&rsquo;s worth
+            paying attention to in AI and automation for businesses.
           </p>
         </div>
         <NewsletterSection source="subscribe" />

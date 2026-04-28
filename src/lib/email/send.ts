@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { unsubscribeUrl } from "@/lib/unsubscribe";
 
 const resendKey = process.env.RESEND_API_KEY;
 const resend = resendKey ? new Resend(resendKey) : null;
@@ -18,6 +19,8 @@ export interface SendArgs {
   html: string;
   replyTo?: string;
   attachments?: EmailAttachment[];
+  // When set, adds RFC 8058 one-click List-Unsubscribe headers for this recipient.
+  unsubscribeEmail?: string;
 }
 
 export async function sendEmail({
@@ -26,10 +29,18 @@ export async function sendEmail({
   html,
   replyTo,
   attachments,
+  unsubscribeEmail,
 }: SendArgs) {
   if (!resend) {
     console.warn("[email] RESEND_API_KEY not set — skipping send:", subject);
     return { success: false, error: "RESEND_API_KEY not configured" };
+  }
+
+  const headers: Record<string, string> = {};
+  if (unsubscribeEmail) {
+    const url = unsubscribeUrl(unsubscribeEmail);
+    headers["List-Unsubscribe"] = `<${url}>`;
+    headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click";
   }
 
   try {
@@ -40,6 +51,7 @@ export async function sendEmail({
       html,
       replyTo,
       attachments,
+      headers: Object.keys(headers).length ? headers : undefined,
     });
     if (result.error) {
       console.error("[email] send failed:", result.error);
