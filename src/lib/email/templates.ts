@@ -216,7 +216,7 @@ export function eventSignupConfirmation(data: {
 export function newsletterWelcome(data: { email: string }): string {
   return shell(
     `
-    ${heading("Hello and welcome from silversphere.tech!")}
+    ${heading("Hello and welcome!")}
     ${para(
       "We'll be sharing one short email a week regarding new tools, practical workflows, and what's worth paying attention to in AI and automation for businesses."
     )}
