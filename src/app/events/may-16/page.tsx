@@ -106,7 +106,11 @@ export default function May16Page() {
               </span>
               <span className="text-[#333]">·</span>
               <span className="text-[#c8c8c8] text-sm font-light">
-                10:00 – 11:30 AM
+                10:00 – 11:30 AM seminar
+              </span>
+              <span className="text-[#333]">·</span>
+              <span className="text-[#c8c8c8] text-sm font-light">
+                Q&amp;A until 12:30 PM
               </span>
               <span className="text-[#333]">·</span>
               <span className="text-[#c8c8c8] text-sm font-light">
@@ -200,7 +204,7 @@ export default function May16Page() {
                       <input
                         type="checkbox"
                         name="subscribe"
-                        className="w-4 h-4 accent-[#007668]"
+                        className="w-4 h-4 accent-[#1a6878]"
                       />
                       Also send me the weekly newsletter.
                     </label>

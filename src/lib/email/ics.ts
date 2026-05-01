@@ -1,7 +1,7 @@
 const EVENT_UID = "may-16-2026@silversphere.tech";
 const EVENT_TITLE = "Practical AI for Businesses & Professionals";
 const EVENT_DESCRIPTION =
-  "Free 90-minute seminar on practical AI tools and workflows, followed by 30 minutes of Q&A and 30 minutes of open floor for one-on-one conversations.\\n\\nHosted by Silver Sphere Tech. https://silversphere.tech/seminar";
+  "Free 90-minute seminar on practical AI tools and workflows from 10:00 to 11:30 AM, followed by optional Q&A and open floor time until 12:30 PM.\\n\\nHosted by Silver Sphere Tech. https://silversphere.tech/seminar";
 const EVENT_LOCATION =
   "Kevin Brady Community Center, Room #121, The Woodlands, TX";
 // 2026-05-16 10:00 America/Chicago (CDT = UTC-5) → 15:00 UTC

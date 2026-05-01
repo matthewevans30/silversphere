@@ -136,7 +136,7 @@ export function contactConfirmation(data: {
 // ── Event signup ─────────────────────────────────────────────────────────────
 
 const EVENT_DATE = "Saturday, May 16, 2026";
-const EVENT_TIME = "10:00 – 11:30 AM";
+const EVENT_TIME = "10:00 – 11:30 AM seminar; optional Q&A and open floor until 12:30 PM";
 const EVENT_VENUE = "Kevin Brady Community Center, Room #121";
 const EVENT_LOCATION = "The Woodlands, TX";
 
@@ -197,7 +197,7 @@ export function eventSignupConfirmation(data: {
       <tr><td style="padding:10px 20px 10px 0; color:${DIM}; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; font-family:monospace; vertical-align:top; text-align:left;">Cost</td><td style="padding:10px 0; color:${ACCENT}; font-size:14px; font-weight:600; text-align:left;">Free</td></tr>
     </table>
     ${para(
-      "90-minute seminar followed by 30 minutes of Q&amp;A and 30 minutes of open floor time for one-on-one conversations."
+      "The 90-minute seminar runs from 10:00 to 11:30 AM, followed by optional Q&amp;A and open floor time until 12:30 PM."
     )}
     ${para(
       `A calendar invite is attached to this email. If you have any questions between now and then, just reply.`

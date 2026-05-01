@@ -71,7 +71,10 @@ export default function EventsPage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-4">
                 {[
                   { label: "Date", value: "Saturday, May 16, 2026" },
-                  { label: "Time", value: "10:00 – 11:30 AM" },
+                  {
+                    label: "Time",
+                    value: "10:00 – 11:30 AM; optional Q&A until 12:30 PM",
+                  },
                   { label: "Location", value: "The Woodlands, TX" },
                   { label: "Cost", value: "Free" },
                 ].map((d) => (
@@ -87,7 +90,7 @@ export default function EventsPage() {
               </div>
 
               <p className="text-[#555] font-mono text-[10px] tracking-widest uppercase mb-10">
-                90-min lecture · 30-min Q&amp;A · 30-min open floor
+                90-min seminar · optional Q&amp;A and open floor until 12:30 PM
               </p>
 
               <p className="text-[#909090] font-light leading-relaxed mb-6">

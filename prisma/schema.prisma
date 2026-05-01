@@ -9,7 +9,7 @@ datasource db {
 model Submission {
   id               String   @id @default(cuid())
   createdAt        DateTime @default(now())
-  kind             String   // "contact" | "event_signup"
+  kind             String // "contact" | "event_signup"
   name             String?
   email            String
   phone            String?
@@ -17,11 +17,11 @@ model Submission {
   reason           String?
   message          String?
   company          String?
-  eventId          String?  // e.g. "may-16-2026"
-  hopes            String?  // event signup: what they hope to get
-  heardFrom        String?  // event signup: how they heard about it
+  eventId          String? // e.g. "may-16-2026"
+  hopes            String? // event signup: what they hope to get
+  heardFrom        String? // event signup: how they heard about it
   subscribeOptIn   Boolean  @default(false)
-  source           String?  // referrer or form URL
+  source           String? // referrer or form URL
   meta             Json?
 
   @@index([kind])
@@ -35,7 +35,116 @@ model NewsletterSubscriber {
   name           String?
   createdAt      DateTime  @default(now())
   unsubscribedAt DateTime?
-  source         String?   // "home" | "contact" | "subscribe" | "event_signup"
+  source         String? // "home" | "contact" | "subscribe" | "event_signup"
 
+  @@index([createdAt])
+}
+
+model LeadSearchRun {
+  id             String   @id @default(cuid())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  source         String // "serpapi_google_maps" | "google_places"
+  industry       String
+  location       String
+  zipCode        String?
+  query          String
+  pageOffset     Int      @default(0)
+  status         String   @default("queued") // queued | running | complete | failed
+  resultCount    Int      @default(0)
+  duplicateCount Int      @default(0)
+  error          String?
+  meta           Json?
+
+  businesses LeadBusiness[]
+
+  @@unique([source, query, pageOffset])
+  @@index([status])
+  @@index([industry, zipCode])
+  @@index([createdAt])
+}
+
+model LeadBusiness {
+  id            String   @id @default(cuid())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  source        String
+  sourceId      String?
+  businessKey   String   @unique
+  name          String
+  category      String?
+  industry      String?
+  address       String?
+  city          String?
+  state         String?
+  zipCode       String?
+  latitude      Float?
+  longitude     Float?
+  phone         String?
+  websiteUrl    String?
+  websiteDomain String?
+  rating        Float?
+  reviewCount   Int?
+  status        String   @default("discovered") // discovered | enriched | audited | qualified | drafted | reviewed | ignored
+  lastSeenAt    DateTime @default(now())
+  searchRunId   String?
+  raw           Json?
+
+  searchRun LeadSearchRun?      @relation(fields: [searchRunId], references: [id], onDelete: SetNull)
+  audits    LeadWebsiteAudit[]
+  drafts    LeadOutreachDraft[]
+
+  @@unique([source, sourceId])
+  @@index([status])
+  @@index([industry, zipCode])
+  @@index([websiteDomain])
+  @@index([createdAt])
+}
+
+model LeadWebsiteAudit {
+  id               String   @id @default(cuid())
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  businessId       String
+  model            String?
+  fitScore         Int?
+  websiteScore     Int?
+  priority         String?
+  confidence       Float?
+  recommendedOffer String?
+  outreachAngle    String?
+  reasoningSummary String?
+  problems         Json?
+  pageSignals      Json?
+  auditJson        Json?
+
+  business LeadBusiness @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+  @@index([fitScore])
+  @@index([websiteScore])
+  @@index([priority])
+  @@index([createdAt])
+}
+
+model LeadOutreachDraft {
+  id         String    @id @default(cuid())
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  businessId String
+  auditId    String?
+  channel    String    @default("email") // email | call | direct_mail | linkedin
+  subject    String?
+  body       String
+  status     String    @default("draft") // draft | approved | sent | rejected
+  approvedAt DateTime?
+  sentAt     DateTime?
+  meta       Json?
+
+  business LeadBusiness @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+  @@index([auditId])
+  @@index([channel, status])
   @@index([createdAt])
 }

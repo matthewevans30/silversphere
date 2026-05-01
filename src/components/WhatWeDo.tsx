@@ -43,7 +43,7 @@ export default function WhatWeDo() {
     return () => observer.disconnect();
   }, []);
 
-  const accent = "#007668";
+  const accent = "#1a6878";
 
   return (
     <section
