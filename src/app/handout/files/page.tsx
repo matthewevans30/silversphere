@@ -45,9 +45,10 @@ export default async function HandoutPage() {
               The Takeaways
             </h1>
             <p className="text-[#909090] font-light leading-relaxed max-w-lg mx-auto">
-              Everything we covered, ready to download. Start with{" "}
-              <span className="text-[#c8c8c8]">Start Here!</span> if you&rsquo;re
-              not sure where to begin.
+              Everything we covered, ready to download.
+              <br />
+              Start with <span className="text-[#c8c8c8]">Start Here! </span> if
+              you&rsquo;re not sure where to begin.
             </p>
           </div>
 
