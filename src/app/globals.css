@@ -54,6 +54,19 @@ body {
   color: #e5e2e1;
 }
 
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+label:has(> input[type="checkbox"]),
+label:has(> input[type="radio"]),
+summary {
+  cursor: pointer;
+}
+
+button:disabled,
+[role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 .metal-text {
   background: linear-gradient(180deg, #e8e8e8 0%, #959595 100%);
   -webkit-background-clip: text;
