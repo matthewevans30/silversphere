@@ -211,6 +211,58 @@ export function eventSignupConfirmation(data: {
   );
 }
 
+// ── AIRN handout ─────────────────────────────────────────────────────────────
+
+export function handoutDelivery(data: { name?: string; email: string }): string {
+  const firstName = data.name ? escapeHtml(data.name.split(" ")[0]) : null;
+  const link = `${SITE}/airn/handout`;
+  return shell(
+    `
+    ${heading(firstName ? `Here it is, ${firstName}.` : "Here's your handout.")}
+    ${para(
+      "Everything we covered at the AIRN seminar on May 16 — workflows, tools, and the prompts we walked through — is collected on the page below."
+    )}
+    <div style="text-align:center; margin:28px 0;">
+      <a href="${link}" style="display:inline-block; background:${TEXT}; color:#0a0a0a; text-decoration:none; font-family:'Space Grotesk',Helvetica,Arial,sans-serif; font-weight:600; font-size:14px; padding:14px 28px; border-radius:999px; letter-spacing:0.02em;">Open the handout</a>
+    </div>
+    ${para(
+      `Or paste this into your browser: <a href="${link}" style="color:${ACCENT}; text-decoration:none;">${link}</a>`
+    )}
+    ${para(
+      "You can grab individual files or download everything as a zip. Questions while you're working through it? Just reply."
+    )}
+    ${para(
+      `Matthew · <a href="${SITE}" style="color:${ACCENT}; text-decoration:none;">${SITE_LABEL}</a>`
+    )}
+    `,
+    "Your AIRN seminar handout is ready.",
+    data.email
+  );
+}
+
+export function handoutNotification(data: {
+  name?: string;
+  email: string;
+}): string {
+  const rows = [
+    data.name ? row("Name", data.name) : "",
+    row("Email", data.email),
+  ]
+    .filter(Boolean)
+    .join("");
+
+  return shell(
+    `
+    ${heading("Handout requested")}
+    ${para("Someone grabbed the AIRN seminar handout.")}
+    <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%; margin:16px 0 24px; border-top:1px solid ${BORDER};">
+      ${rows}
+    </table>
+    `,
+    `Handout request from ${data.name ?? data.email}`
+  );
+}
+
 // ── Newsletter ───────────────────────────────────────────────────────────────
 
 export function newsletterWelcome(data: { email: string }): string {

@@ -33,6 +33,14 @@ export const eventSignupSchema = z.object({
 });
 export type EventSignupPayload = z.infer<typeof eventSignupSchema>;
 
+export const handoutSchema = z.object({
+  email,
+  name: optStr,
+  subscribe: z.boolean().optional().default(false),
+  source: optStr,
+});
+export type HandoutPayload = z.infer<typeof handoutSchema>;
+
 export const newsletterSchema = z.object({
   email,
   name: optStr,
