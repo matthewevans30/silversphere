@@ -3,7 +3,7 @@ import path from "node:path";
 import JSZip from "jszip";
 
 const HANDOUT_DIR = "AI_Automations_Takeaways";
-const ZIP_FILENAME = "AIRN-Automations-Takeaways.zip";
+const ZIP_FILENAME = "Practical-AI-Seminar-Takeaways.zip";
 
 export async function GET() {
   const dir = path.join(process.cwd(), "public", HANDOUT_DIR);

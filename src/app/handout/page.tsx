@@ -14,7 +14,7 @@ const takeaways = [
   "A short checklist for identifying your first workflow this week",
 ];
 
-export default function AirnHandoutPage() {
+export default function HandoutSignupPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +31,7 @@ export default function AirnHandoutPage() {
       name: (formData.get("name") as string) || undefined,
       email: (formData.get("email") as string) ?? "",
       subscribe: formData.get("subscribe") === "on",
-      source: pathname ?? "/airn",
+      source: pathname ?? "/handout",
     };
 
     try {
@@ -67,7 +67,7 @@ export default function AirnHandoutPage() {
         <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-12 py-24">
           <div className="text-center mb-12">
             <span className="font-mono text-[10px] tracking-widest uppercase text-[#444]">
-              AIRN Automations · May 16 Seminar Handout
+              Practical AI for Businesses &amp; Professionals · May 16
             </span>
             <h1 className="font-headline font-black tracking-tighter uppercase metal-text text-4xl md:text-5xl mt-4 mb-4">
               Your Seminar

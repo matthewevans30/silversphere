@@ -211,16 +211,16 @@ export function eventSignupConfirmation(data: {
   );
 }
 
-// ── AIRN handout ─────────────────────────────────────────────────────────────
+// ── Seminar handout ──────────────────────────────────────────────────────────
 
 export function handoutDelivery(data: { name?: string; email: string }): string {
   const firstName = data.name ? escapeHtml(data.name.split(" ")[0]) : null;
-  const link = `${SITE}/airn/handout`;
+  const link = `${SITE}/handout/files`;
   return shell(
     `
     ${heading(firstName ? `Here it is, ${firstName}.` : "Here's your handout.")}
     ${para(
-      "Everything we covered at the AIRN seminar on May 16 — workflows, tools, and the prompts we walked through — is collected on the page below."
+      "Everything we covered at Practical AI for Businesses &amp; Professionals on May 16 — workflows, tools, and the prompts we walked through — is collected on the page below."
     )}
     <div style="text-align:center; margin:28px 0;">
       <a href="${link}" style="display:inline-block; background:${TEXT}; color:#0a0a0a; text-decoration:none; font-family:'Space Grotesk',Helvetica,Arial,sans-serif; font-weight:600; font-size:14px; padding:14px 28px; border-radius:999px; letter-spacing:0.02em;">Open the handout</a>
@@ -235,7 +235,7 @@ export function handoutDelivery(data: { name?: string; email: string }): string 
       `Matthew · <a href="${SITE}" style="color:${ACCENT}; text-decoration:none;">${SITE_LABEL}</a>`
     )}
     `,
-    "Your AIRN seminar handout is ready.",
+    "Your seminar handout is ready.",
     data.email
   );
 }
@@ -254,7 +254,7 @@ export function handoutNotification(data: {
   return shell(
     `
     ${heading("Handout requested")}
-    ${para("Someone grabbed the AIRN seminar handout.")}
+    ${para("Someone grabbed the May 16 seminar handout.")}
     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%; margin:16px 0 24px; border-top:1px solid ${BORDER};">
       ${rows}
     </table>

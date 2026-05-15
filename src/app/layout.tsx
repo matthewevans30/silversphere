@@ -14,9 +14,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "SILVER SPHERE | AI Automation",
+  title: "Silver Sphere | The Woodlands AI, Automation & Web Agency",
   description:
-    "Silver Sphere architects bespoke automation systems that weave intelligence into your operational fabric.",
+    "AI automations, custom software, and modern web for businesses in The Woodlands, TX. We build the systems that take real work off your plate.",
   icons: {
     icon: [
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
