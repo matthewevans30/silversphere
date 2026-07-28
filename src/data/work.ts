@@ -612,6 +612,7 @@ export const projects: Project[] = [
       "Built the TCPA/A2P consent system enforced at the send path.",
       "Built scheduled pre-arrival outreach on a job queue.",
       "Built auth, subscription billing, and tier-based property limits.",
+      "Awarded Best Pitch at an Austin networking event, January 2024.",
     ],
     stack: [
       "Next.js",
@@ -629,8 +630,8 @@ export const projects: Project[] = [
       "Tailwind",
     ],
     facts: [
+      { label: "Austin networking event", value: "Best Pitch" },
       { label: "Messaging channels", value: "2" },
-      { label: "Role", value: "Solo build" },
       { label: "Compliance", value: "TCPA / A2P" },
     ],
   },
@@ -646,9 +647,9 @@ export const projects: Project[] = [
     statusLabel: "Concept build",
     kicker: "Real Estate · Interaction Design",
     tagline:
-      "A luxury-realty concept site built to show what the high end of a realtor's brand can look like. It won best pitch at a startup pitch night in Austin.",
+      "A luxury-realty concept site built to show what the high end of a realtor's brand can look like.",
     summary:
-      "Not a client site. A spec build made to show what a high-end realtor site can feel like, and to prove the point in a room full of people. It took best pitch at an Austin startup pitch night.",
+      "Not a client site. A spec build made to show what a high-end realtor site can feel like, from the brand down to the way every path ends at contacting the agent.",
     coverHeading: "A brand before a business",
     cover: shot(
       "jb-main",
@@ -682,13 +683,12 @@ export const projects: Project[] = [
       "Designed and built the entire concept site, from brand direction through to build.",
       "Built the conversion paths — every section routes toward contacting the agent.",
       "Art-directed the imagery and listing presentation for a luxury price point.",
-      "Pitched it at an Austin startup pitch night, where it won best pitch.",
     ],
     stack: ["Eleventy", "Nunjucks", "SASS", "JavaScript"],
     facts: [
       { label: "Type", value: "Spec build" },
-      { label: "Austin pitch night", value: "Best pitch" },
       { label: "Focus", value: "Conversion" },
+      { label: "Scope", value: "Brand + build" },
     ],
   },
 

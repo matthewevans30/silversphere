@@ -782,13 +782,26 @@ export default function DotGridColor({
     );
     io.observe(canvas.parentElement ?? canvas);
 
-    // Start dot sweep immediately
-    sweepStartRef.current = performance.now();
+    // With reduced motion we render a single composed frame, so the timings are
+    // backdated to their finished state. Without this the one frame we draw sits
+    // at sweep progress ~0, the onSweepComplete callback never fires, and the
+    // hero text it gates stays invisible.
+    const reduced = prefersReducedMotion();
+    const now = performance.now();
 
-    // Sphere assembles overlapping with sweep + text
-    const sphereTimer = setTimeout(() => {
-      assembleStartRef.current = performance.now();
-    }, SPHERE_DELAY_MS);
+    sweepStartRef.current = reduced ? now - SWEEP_DURATION : now;
+
+    let sphereTimer: ReturnType<typeof setTimeout> | undefined;
+    if (reduced) {
+      assembleStartRef.current = now - SWEEP_DURATION;
+      sweepFiredRef.current = true;
+      onSweepCompleteRef.current?.();
+    } else {
+      // Sphere assembles overlapping with sweep + text
+      sphereTimer = setTimeout(() => {
+        assembleStartRef.current = performance.now();
+      }, SPHERE_DELAY_MS);
+    }
 
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseleave", onLeave);
@@ -797,7 +810,7 @@ export default function DotGridColor({
     return () => {
       observer.disconnect();
       io.disconnect();
-      clearTimeout(sphereTimer);
+      if (sphereTimer) clearTimeout(sphereTimer);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseleave", onLeave);
       cancelAnimationFrame(rafRef.current);
