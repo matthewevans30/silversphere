@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import MidCTA from "@/components/MidCTA";
 import { projects } from "@/data/work";
 import bgHero from "@/assets/bg-custom.jpg";
-import portraitMotion from "@/assets/About/portrait-motion.webp";
+import portraitMotion from "@/assets/about/portrait-motion.webp";
 import AboutCube from "@/components/about/AboutCube";
 
 export const metadata: Metadata = {
