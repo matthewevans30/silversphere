@@ -6,7 +6,8 @@ import Footer from "@/components/Footer";
 import MidCTA from "@/components/MidCTA";
 import { projects } from "@/data/work";
 import bgHero from "@/assets/bg-custom.jpg";
-import portraitMotion from "@/assets/about/portrait-motion.webp";
+import portraitCropped from "@/assets/about/portrait-motion.webp";
+import portraitFull from "@/assets/about/portrait-motion-uncropped.webp";
 import AboutCube from "@/components/about/AboutCube";
 
 export const metadata: Metadata = {
@@ -129,13 +130,28 @@ export default function AboutPage() {
               className="animate-fade-up relative"
               style={{ animationDelay: "0.35s" }}
             >
-              <Image
-                src={portraitMotion}
-                alt="Matthew Evans"
-                placeholder="blur"
-                priority
-                className="w-full h-auto object-cover grayscale"
-              />
+              {/* Art direction: the tighter crop reads better in a narrow
+                  column, the full frame has room to breathe on desktop. A
+                  <picture> means the browser fetches only the one it needs —
+                  two <Image>s toggled with CSS would download both. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <picture>
+                <source
+                  media="(min-width: 768px)"
+                  srcSet={portraitFull.src}
+                  width={portraitFull.width}
+                  height={portraitFull.height}
+                />
+                <img
+                  src={portraitCropped.src}
+                  width={portraitCropped.width}
+                  height={portraitCropped.height}
+                  alt="Matthew Evans"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-auto object-cover grayscale"
+                />
+              </picture>
               {/* Corner brackets, matching the treatment used site-wide */}
               <div className="absolute top-0 left-0 w-5 h-5 border-t border-l border-white/25" />
               <div className="absolute bottom-0 right-0 w-5 h-5 border-b border-r border-white/25" />
