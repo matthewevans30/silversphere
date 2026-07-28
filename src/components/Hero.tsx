@@ -4,7 +4,7 @@ export default function Hero({ textReady }: { textReady: boolean }) {
   const textClass = textReady ? "animate-fade-up" : "opacity-0";
 
   return (
-    <section className="relative min-h-screen flex items-end md:items-center px-6 md:px-12 z-[25] pb-16 md:pb-0">
+    <section className="relative min-h-screen flex items-end md:items-center px-6 md:px-12 z-[25] pb-10 md:pb-0">
       {/* Content — pushed to bottom on mobile so sphere shows above */}
       <div className="relative w-full max-w-7xl mx-auto">
         <div

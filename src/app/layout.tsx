@@ -14,9 +14,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://silversphere.tech";
-const TITLE = "Silver Sphere | The Woodlands AI, Automation & Web Agency";
+const TITLE = "Silver Sphere | The Woodlands Automation & Web Agency";
 const DESCRIPTION =
-  "AI automations, custom software, and modern web for businesses in The Woodlands, TX. We build the systems that take real work off your plate.";
+  "Automations, custom software, and modern web for businesses in The Woodlands, TX. We build the systems that take real work off your plate.";
 
 export const metadata: Metadata = {
   // metadataBase makes the relative og image resolve to an absolute URL, which
