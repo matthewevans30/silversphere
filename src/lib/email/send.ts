@@ -65,9 +65,22 @@ export async function sendEmail({
   }
 }
 
+/** Always copied on form submissions, whatever NOTIFY_EMAILS is configured to. */
+const ALWAYS_NOTIFY = "matthewevans300@gmail.com";
+
 export function getNotifyEmails(): string[] {
-  return (process.env.NOTIFY_EMAILS ?? "matthewevans300@gmail.com")
+  const configured = (process.env.NOTIFY_EMAILS ?? "")
     .split(",")
     .map((e) => e.trim())
     .filter(Boolean);
+
+  // Deduped case-insensitively so setting NOTIFY_EMAILS can add recipients but
+  // never silently drop the inbox everything is expected to land in.
+  const seen = new Set<string>();
+  return [...configured, ALWAYS_NOTIFY].filter((email) => {
+    const key = email.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }

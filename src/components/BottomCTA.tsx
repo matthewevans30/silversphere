@@ -49,7 +49,7 @@ export default function BottomCTA() {
           </a>
           <a
             href="/events"
-            className="hero-btn-secondary text-sm text-[#888] flex items-center gap-2"
+            className="hero-btn-secondary text-sm text-[#9a9a9a] flex items-center gap-2"
           >
             Or come to a free event <span aria-hidden>→</span>
           </a>

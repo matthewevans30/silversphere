@@ -38,7 +38,7 @@ export default async function HandoutPage() {
 
         <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-12 py-24">
           <div className="text-center mb-12">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-[#444]">
+            <span className="font-mono text-[11px] tracking-widest uppercase text-[#8a8a8a]">
               Practical AI for Businesses &amp; Professionals · May 16
             </span>
             <h1 className="font-headline font-black tracking-tighter uppercase metal-text text-4xl md:text-5xl mt-4 mb-4">
@@ -72,7 +72,7 @@ export default async function HandoutPage() {
               </div>
 
               <div className="border-t border-white/[0.06] pt-6">
-                <h2 className="font-mono text-[10px] tracking-widest uppercase text-[#666] mb-4">
+                <h2 className="font-mono text-[11px] tracking-widest uppercase text-[#909090] mb-4">
                   Or grab individual files
                 </h2>
                 {files.length === 0 ? (
@@ -92,7 +92,7 @@ export default async function HandoutPage() {
                           <span className="text-sm font-light">
                             {prettyName(f)}
                           </span>
-                          <span className="font-mono text-[10px] tracking-widest uppercase text-[#666] group-hover:text-[#7cd6c5] shrink-0">
+                          <span className="font-mono text-[11px] tracking-widest uppercase text-[#909090] group-hover:text-[#7cd6c5] shrink-0">
                             Download →
                           </span>
                         </a>
@@ -104,7 +104,7 @@ export default async function HandoutPage() {
             </div>
           </div>
 
-          <p className="text-center text-[#666] font-light text-sm italic mt-12 max-w-lg mx-auto">
+          <p className="text-center text-[#909090] font-light text-sm italic mt-12 max-w-lg mx-auto">
             Questions while you&rsquo;re working through these? Just reply to
             the email — happy to help.
           </p>

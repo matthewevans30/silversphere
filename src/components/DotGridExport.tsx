@@ -73,7 +73,7 @@ export default function DotGridExport() {
       />
 
       <div className="flex items-center gap-4">
-        <p className="font-mono text-[10px] tracking-widest text-[#333] uppercase">
+        <p className="font-mono text-[11px] tracking-widest text-[#333] uppercase">
           {W}×{H}px · Edit DOT_OPACITY in file to adjust brightness
         </p>
 
@@ -85,10 +85,10 @@ export default function DotGridExport() {
             <button
               key={f}
               onClick={() => setFormat(f)}
-              className={`font-mono text-[10px] tracking-widest uppercase px-4 py-2 transition-colors ${
+              className={`font-mono text-[11px] tracking-widest uppercase px-4 py-2 transition-colors ${
                 format === f
                   ? "bg-[#222] text-white"
-                  : "text-[#444] hover:text-[#888]"
+                  : "text-[#8a8a8a] hover:text-[#9a9a9a]"
               }`}
             >
               {f}
@@ -98,7 +98,7 @@ export default function DotGridExport() {
 
         <button
           onClick={download}
-          className="font-mono text-[10px] tracking-widest uppercase text-[#555] hover:text-white border border-[#222] hover:border-[#555] px-4 py-2 transition-colors"
+          className="font-mono text-[11px] tracking-widest uppercase text-[#8a8a8a] hover:text-white border border-[#222] hover:border-[#8a8a8a] px-4 py-2 transition-colors"
         >
           Export
         </button>

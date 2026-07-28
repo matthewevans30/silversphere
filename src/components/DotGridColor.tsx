@@ -3,6 +3,33 @@
 import { useRef, useEffect, useCallback, useState, useMemo } from "react";
 import { createPortal } from "react-dom";
 
+/**
+ * Device pixel ratio is squared in cost here: the grid loop steps across the
+ * canvas in device pixels, so a 2x display quadruples the dots drawn every
+ * frame. Capping trades imperceptible sharpness for roughly half the CPU.
+ */
+const MAX_DPR = 1.5;
+
+/**
+ * Ambient background, not gameplay — 60fps costs roughly twice the CPU of 30
+ * for motion nobody is studying frame by frame. The intro sweep and sphere
+ * assembly still run uncapped so the entrance stays crisp.
+ */
+const IDLE_FPS = 30;
+const IDLE_FRAME_MS = 1000 / IDLE_FPS;
+const INTRO_GRACE_MS = 4000;
+
+function renderScale() {
+  if (typeof window === "undefined") return 1;
+  return Math.min(window.devicePixelRatio || 1, MAX_DPR);
+}
+
+/** Users who ask for less motion get a single composed frame, not an animation. */
+function prefersReducedMotion() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 // ── Halftone config ───────────────────────────────────────────────────────────
 interface Cfg {
   gridSpacing: number;
@@ -594,7 +621,7 @@ function Slider({
 }) {
   return (
     <label className="flex items-center gap-2">
-      <span className="font-mono text-[8px] text-[#555] uppercase tracking-widest w-16 shrink-0">
+      <span className="font-mono text-[8px] text-[#8a8a8a] uppercase tracking-widest w-16 shrink-0">
         {label}
       </span>
       <input
@@ -606,7 +633,7 @@ function Slider({
         onChange={(e) => onChange(parseFloat(e.target.value))}
         className="w-24 accent-[#00f0ff]"
       />
-      <span className="font-mono text-[8px] text-[#444] w-8 text-right">
+      <span className="font-mono text-[8px] text-[#8a8a8a] w-8 text-right">
         {display ?? value}
       </span>
     </label>
@@ -628,6 +655,7 @@ export default function DotGridColor({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cfgRef = useRef<Cfg>({ ...D });
   const rafRef = useRef<number>(0);
+  const lastFrameRef = useRef<number>(0);
   const sizeRef = useRef({ w: 0, h: 0 });
   const mouseRef = useRef({ x: -9999, y: -9999 });
   const assembleStartRef = useRef<number>(-1);
@@ -673,6 +701,16 @@ export default function DotGridColor({
   const inViewRef = useRef(true);
   const draw = useCallback((time: number) => {
     const canvas = canvasRef.current;
+
+    // Throttle to IDLE_FPS once the entrance animation has played out.
+    const introDone =
+      sweepStartRef.current >= 0 && time - sweepStartRef.current > INTRO_GRACE_MS;
+    if (introDone && time - lastFrameRef.current < IDLE_FRAME_MS) {
+      rafRef.current = requestAnimationFrame(draw);
+      return;
+    }
+    lastFrameRef.current = time;
+
     if (canvas && inViewRef.current) {
       const ctx = canvas.getContext("2d");
       if (ctx) {
@@ -703,13 +741,14 @@ export default function DotGridColor({
           staggerRef.current,
           assembleElapsed,
           mouseRef.current,
-          window.devicePixelRatio || 1,
+          renderScale(),
           sweepProgress,
           viewportHRef.current,
           assembleStarted
         );
       }
     }
+    if (prefersReducedMotion()) return;
     rafRef.current = requestAnimationFrame(draw);
   }, []);
 
@@ -719,7 +758,7 @@ export default function DotGridColor({
 
     const observer = new ResizeObserver((entries) => {
       const { width, height } = entries[0].contentRect;
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = renderScale();
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       sizeRef.current = { w: width * dpr, h: height * dpr };
@@ -786,8 +825,8 @@ export default function DotGridColor({
                   onClick={() => setTab(tab === t ? null : t)}
                   className={`font-mono text-[8px] uppercase tracking-widest border px-3 py-1.5 transition-colors cursor-pointer ${
                     tab === t
-                      ? "text-[#aaa] border-[#555] bg-black/80"
-                      : "text-[#444] border-[#2a2a2a] bg-black/60 hover:text-[#aaa] hover:border-[#555]"
+                      ? "text-[#aaa] border-[#8a8a8a] bg-black/80"
+                      : "text-[#8a8a8a] border-[#2a2a2a] bg-black/60 hover:text-[#aaa] hover:border-[#8a8a8a]"
                   } backdrop-blur`}
                 >
                   {t}
@@ -830,7 +869,7 @@ export default function DotGridColor({
                                 )
                               )}
                             </span>
-                            <span className="font-mono text-[8px] text-[#333] group-hover:text-[#666]">
+                            <span className="font-mono text-[8px] text-[#333] group-hover:text-[#909090]">
                               {p.name}
                             </span>
                           </button>
@@ -956,7 +995,7 @@ export default function DotGridColor({
                       {(["colorA", "colorB", "colorC", "colorD"] as const).map(
                         (key, i) => (
                           <label key={key} className="flex items-center gap-2">
-                            <span className="font-mono text-[8px] text-[#444] uppercase tracking-widest w-16">
+                            <span className="font-mono text-[8px] text-[#8a8a8a] uppercase tracking-widest w-16">
                               Stop {i + 1}
                             </span>
                             <input

@@ -64,7 +64,7 @@ export default function WhatWeDo() {
           <span
             className={`${
               visible ? "animate-fade-up" : "opacity-0"
-            } block font-mono text-[10px] tracking-widest uppercase text-[#444]`}
+            } block font-mono text-[11px] tracking-widest uppercase text-[#8a8a8a]`}
           >
             Our Services
           </span>
@@ -147,13 +147,13 @@ export default function WhatWeDo() {
                       <h3 className="font-headline font-bold text-sm uppercase tracking-wide text-[#c8c8c8] mb-2">
                         {s.title}
                       </h3>
-                      <p className="text-[#777] text-sm font-light leading-relaxed">
+                      <p className="text-[#909090] text-sm font-light leading-relaxed">
                         {s.body}
                       </p>
                       <a
                         href={s.link}
                         className="inline-flex items-center gap-1 mt-3 text-sm font-light transition-colors"
-                        style={{ color: isHovered ? accent : "#555" }}
+                        style={{ color: isHovered ? "#7cd6c5" : "#8a8a8a" }}
                       >
                         Learn more <span aria-hidden>→</span>
                       </a>

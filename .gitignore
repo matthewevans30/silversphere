@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Raw portfolio screenshots (~143MB of full-resolution captures).
+# Build inputs only — scripts/build-work-images.mjs turns them into the
+# optimized webp files in public/work, which are what ship. Keep a backup
+# outside the repo.
+src/assets/portfolio/

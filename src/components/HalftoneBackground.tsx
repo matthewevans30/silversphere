@@ -256,7 +256,7 @@ function Slider({
 }) {
   return (
     <label className="flex items-center gap-2">
-      <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-20 shrink-0">
+      <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-20 shrink-0">
         {label}
       </span>
       <input
@@ -266,9 +266,9 @@ function Slider({
         step={step}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="w-28 accent-[#555]"
+        className="w-28 accent-[#8a8a8a]"
       />
-      <span className="font-mono text-[9px] text-[#444] w-10 text-right">
+      <span className="font-mono text-[11px] text-[#8a8a8a] w-10 text-right">
         {display ?? value}
       </span>
     </label>
@@ -344,7 +344,7 @@ export default function HalftoneBackground() {
                 bgColor: p.bgColor,
               })
             }
-            className="flex items-center gap-2 border border-[#1a1a1a] hover:border-[#444] px-3 py-2 transition-colors group"
+            className="flex items-center gap-2 border border-[#1a1a1a] hover:border-[#8a8a8a] px-3 py-2 transition-colors group"
           >
             <span className="flex gap-0.5">
               {[p.colorA, p.colorB, p.colorC, p.colorD].map((c, i) => (
@@ -355,7 +355,7 @@ export default function HalftoneBackground() {
                 />
               ))}
             </span>
-            <span className="font-mono text-[9px] uppercase tracking-widest text-[#333] group-hover:text-[#888] transition-colors">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-[#333] group-hover:text-[#9a9a9a] transition-colors">
               {p.name}
             </span>
           </button>
@@ -366,7 +366,7 @@ export default function HalftoneBackground() {
       <div className="border border-[#1a1a1a] px-6 py-5 flex flex-wrap items-start gap-x-10 gap-y-4 max-w-4xl">
         {/* Grid */}
         <div className="flex flex-col gap-3">
-          <p className="font-mono text-[9px] tracking-widest text-[#2a2a2a] uppercase mb-1">
+          <p className="font-mono text-[11px] tracking-widest text-[#2a2a2a] uppercase mb-1">
             Grid
           </p>
           <Slider
@@ -409,7 +409,7 @@ export default function HalftoneBackground() {
 
         {/* Falloff */}
         <div className="flex flex-col gap-3">
-          <p className="font-mono text-[9px] tracking-widest text-[#2a2a2a] uppercase mb-1">
+          <p className="font-mono text-[11px] tracking-widest text-[#2a2a2a] uppercase mb-1">
             Falloff
           </p>
           <Slider
@@ -470,12 +470,12 @@ export default function HalftoneBackground() {
 
         {/* Color */}
         <div className="flex flex-col gap-3">
-          <p className="font-mono text-[9px] tracking-widest text-[#2a2a2a] uppercase mb-1">
+          <p className="font-mono text-[11px] tracking-widest text-[#2a2a2a] uppercase mb-1">
             Color
           </p>
           {(["colorA", "colorB", "colorC", "colorD"] as const).map((key, i) => (
             <label key={key} className="flex items-center gap-2">
-              <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-20">
+              <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-20">
                 Stop {i + 1}
               </span>
               <input
@@ -484,13 +484,13 @@ export default function HalftoneBackground() {
                 onChange={(e) => patch({ [key]: e.target.value })}
                 className="w-7 h-5 cursor-pointer rounded-none border-0 bg-transparent p-0"
               />
-              <span className="font-mono text-[9px] text-[#444]">
+              <span className="font-mono text-[11px] text-[#8a8a8a]">
                 {cfg[key] ?? DEFAULTS[key]}
               </span>
             </label>
           ))}
           <label className="flex items-center gap-2">
-            <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-20">
+            <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-20">
               BG
             </span>
             <input
@@ -499,7 +499,7 @@ export default function HalftoneBackground() {
               onChange={(e) => patch({ bgColor: e.target.value })}
               className="w-7 h-5 cursor-pointer rounded-none border-0 bg-transparent p-0"
             />
-            <span className="font-mono text-[9px] text-[#444]">
+            <span className="font-mono text-[11px] text-[#8a8a8a]">
               {cfg.bgColor}
             </span>
           </label>
@@ -517,7 +517,7 @@ export default function HalftoneBackground() {
 
       {/* Export */}
       <div className="flex items-center gap-4">
-        <p className="font-mono text-[10px] tracking-widest text-[#333] uppercase">
+        <p className="font-mono text-[11px] tracking-widest text-[#333] uppercase">
           {W}×{H} · exports at {W * 2}×{H * 2}px
         </p>
         <div className="flex border border-[#222]">
@@ -525,10 +525,10 @@ export default function HalftoneBackground() {
             <button
               key={f}
               onClick={() => setFormat(f)}
-              className={`font-mono text-[10px] tracking-widest uppercase px-4 py-2 transition-colors ${
+              className={`font-mono text-[11px] tracking-widest uppercase px-4 py-2 transition-colors ${
                 format === f
                   ? "bg-[#222] text-white"
-                  : "text-[#444] hover:text-[#888]"
+                  : "text-[#8a8a8a] hover:text-[#9a9a9a]"
               }`}
             >
               {f}
@@ -536,13 +536,13 @@ export default function HalftoneBackground() {
           ))}
         </div>
         {format === "jpeg" && (
-          <span className="font-mono text-[9px] text-[#553333] uppercase tracking-widest">
+          <span className="font-mono text-[11px] text-[#553333] uppercase tracking-widest">
             jpeg loses alpha
           </span>
         )}
         <button
           onClick={download}
-          className="font-mono text-[10px] tracking-widest uppercase text-[#555] hover:text-white border border-[#222] hover:border-[#555] px-4 py-2 transition-colors"
+          className="font-mono text-[11px] tracking-widest uppercase text-[#8a8a8a] hover:text-white border border-[#222] hover:border-[#8a8a8a] px-4 py-2 transition-colors"
         >
           Export
         </button>

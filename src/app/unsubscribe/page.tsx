@@ -70,7 +70,7 @@ function UnsubscribeInner() {
               We&rsquo;ve removed <span className="text-[#c8c8c8]">{email}</span>{" "}
               from our list. You won&rsquo;t get any more emails from us.
             </p>
-            <p className="text-[#666] font-light text-sm mt-6">
+            <p className="text-[#909090] font-light text-sm mt-6">
               Changed your mind? Just reply to any past email and we&rsquo;ll
               add you back.
             </p>

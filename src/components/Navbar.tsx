@@ -7,6 +7,8 @@ import logo from "@/assets/silversphereLogo.webp";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "What We Do", href: "/#what-we-do" },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
   { label: "Events", href: "/events" },
   { label: "Contact", href: "/contact" },
 ];
@@ -16,7 +18,7 @@ export default function Navbar() {
 
   return (
     <nav className="animate-fade-down fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-xl border-b border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
-      <div className="flex justify-between items-center px-8 h-20 max-w-screen-2xl mx-auto">
+      <div className="relative flex justify-between items-center px-8 h-20 max-w-screen-2xl mx-auto">
         {/* Logo */}
         <a href="/" className="flex items-center gap-2">
           <Image src={logo} alt="Silver Sphere" width={44} height={44} className="opacity-90" />
@@ -26,7 +28,9 @@ export default function Navbar() {
         </a>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex gap-16 font-headline uppercase tracking-[0.2em] text-sm">
+        {/* Absolutely centred: the logo block is wider than the CTA, so
+            centring in the flex gap lands ~17px right of true centre. */}
+        <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 gap-8 lg:gap-12 font-headline uppercase tracking-[0.2em] text-sm">
           {navLinks.map((link) => (
             <a
               key={link.href}

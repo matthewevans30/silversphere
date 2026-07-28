@@ -79,6 +79,21 @@ export default function PartnerBanner() {
             </div>
           ))}
         </div>
+
+        {/* CTA into the work page */}
+        <div
+          className={`flex justify-center mt-12 transition-all duration-700 ${
+            visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+          }`}
+          style={{ transitionDelay: visible ? "750ms" : "0ms" }}
+        >
+          <a
+            href="/work"
+            className="nav-cta font-headline uppercase tracking-[0.2em] text-xs px-7 py-3 rounded-full font-bold transition-all duration-200 active:scale-95 inline-flex items-center gap-2"
+          >
+            See our work <span aria-hidden>→</span>
+          </a>
+        </div>
       </div>
     </section>
   );

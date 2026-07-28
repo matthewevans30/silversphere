@@ -12,7 +12,7 @@ export default function Hero({ textReady }: { textReady: boolean }) {
           style={{ animationDelay: textReady ? "0.1s" : undefined }}
         >
           <span className="w-12 h-px bg-[#787878]" />
-          <span className="font-mono text-[10px] tracking-widest metal-text uppercase">
+          <span className="font-mono text-[13px] md:text-sm tracking-widest metal-text uppercase">
             Based in The Woodlands, Texas
           </span>
         </div>
@@ -50,10 +50,10 @@ export default function Hero({ textReady }: { textReady: boolean }) {
             Book a Free Call
           </a>
           <a
-            href="/events"
-            className="hero-btn-secondary text-sm text-[#888] flex items-center gap-2"
+            href="/work"
+            className="hero-btn-secondary text-sm text-[#9a9a9a] flex items-center gap-2"
           >
-            Join our next free event <span aria-hidden>→</span>
+            See our work <span aria-hidden>→</span>
           </a>
         </div>
       </div>

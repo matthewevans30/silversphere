@@ -86,7 +86,7 @@ export default function May16Page() {
         <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-12 py-24">
           {/* Header */}
           <div className="text-center mb-12">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-[#444]">
+            <span className="font-mono text-[11px] tracking-widest uppercase text-[#8a8a8a]">
               Seminar · The Woodlands
             </span>
             <h1 className="font-headline font-black tracking-tighter uppercase metal-text text-4xl md:text-5xl mt-4 mb-4">
@@ -117,7 +117,7 @@ export default function May16Page() {
                 The Woodlands, TX
               </span>
               <span className="text-[#333]">·</span>
-              <span className="font-mono text-[10px] tracking-widest uppercase text-[#7cd6c5]">
+              <span className="font-mono text-[11px] tracking-widest uppercase text-[#7cd6c5]">
                 Free
               </span>
             </div>
@@ -258,7 +258,7 @@ export default function May16Page() {
               ))}
             </ul>
 
-            <p className="text-[#666] font-light text-sm italic mt-8">
+            <p className="text-[#909090] font-light text-sm italic mt-8">
               For business owners and professionals who&rsquo;ve used ChatGPT
               but feel like they&rsquo;re scratching the surface.
             </p>

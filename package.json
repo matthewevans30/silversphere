@@ -7,6 +7,7 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
+    "work:images": "node scripts/build-work-images.mjs",
     "postinstall": "prisma generate"
   },
   "dependencies": {

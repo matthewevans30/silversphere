@@ -263,6 +263,42 @@ export function handoutNotification(data: {
   );
 }
 
+// ── Seminar reminder (T-2 days) ──────────────────────────────────────────────
+
+export function seminarReminder(data: {
+  name?: string;
+  email: string;
+}): string {
+  const firstName = data.name ? escapeHtml(data.name.split(" ")[0]) : null;
+  return shell(
+    `
+    ${heading(firstName ? `See you tomorrow, ${firstName}.` : "See you tomorrow.")}
+    ${para(
+      "Our first meetup, <strong style=\"color:" +
+        TEXT +
+        ';">Practical AI for Businesses &amp; Professionals</strong>, is tomorrow morning.'
+    )}
+    <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:24px auto 28px; border-top:1px solid ${BORDER}; border-bottom:1px solid ${BORDER};">
+      ${row("Date", "Saturday, May 16")}
+      ${row("Time", "10:00 AM")}
+      <tr><td style="padding:10px 20px 10px 0; color:${DIM}; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; font-family:monospace; vertical-align:top; width:110px; text-align:left;">Venue</td><td style="padding:10px 0; color:${TEXT}; font-size:14px; text-align:left;">Kevin Brady Community Center<br/><span style="color:${MUTED};">Room #121 · The Woodlands, TX</span></td></tr>
+    </table>
+    ${para(
+      "We're going to cover a spectrum of ways AI and automations can work for you, and I'd like to open the floor to you too. If you have any workflows where AI has been working for you — or where you want it to work, but it isn't yet — feel free to bring questions and/or success stories."
+    )}
+    ${para(
+      "We anticipate a pretty full house tomorrow, so please update your attendance if your plans have changed."
+    )}
+    ${para("Looking forward to seeing y'all there!")}
+    ${para(
+      `Matthew · <a href="${SITE}" style="color:${ACCENT}; text-decoration:none;">${SITE_LABEL}</a>`
+    )}
+    `,
+    "Tomorrow: Practical AI for Businesses & Professionals.",
+    data.email
+  );
+}
+
 // ── Newsletter ───────────────────────────────────────────────────────────────
 
 export function newsletterWelcome(data: { email: string }): string {

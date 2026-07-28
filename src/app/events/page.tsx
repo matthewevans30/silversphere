@@ -34,7 +34,7 @@ export default function EventsPage() {
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-24">
           {/* Page header — centered */}
           <div className="text-center mb-12">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-[#444]">
+            <span className="font-mono text-[11px] tracking-widest uppercase text-[#8a8a8a]">
               Events
             </span>
             <h1 className="font-headline font-black tracking-tighter uppercase metal-text text-5xl md:text-6xl mt-4 mb-4">
@@ -60,7 +60,7 @@ export default function EventsPage() {
               <div className="absolute top-0 right-0 w-4 h-4 border-t border-r border-white/20" />
               <div className="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-white/20" />
               <div className="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-white/20" />
-              <span className="font-mono text-[10px] tracking-widest uppercase text-[#1a6878]">
+              <span className="font-mono text-[11px] tracking-widest uppercase text-[#1a6878]">
                 Upcoming
               </span>
               <h2 className="font-headline font-black text-3xl md:text-4xl metal-text mt-3 mb-8">
@@ -79,7 +79,7 @@ export default function EventsPage() {
                   { label: "Cost", value: "Free" },
                 ].map((d) => (
                   <div key={d.label}>
-                    <div className="font-mono text-[10px] tracking-widest uppercase text-[#444] mb-1">
+                    <div className="font-mono text-[11px] tracking-widest uppercase text-[#8a8a8a] mb-1">
                       {d.label}
                     </div>
                     <div className="text-[#c8c8c8] text-sm font-light">
@@ -89,7 +89,7 @@ export default function EventsPage() {
                 ))}
               </div>
 
-              <p className="text-[#555] font-mono text-[10px] tracking-widest uppercase mb-10">
+              <p className="text-[#8a8a8a] font-mono text-[11px] tracking-widest uppercase mb-10">
                 90-min seminar · optional Q&amp;A and open floor until 12:30 PM
               </p>
 
@@ -119,7 +119,7 @@ export default function EventsPage() {
                 </ul>
               </div>
 
-              <p className="text-[#666] font-light text-sm italic mb-8">
+              <p className="text-[#909090] font-light text-sm italic mb-8">
                 For business owners and professionals who have used or are
                 curious about AI. No technical experience required.
               </p>

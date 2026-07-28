@@ -676,7 +676,7 @@ export default function SphereBackground() {
 
       {/* Mode toggle + filled config */}
       <div className="border border-[#1a1a1a] px-6 py-4 flex flex-wrap items-center gap-6">
-        <p className="font-mono text-[9px] tracking-widest text-[#333] uppercase">
+        <p className="font-mono text-[11px] tracking-widest text-[#333] uppercase">
           Mode
         </p>
         <div className="flex border border-[#222]">
@@ -687,10 +687,10 @@ export default function SphereBackground() {
                 filledRef.current = m === "filled";
                 setFilled(m === "filled");
               }}
-              className={`font-mono text-[10px] tracking-widest uppercase px-4 py-2 transition-colors ${
+              className={`font-mono text-[11px] tracking-widest uppercase px-4 py-2 transition-colors ${
                 (m === "filled") === filled
                   ? "bg-[#222] text-white"
-                  : "text-[#444] hover:text-[#888]"
+                  : "text-[#8a8a8a] hover:text-[#9a9a9a]"
               }`}
             >
               {m}
@@ -701,11 +701,11 @@ export default function SphereBackground() {
 
       {filled && (
         <div className="border border-[#1a1a1a] px-6 py-4 flex flex-wrap items-center gap-6">
-          <p className="font-mono text-[9px] tracking-widest text-[#333] uppercase">
+          <p className="font-mono text-[11px] tracking-widest text-[#333] uppercase">
             Filled
           </p>
           <label className="flex items-center gap-2">
-            <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest">
+            <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest">
               Color
             </span>
             <input
@@ -716,7 +716,7 @@ export default function SphereBackground() {
             />
           </label>
           <label className="flex items-center gap-2">
-            <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-8">
+            <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-8">
               Sub
             </span>
             <input
@@ -726,14 +726,14 @@ export default function SphereBackground() {
               step={1}
               value={filledSub}
               onChange={(e) => setFilledSub(parseInt(e.target.value))}
-              className="w-20 accent-[#555]"
+              className="w-20 accent-[#8a8a8a]"
             />
-            <span className="font-mono text-[9px] text-[#444] w-4">
+            <span className="font-mono text-[11px] text-[#8a8a8a] w-4">
               {filledSub}
             </span>
           </label>
           <label className="flex items-center gap-2">
-            <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-8">
+            <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-8">
               Gap
             </span>
             <input
@@ -743,14 +743,14 @@ export default function SphereBackground() {
               step={0.01}
               value={fCfg.gap}
               onChange={(e) => patchF({ gap: parseFloat(e.target.value) })}
-              className="w-20 accent-[#555]"
+              className="w-20 accent-[#8a8a8a]"
             />
-            <span className="font-mono text-[9px] text-[#444] w-8">
+            <span className="font-mono text-[11px] text-[#8a8a8a] w-8">
               {fCfg.gap.toFixed(2)}
             </span>
           </label>
           <label className="flex items-center gap-2">
-            <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-12">
+            <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-12">
               Ambient
             </span>
             <input
@@ -760,14 +760,14 @@ export default function SphereBackground() {
               step={0.01}
               value={fCfg.ambient}
               onChange={(e) => patchF({ ambient: parseFloat(e.target.value) })}
-              className="w-20 accent-[#555]"
+              className="w-20 accent-[#8a8a8a]"
             />
-            <span className="font-mono text-[9px] text-[#444] w-8">
+            <span className="font-mono text-[11px] text-[#8a8a8a] w-8">
               {fCfg.ambient.toFixed(2)}
             </span>
           </label>
           <label className="flex items-center gap-2">
-            <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-12">
+            <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-12">
               Diffuse
             </span>
             <input
@@ -777,14 +777,14 @@ export default function SphereBackground() {
               step={0.01}
               value={fCfg.diffuse}
               onChange={(e) => patchF({ diffuse: parseFloat(e.target.value) })}
-              className="w-20 accent-[#555]"
+              className="w-20 accent-[#8a8a8a]"
             />
-            <span className="font-mono text-[9px] text-[#444] w-8">
+            <span className="font-mono text-[11px] text-[#8a8a8a] w-8">
               {fCfg.diffuse.toFixed(2)}
             </span>
           </label>
           <label className="flex items-center gap-2">
-            <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-12">
+            <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-12">
               Light X
             </span>
             <input
@@ -794,14 +794,14 @@ export default function SphereBackground() {
               step={0.01}
               value={fCfg.lightX}
               onChange={(e) => patchF({ lightX: parseFloat(e.target.value) })}
-              className="w-20 accent-[#555]"
+              className="w-20 accent-[#8a8a8a]"
             />
-            <span className="font-mono text-[9px] text-[#444] w-8">
+            <span className="font-mono text-[11px] text-[#8a8a8a] w-8">
               {fCfg.lightX.toFixed(2)}
             </span>
           </label>
           <label className="flex items-center gap-2">
-            <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-12">
+            <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-12">
               Light Y
             </span>
             <input
@@ -811,27 +811,27 @@ export default function SphereBackground() {
               step={0.01}
               value={fCfg.lightY}
               onChange={(e) => patchF({ lightY: parseFloat(e.target.value) })}
-              className="w-20 accent-[#555]"
+              className="w-20 accent-[#8a8a8a]"
             />
-            <span className="font-mono text-[9px] text-[#444] w-8">
+            <span className="font-mono text-[11px] text-[#8a8a8a] w-8">
               {fCfg.lightY.toFixed(2)}
             </span>
           </label>
           <label className="flex items-center gap-2">
-            <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-12">
+            <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-12">
               Stroke
             </span>
             <input
               type="checkbox"
               checked={fCfg.stroke}
               onChange={(e) => patchF({ stroke: e.target.checked })}
-              className="accent-[#555]"
+              className="accent-[#8a8a8a]"
             />
           </label>
           {fCfg.stroke && (
             <>
               <label className="flex items-center gap-2">
-                <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-12">
+                <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-12">
                   Str W
                 </span>
                 <input
@@ -843,14 +843,14 @@ export default function SphereBackground() {
                   onChange={(e) =>
                     patchF({ strokeW: parseFloat(e.target.value) })
                   }
-                  className="w-20 accent-[#555]"
+                  className="w-20 accent-[#8a8a8a]"
                 />
-                <span className="font-mono text-[9px] text-[#444] w-8">
+                <span className="font-mono text-[11px] text-[#8a8a8a] w-8">
                   {fCfg.strokeW.toFixed(1)}
                 </span>
               </label>
               <label className="flex items-center gap-2">
-                <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-12">
+                <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-12">
                   Str Op
                 </span>
                 <input
@@ -862,9 +862,9 @@ export default function SphereBackground() {
                   onChange={(e) =>
                     patchF({ strokeOpacity: parseFloat(e.target.value) })
                   }
-                  className="w-20 accent-[#555]"
+                  className="w-20 accent-[#8a8a8a]"
                 />
-                <span className="font-mono text-[9px] text-[#444] w-8">
+                <span className="font-mono text-[11px] text-[#8a8a8a] w-8">
                   {fCfg.strokeOpacity.toFixed(2)}
                 </span>
               </label>
@@ -875,11 +875,11 @@ export default function SphereBackground() {
 
       {/* Glow controls */}
       <div className="border border-[#1a1a1a] px-6 py-4 flex flex-wrap items-center gap-6">
-        <p className="font-mono text-[9px] tracking-widest text-[#333] uppercase">
+        <p className="font-mono text-[11px] tracking-widest text-[#333] uppercase">
           Glow
         </p>
         <label className="flex items-center gap-2">
-          <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest">
+          <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest">
             Color
           </span>
           <input
@@ -890,7 +890,7 @@ export default function SphereBackground() {
           />
         </label>
         <label className="flex items-center gap-2">
-          <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-16">
+          <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-16">
             Strength
           </span>
           <input
@@ -900,14 +900,14 @@ export default function SphereBackground() {
             step={0.01}
             value={glowState.strength}
             onChange={(e) => setGlow({ strength: parseFloat(e.target.value) })}
-            className="w-28 accent-[#555]"
+            className="w-28 accent-[#8a8a8a]"
           />
-          <span className="font-mono text-[9px] text-[#444] w-8">
+          <span className="font-mono text-[11px] text-[#8a8a8a] w-8">
             {glowState.strength.toFixed(2)}
           </span>
         </label>
         <label className="flex items-center gap-2">
-          <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-10">
+          <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-10">
             Spread
           </span>
           <input
@@ -917,14 +917,14 @@ export default function SphereBackground() {
             step={0.05}
             value={glowState.spread}
             onChange={(e) => setGlow({ spread: parseFloat(e.target.value) })}
-            className="w-28 accent-[#555]"
+            className="w-28 accent-[#8a8a8a]"
           />
-          <span className="font-mono text-[9px] text-[#444] w-8">
+          <span className="font-mono text-[11px] text-[#8a8a8a] w-8">
             {glowState.spread.toFixed(2)}×
           </span>
         </label>
         <label className="flex items-center gap-2">
-          <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-10">
+          <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-10">
             Dots
           </span>
           <input
@@ -938,14 +938,14 @@ export default function SphereBackground() {
               dotScaleRef.current = v;
               setDotScale(v);
             }}
-            className="w-28 accent-[#555]"
+            className="w-28 accent-[#8a8a8a]"
           />
-          <span className="font-mono text-[9px] text-[#444] w-8">
+          <span className="font-mono text-[11px] text-[#8a8a8a] w-8">
             {dotScale.toFixed(2)}×
           </span>
         </label>
         <label className="flex items-center gap-2">
-          <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-14">
+          <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-14">
             Density
           </span>
           <input
@@ -955,14 +955,14 @@ export default function SphereBackground() {
             step={1}
             value={edgeSamples}
             onChange={(e) => setEdgeSamples(parseInt(e.target.value))}
-            className="w-28 accent-[#555]"
+            className="w-28 accent-[#8a8a8a]"
           />
-          <span className="font-mono text-[9px] text-[#444] w-8">
+          <span className="font-mono text-[11px] text-[#8a8a8a] w-8">
             {edgeSamples}
           </span>
         </label>
         <label className="flex items-center gap-2">
-          <span className="font-mono text-[9px] text-[#333] uppercase tracking-widest w-14">
+          <span className="font-mono text-[11px] text-[#333] uppercase tracking-widest w-14">
             Panel Gap
           </span>
           <input
@@ -972,16 +972,16 @@ export default function SphereBackground() {
             step={1}
             value={panelGap}
             onChange={(e) => setPanelGap(parseInt(e.target.value))}
-            className="w-28 accent-[#555]"
+            className="w-28 accent-[#8a8a8a]"
           />
-          <span className="font-mono text-[9px] text-[#444] w-8">
+          <span className="font-mono text-[11px] text-[#8a8a8a] w-8">
             {panelGap}
           </span>
         </label>
       </div>
 
       <div className="flex items-center gap-4">
-        <p className="font-mono text-[10px] tracking-widest text-[#333] uppercase">
+        <p className="font-mono text-[11px] tracking-widest text-[#333] uppercase">
           Drag sphere · Drag light · Scroll to resize light · {W * 2}×{H * 2}px
           export
         </p>
@@ -993,10 +993,10 @@ export default function SphereBackground() {
             <button
               key={f}
               onClick={() => setFormat(f)}
-              className={`font-mono text-[10px] tracking-widest uppercase px-4 py-2 transition-colors ${
+              className={`font-mono text-[11px] tracking-widest uppercase px-4 py-2 transition-colors ${
                 format === f
                   ? "bg-[#222] text-white"
-                  : "text-[#444] hover:text-[#888]"
+                  : "text-[#8a8a8a] hover:text-[#9a9a9a]"
               }`}
             >
               {f}
@@ -1005,14 +1005,14 @@ export default function SphereBackground() {
         </div>
 
         {format === "jpeg" && (
-          <span className="font-mono text-[9px] text-[#553333] uppercase tracking-widest">
+          <span className="font-mono text-[11px] text-[#553333] uppercase tracking-widest">
             jpeg loses alpha
           </span>
         )}
 
         <button
           onClick={download}
-          className="font-mono text-[10px] tracking-widest uppercase text-[#555] hover:text-white border border-[#222] hover:border-[#555] px-4 py-2 transition-colors"
+          className="font-mono text-[11px] tracking-widest uppercase text-[#8a8a8a] hover:text-white border border-[#222] hover:border-[#8a8a8a] px-4 py-2 transition-colors"
         >
           Export
         </button>

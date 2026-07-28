@@ -44,7 +44,7 @@ export default function MidCTA() {
               <h2 className="font-headline font-black tracking-tighter uppercase metal-text text-2xl md:text-3xl mb-2">
                 Ready to get started?
               </h2>
-              <p className="text-[#777] font-light text-sm">
+              <p className="text-[#909090] font-light text-sm">
                 Book a free 30-minute call and we&rsquo;ll figure out
                 what&rsquo;s worth building.
               </p>
@@ -60,7 +60,7 @@ export default function MidCTA() {
               </a>
               <a
                 href="/events"
-                className="hero-btn-secondary text-sm text-[#666] flex items-center gap-2 whitespace-nowrap"
+                className="hero-btn-secondary text-sm text-[#909090] flex items-center gap-2 whitespace-nowrap"
               >
                 Free event <span aria-hidden>→</span>
               </a>

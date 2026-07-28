@@ -413,13 +413,13 @@ export default function PosterCanvas() {
         onMouseLeave={onMouseLeave}
       />
       <div className="flex items-center gap-4">
-        <p className="font-mono text-[10px] tracking-widest text-[#333] uppercase">
+        <p className="font-mono text-[11px] tracking-widest text-[#333] uppercase">
           Drag to rotate sphere
         </p>
         <span className="text-[#222]">·</span>
         <button
           onClick={download}
-          className="font-mono text-[10px] tracking-widest uppercase text-[#555] hover:text-white border border-[#222] hover:border-[#555] px-4 py-2 transition-colors"
+          className="font-mono text-[11px] tracking-widest uppercase text-[#8a8a8a] hover:text-white border border-[#222] hover:border-[#8a8a8a] px-4 py-2 transition-colors"
         >
           Export 3× PNG
         </button>

@@ -4,28 +4,40 @@ export default function Footer() {
       <div className="text-lg font-bold text-[#F8F8F8] font-headline">
         SILVER SPHERE
       </div>
-      <div className="flex gap-8">
+      <div className="flex flex-wrap justify-center gap-6 md:gap-8">
         <a
-          className="font-mono text-[10px] uppercase tracking-widest text-outline hover:text-[#F8F8F8] transition-colors"
+          className="font-mono text-[11px] uppercase tracking-widest text-outline hover:text-[#F8F8F8] transition-colors"
           href="/#what-we-do"
         >
           What We Do
         </a>
         <a
-          className="font-mono text-[10px] uppercase tracking-widest text-outline hover:text-[#F8F8F8] transition-colors"
+          className="font-mono text-[11px] uppercase tracking-widest text-outline hover:text-[#F8F8F8] transition-colors"
+          href="/work"
+        >
+          Work
+        </a>
+        <a
+          className="font-mono text-[11px] uppercase tracking-widest text-outline hover:text-[#F8F8F8] transition-colors"
+          href="/about"
+        >
+          About
+        </a>
+        <a
+          className="font-mono text-[11px] uppercase tracking-widest text-outline hover:text-[#F8F8F8] transition-colors"
           href="/events"
         >
           Events
         </a>
         <a
-          className="font-mono text-[10px] uppercase tracking-widest text-outline hover:text-[#F8F8F8] transition-colors"
+          className="font-mono text-[11px] uppercase tracking-widest text-outline hover:text-[#F8F8F8] transition-colors"
           href="/contact"
         >
           Contact
         </a>
       </div>
       <div className="text-center">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-outline opacity-50">
+        <p className="font-mono text-[11px] uppercase tracking-widest text-outline opacity-50">
           &copy;{new Date().getFullYear()} SILVER SPHERE TECH
         </p>
       </div>

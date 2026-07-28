@@ -93,7 +93,7 @@ function Slider({
 }) {
   return (
     <label className="flex items-center gap-2">
-      <span className="font-mono text-[8px] text-[#555] uppercase tracking-widest w-16 shrink-0">
+      <span className="font-mono text-[8px] text-[#8a8a8a] uppercase tracking-widest w-16 shrink-0">
         {label}
       </span>
       <input
@@ -105,7 +105,7 @@ function Slider({
         onChange={(e) => onChange(parseFloat(e.target.value))}
         className="w-24 accent-[#00f0ff]"
       />
-      <span className="font-mono text-[8px] text-[#444] w-8 text-right">
+      <span className="font-mono text-[8px] text-[#8a8a8a] w-8 text-right">
         {display ?? value}
       </span>
     </label>
@@ -179,7 +179,7 @@ export default function DotCube({
     }
 
     const c = cfgRef.current;
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const w = sizeRef.current.w;
     const h = sizeRef.current.h;
     if (w === 0 || h === 0) {
@@ -319,7 +319,7 @@ export default function DotCube({
 
     const observer = new ResizeObserver((entries) => {
       const { width, height } = entries[0].contentRect;
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       sizeRef.current = { w: width * dpr, h: height * dpr };
@@ -364,7 +364,7 @@ export default function DotCube({
         <>
           <button
             onClick={() => setOpen((o) => !o)}
-            className="absolute bottom-2 left-2 z-10 font-mono text-[8px] uppercase tracking-widest text-[#444] hover:text-[#aaa] border border-[#2a2a2a] hover:border-[#555] bg-black/60 backdrop-blur px-3 py-1.5 transition-colors cursor-pointer"
+            className="absolute bottom-2 left-2 z-10 font-mono text-[8px] uppercase tracking-widest text-[#8a8a8a] hover:text-[#aaa] border border-[#2a2a2a] hover:border-[#8a8a8a] bg-black/60 backdrop-blur px-3 py-1.5 transition-colors cursor-pointer"
           >
             {open ? "Close" : "Cube Config"}
           </button>

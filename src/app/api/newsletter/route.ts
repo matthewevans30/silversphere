@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { newsletterSchema } from "@/lib/validate";
-import { sendEmail } from "@/lib/email/send";
+import { sendEmail, getNotifyEmails } from "@/lib/email/send";
 import { newsletterWelcome } from "@/lib/email/templates";
 import { addContactToBrevo } from "@/lib/brevo";
 
@@ -39,6 +39,13 @@ export async function POST(req: Request) {
     subject: "Welcome to the list",
     html: newsletterWelcome({ email }),
     unsubscribeEmail: email,
+  });
+  void sendEmail({
+    to: getNotifyEmails(),
+    subject: `New newsletter subscriber: ${email}`,
+    html: `<p><strong>${name ?? "(no name)"}</strong> subscribed.</p>
+<p>Email: ${email}<br/>Source: ${source ?? "unknown"}</p>`,
+    replyTo: email,
   });
   void addContactToBrevo(email, name);
 

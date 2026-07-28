@@ -67,7 +67,7 @@ export default function NewsletterSection({
           <div className="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-white/20" />
           <div className="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-white/20" />
 
-          <span className="font-mono text-[10px] tracking-widest uppercase text-[#444]">
+          <span className="font-mono text-[11px] tracking-widest uppercase text-[#8a8a8a]">
             Newsletter
           </span>
           <h2 className="font-headline font-black tracking-tighter uppercase metal-text text-3xl md:text-4xl mt-3 mb-4">
@@ -111,7 +111,7 @@ export default function NewsletterSection({
             <p className="text-[#ffb4ab] text-xs font-light mt-4">{error}</p>
           )}
 
-          <p className="text-[#555] text-xs font-light mt-6">
+          <p className="text-[#8a8a8a] text-xs font-light mt-6">
             No spam. Unsubscribe anytime.
           </p>
         </div>

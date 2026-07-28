@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import NewsletterSection from "@/components/NewsletterSection";
 
 export const metadata = {
+  robots: { index: false, follow: false },
   title: "Subscribe — Silver Sphere",
   description:
     "One short email a week on practical AI, automations, and tools that actually move the needle.",
@@ -14,7 +15,7 @@ export default function SubscribePage() {
       <Navbar />
       <main className="bg-black min-h-screen pt-20">
         <div className="max-w-3xl mx-auto px-6 md:px-12 pt-10 text-center">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-[#444]">
+          <span className="font-mono text-[11px] tracking-widest uppercase text-[#8a8a8a]">
             Subscribe
           </span>
           <h1 className="font-headline font-black tracking-tighter uppercase metal-text text-5xl md:text-6xl mt-4 mb-4">

@@ -78,12 +78,12 @@ export default function SphereControls() {
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
             <div>
-              <span className="text-[#888] tracking-widest uppercase text-[10px]">Sphere Config</span>
-              <div className="text-[#444] text-[9px] mt-0.5">{dotCount.toLocaleString()} dots</div>
+              <span className="text-[#9a9a9a] tracking-widest uppercase text-[11px]">Sphere Config</span>
+              <div className="text-[#8a8a8a] text-[11px] mt-0.5">{dotCount.toLocaleString()} dots</div>
             </div>
             <button
               onClick={() => setConfig(defaultConfig)}
-              className="text-[#555] hover:text-[#999] transition-colors tracking-widest uppercase text-[9px]"
+              className="text-[#8a8a8a] hover:text-[#999] transition-colors tracking-widest uppercase text-[11px]"
             >
               Reset
             </button>
@@ -93,14 +93,14 @@ export default function SphereControls() {
           <div className="max-h-[70vh] overflow-y-auto">
             {CONTROLS.map(({ group, items }) => (
               <div key={group} className="border-b border-white/5 last:border-0">
-                <div className="px-4 pt-3 pb-1 text-[9px] tracking-widest uppercase text-[#444]">
+                <div className="px-4 pt-3 pb-1 text-[11px] tracking-widest uppercase text-[#8a8a8a]">
                   {group}
                 </div>
                 <div className="px-4 pb-3 flex flex-col gap-2.5">
                   {items.map(({ label, k, min, max, step }) => (
                     <div key={k}>
                       <div className="flex justify-between mb-1">
-                        <span className="text-[#666]">{label}</span>
+                        <span className="text-[#909090]">{label}</span>
                         <span className="text-[#aaa] tabular-nums">{config[k]}</span>
                       </div>
                       <input
@@ -131,7 +131,7 @@ export default function SphereControls() {
       {/* Toggle tab */}
       <button
         onClick={() => setOpen((o) => !o)}
-        className="ml-auto flex items-center gap-2 px-4 py-2 bg-[#0e0e0e]/95 border border-white/10 text-[#666] hover:text-[#ccc] transition-colors tracking-widest uppercase backdrop-blur-xl"
+        className="ml-auto flex items-center gap-2 px-4 py-2 bg-[#0e0e0e]/95 border border-white/10 text-[#909090] hover:text-[#ccc] transition-colors tracking-widest uppercase backdrop-blur-xl"
       >
         <span className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}>▲</span>
         Config

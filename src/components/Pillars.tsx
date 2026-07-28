@@ -39,7 +39,7 @@ export default function Pillars() {
   return (
     <section ref={ref} id="pillars" className="px-6 md:px-12 py-24 bg-surface">
       <div className="max-w-7xl mx-auto">
-        <span className="font-mono text-[10px] tracking-widest uppercase text-[#444]">
+        <span className="font-mono text-[11px] tracking-widest uppercase text-[#8a8a8a]">
           How We Work
         </span>
 
@@ -59,7 +59,7 @@ export default function Pillars() {
               <h3 className="font-headline font-bold text-sm uppercase tracking-wide text-[#c8c8c8] mb-3">
                 {p.title}
               </h3>
-              <p className="text-[#777] text-sm font-light leading-relaxed">
+              <p className="text-[#909090] text-sm font-light leading-relaxed">
                 {p.body}
               </p>
             </div>

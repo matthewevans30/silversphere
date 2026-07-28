@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata = {
+  robots: { index: false, follow: false },
   title: "Book a Call — Silver Sphere",
   description: "Book a time that works for you.",
 };
@@ -18,7 +19,7 @@ export default function CalendarPage() {
       <main className="bg-surface min-h-screen pt-20">
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-24">
           <div className="text-center mb-12">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-[#444]">
+            <span className="font-mono text-[11px] tracking-widest uppercase text-[#8a8a8a]">
               Schedule
             </span>
             <h1 className="font-headline font-black tracking-tighter uppercase metal-text text-5xl md:text-6xl mt-4 mb-4">
@@ -60,7 +61,7 @@ export default function CalendarPage() {
             </div>
           </div>
 
-          <p className="mt-10 text-center text-[#555] text-sm font-light max-w-2xl mx-auto">
+          <p className="mt-10 text-center text-[#8a8a8a] text-sm font-light max-w-2xl mx-auto">
             Prefer to send a message first?{" "}
             <a
               href="/contact"
