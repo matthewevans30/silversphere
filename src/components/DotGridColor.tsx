@@ -656,6 +656,8 @@ export default function DotGridColor({
   const cfgRef = useRef<Cfg>({ ...D });
   const rafRef = useRef<number>(0);
   const lastFrameRef = useRef<number>(0);
+  /** Set once a frame has been drawn at a real canvas size. */
+  const paintedRef = useRef(false);
   const sizeRef = useRef({ w: 0, h: 0 });
   const mouseRef = useRef({ x: -9999, y: -9999 });
   const assembleStartRef = useRef<number>(-1);
@@ -714,6 +716,11 @@ export default function DotGridColor({
     if (canvas && inViewRef.current) {
       const ctx = canvas.getContext("2d");
       if (ctx) {
+        // ResizeObserver hasn't necessarily fired on the first frame, so the
+        // canvas can still be 0x0 here — that paints nothing.
+        if (sizeRef.current.w > 0 && sizeRef.current.h > 0) {
+          paintedRef.current = true;
+        }
         // Sweep progress (left→right reveal, easeOutExpo for non-linear rush)
         const sweepElapsed =
           sweepStartRef.current >= 0 ? time - sweepStartRef.current : 0;
@@ -748,7 +755,11 @@ export default function DotGridColor({
         );
       }
     }
-    if (prefersReducedMotion()) return;
+    // Reduced motion still gets the finished composition — we just stop
+    // animating once the intro has played out, rather than idling forever.
+    // Fast-forwarding the timings instead left the canvas half-drawn, because
+    // the frame that paints depends on sizing and geometry that land later.
+    if (prefersReducedMotion() && paintedRef.current && introDone) return;
     rafRef.current = requestAnimationFrame(draw);
   }, []);
 
@@ -782,26 +793,13 @@ export default function DotGridColor({
     );
     io.observe(canvas.parentElement ?? canvas);
 
-    // With reduced motion we render a single composed frame, so the timings are
-    // backdated to their finished state. Without this the one frame we draw sits
-    // at sweep progress ~0, the onSweepComplete callback never fires, and the
-    // hero text it gates stays invisible.
-    const reduced = prefersReducedMotion();
-    const now = performance.now();
+    // Start dot sweep immediately
+    sweepStartRef.current = performance.now();
 
-    sweepStartRef.current = reduced ? now - SWEEP_DURATION : now;
-
-    let sphereTimer: ReturnType<typeof setTimeout> | undefined;
-    if (reduced) {
-      assembleStartRef.current = now - SWEEP_DURATION;
-      sweepFiredRef.current = true;
-      onSweepCompleteRef.current?.();
-    } else {
-      // Sphere assembles overlapping with sweep + text
-      sphereTimer = setTimeout(() => {
-        assembleStartRef.current = performance.now();
-      }, SPHERE_DELAY_MS);
-    }
+    // Sphere assembles overlapping with sweep + text
+    const sphereTimer = setTimeout(() => {
+      assembleStartRef.current = performance.now();
+    }, SPHERE_DELAY_MS);
 
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseleave", onLeave);
@@ -810,7 +808,7 @@ export default function DotGridColor({
     return () => {
       observer.disconnect();
       io.disconnect();
-      if (sphereTimer) clearTimeout(sphereTimer);
+      clearTimeout(sphereTimer);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseleave", onLeave);
       cancelAnimationFrame(rafRef.current);
