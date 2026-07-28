@@ -7,10 +7,25 @@ import WorkGrid from "@/components/work/WorkGrid";
 import { projects } from "@/data/work";
 import bgHero from "@/assets/bg-custom.jpg";
 
+const TITLE = "Our Work | Silver Sphere";
+const DESCRIPTION =
+  "Fast, well-built web platforms and brand sites, plus the systems running quietly behind them.";
+
 export const metadata: Metadata = {
-  title: "Our Work | Silver Sphere",
-  description:
-    "Platforms, marketing sites, and internal tools we've built — AI products, homebuilder and real estate sites, e-commerce, and edtech.",
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/work",
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og.png"],
+  },
 };
 
 export default function WorkPage() {

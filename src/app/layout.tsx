@@ -13,10 +13,38 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://silversphere.tech";
+const TITLE = "Silver Sphere | The Woodlands AI, Automation & Web Agency";
+const DESCRIPTION =
+  "AI automations, custom software, and modern web for businesses in The Woodlands, TX. We build the systems that take real work off your plate.";
+
 export const metadata: Metadata = {
-  title: "Silver Sphere | The Woodlands AI, Automation & Web Agency",
-  description:
-    "AI automations, custom software, and modern web for businesses in The Woodlands, TX. We build the systems that take real work off your plate.",
+  // metadataBase makes the relative og image resolve to an absolute URL, which
+  // iMessage, Slack and every other unfurler requires.
+  metadataBase: new URL(SITE),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: "Silver Sphere",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: SITE,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Silver Sphere — the intelligence behind your digital presence",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og.png"],
+  },
   icons: {
     icon: [
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },

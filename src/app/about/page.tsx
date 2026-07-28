@@ -10,10 +10,25 @@ import portraitCropped from "@/assets/about/portrait-motion.webp";
 import portraitFull from "@/assets/about/portrait-motion-uncropped.webp";
 import AboutCube from "@/components/about/AboutCube";
 
+const TITLE = "About | Silver Sphere";
+const DESCRIPTION =
+  "Silver Sphere is a software studio in The Woodlands, Texas, run by Matthew Evans. Custom web platforms, automations, and the systems running behind them.";
+
 export const metadata: Metadata = {
-  title: "About | Silver Sphere",
-  description:
-    "Silver Sphere is a software studio in The Woodlands, Texas, run by Matthew Evans. Custom web platforms, automations, and the systems running behind them.",
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/about",
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og.png"],
+  },
 };
 
 const principles = [
