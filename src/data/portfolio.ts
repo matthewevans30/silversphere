@@ -1,14 +1,15 @@
 /**
  * Matthew Evans — personal portfolio (/portfolio).
  *
- * Copy comes from "Portfolio page text.md" (the old CyberSodaXR Webflow site)
- * and is used as written. Projects with no write-up yet have `description:
+ * XR copy comes from "Portfolio page text.md" (the old CyberSodaXR Webflow
+ * site); web copy is adapted from the /work case studies. Projects with no write-up yet have `description:
  * null`, which renders a visibly marked placeholder instead of invented copy.
  * Looping clips in /public/portfolio were converted from the original GIFs.
  */
 
 export const CATEGORIES = [
-  "Web and AI",
+  "AI and Product",
+  "Client Websites",
   "Unity",
   "8th Wall & A-Frame",
   "Meta Spark Studio",
@@ -27,7 +28,8 @@ export const SECTIONS: {
   heading: string;
   shape: "wide" | "square" | "portrait";
 }[] = [
-  { category: "Web and AI", id: "web-and-ai", heading: "Web & AI", shape: "wide" },
+  { category: "AI and Product", id: "ai-and-product", heading: "AI and Product", shape: "wide" },
+  { category: "Client Websites", id: "client-websites", heading: "Client Websites", shape: "wide" },
   { category: "Unity", id: "unity", heading: "Unity Showcase", shape: "square" },
   { category: "8th Wall & A-Frame", id: "8th-wall", heading: "8th Wall & A-Frame", shape: "portrait" },
   { category: "Meta Spark Studio", id: "meta-spark", heading: "Meta Spark Studio", shape: "portrait" },
@@ -44,7 +46,11 @@ export type PortfolioProject = {
   slug: string;
   title: string;
   category: Category;
+  /** Who it was for and when, e.g. "ContemPlay · May 2024 to present". */
+  label: string;
   media: Media;
+  /** Small note shown under the image (e.g. "Recreation with sample data"). */
+  caption?: string;
   /** YouTube id; the detail view plays this instead of the loop. */
   youtube?: string;
   /** Paragraphs. `null` = no write-up yet (shows a placeholder). */
@@ -62,26 +68,45 @@ const clip = (name: string): Media => ({
 });
 
 export const portfolio: PortfolioProject[] = [
-  // ── Web and AI ──────────────────────────────────────────────────────────
+  // ── AI and Product ──────────────────────────────────────────────────────
   {
-    slug: "contemplay-q3",
-    title: "Q3 Mobile App for Contemplay.AI",
-    category: "Web and AI",
+    slug: "contemplay-platform",
+    title: "ContemPlay AI Platform",
+    category: "AI and Product",
+    label: "ContemPlay · May 2024 to present",
     featured: 1,
+    media: { kind: "image", src: "/work/contemplay/home.webp", alt: "ContemPlay homepage" },
+    tags: ["Next.js", "React", "Node / Express", "Prisma", "Postgres", "OpenAI", "Gemini", "Stripe", "Firebase Auth", "Webpack", "Mixpanel"],
+    // From git history across the Q3 app/widget, backend, CMS and v2 repos (Dec 2026 inventory).
+    description: [
+      "An AI-guided contemplation platform: a consumer product, an embeddable widget that runs inside partner sites, and a CMS where those partners upload their own images and see how their audience engaged. Two and a half years from MVP to a platform serving two national enterprise clients, Apartment Therapy and Homegrown National Park. From February to October 2026 it logged about 27,000 plays, and it now has more than 10,000 registered user accounts.",
+      "I started both core codebases, the web app and the Node/Express API, and wrote about 85% of their 2,700-plus commits. I built the embeddable widget on my own: a Shadow DOM bundle a partner drops into their site with one init call, domain-locked embed keys, and three auth modes, including signed single sign-on so a partner's logged-in users arrive already identified.",
+      "The AI stack is mine too: facilitator personas on OpenAI (Assistants, then the Responses API with structured output) and Gemini, embeddings and per-experience vector stores for semantic search, Whisper and AssemblyAI transcription, realtime voice, and an LLM moderation layer that scores community comments before they are shown.",
+      "I also built Google sign-in, the Stripe backend (checkout, webhooks, customer portal and subscription changes), the Airtable content sync and scheduled image publishing, the email system with streak reminders and new-image announcements, the Mixpanel analytics pipeline and admin dashboard, and deployment across Vercel, DigitalOcean and Firebase Hosting. I'm now engineering lead on the v2 rebuild in Next.js, Fastify and Prisma.",
+    ],
+    link: { href: "https://contemplay.ai", label: "contemplay.ai" },
+  },  {
+    slug: "contemplay-original",
+    title: "ContemPlay: Original Web App",
+    category: "AI and Product",
+    label: "ContemPlay · May 2024 to present",
     media: {
       kind: "image",
-      src: "/portfolio/contemplay-q3.jpg",
-      alt: "The Q3 app by Contemplay.AI on a phone",
+      src: "/portfolio/contemplay-original.jpg",
+      alt: "The original ContemPlay web app on a phone",
     },
+    caption: "Original app",
     tags: ["React", "Next.js", "OpenAI API"],
     description: [
-      "Contemplay's Q3 app is an interactive, web-based experience designed to enhance visual and critical thinking through daily art engagement. As the lead developer, I built the fully responsive app and two custom landing pages using React and Next.js, ensuring seamless performance across all devices. The app leverages the OpenAI API to provide AI-driven prompts that guide users through thoughtful reflection on art. This flagship project, now in its investment stage, represents the first in a series of AI-powered experiences focused on mindfulness and play.",
+      "The original ContemPlay web app: an interactive experience for building visual and critical thinking through daily art engagement. As lead developer I built the fully responsive app and two custom landing pages with React and Next.js. It uses the OpenAI API to generate AI-driven prompts that guide users through reflection on art, and it became the foundation for the platform below.",
     ],
   },
+
   {
     slug: "medicare-voice-ai",
     title: "Medicare Voice-AI System",
-    category: "Web and AI",
+    category: "AI and Product",
+    label: "ContemPlay client · May to Jul 2026",
     featured: 2,
     // Recreation of the client dashboard with invented data; client not named.
     media: {
@@ -89,17 +114,19 @@ export const portfolio: PortfolioProject[] = [
       src: "/portfolio/medicare-voice-ai.jpg",
       alt: "Voice-agent operations dashboard showing today's calls, urgent leads and upcoming appointments (sample data)",
     },
+    caption: "Recreation with sample data",
     tags: ["Vapi", "GoHighLevel", "Node.js", "Next.js", "PostgreSQL", "Google Cloud Run"],
-    // Drafted from the project's codebase and docs; needs Matthew's review.
     description: [
-      "An AI phone system for a licensed Medicare insurance broker. It turns a new lead into a pre-qualified, fully briefed enrollment call on the broker's calendar, without anyone on the team dialing first. A short qualifying call either hands the lead live to a second assistant or books that assistant to call back later. The second assistant runs a full Medicare intake of about 30 data points and books the broker's enrollment call. A third assistant answers every inbound call, identifies the caller, and routes them or confirms an existing appointment.",
-      "As lead developer, I built the backend that receives new leads from the CRM, queues and places the calls, serves the assistants' calendar and booking tools mid-call, and writes each outcome back to the contact record. I also built the operations dashboard the team uses inside their CRM, with per-user login and two-factor authentication, call outcomes and recordings, and a daily view of urgent leads and appointments. The system runs on HIPAA-covered infrastructure under signed business associate agreements.",
+      "An AI phone system for a licensed Medicare insurance broker. It turns a new lead into a pre-qualified, fully briefed enrollment call on the broker's calendar, without anyone on the team dialing first. A short qualifying call either handed the lead live to a second assistant or booked that assistant to call back later. The second assistant ran a full Medicare intake of about 30 data points and booked the broker's enrollment call. A third assistant answered every inbound call, identified the caller, and routed them or confirmed an existing appointment.",
+      "As lead developer, I built the backend that received new leads from the CRM, queued and placed the calls, served the assistants' calendar and booking tools mid-call, and wrote each outcome back to the contact record. I also built the operations dashboard for the team to use inside their CRM, with per-user login and two-factor authentication, call outcomes and recordings, and a daily view of urgent leads and appointments. The system ran on HIPAA-covered infrastructure under signed business associate agreements.",
+      "I built it in about ten weeks, from May 19 to July 31, 2026, across 67 commits: three voice assistants, the calling backend and the dashboard. It was tested end to end on team test calls and handed off with full documentation before it took live leads.",
     ],
   },
   {
     slug: "easystay-ai",
     title: "EasyStayAI Rental Assistant",
-    category: "Web and AI",
+    category: "AI and Product",
+    label: "Personal product · Jul 2024 to Mar 2025",
     featured: 3,
     media: {
       kind: "image",
@@ -114,7 +141,8 @@ export const portfolio: PortfolioProject[] = [
   {
     slug: "elk-ridge",
     title: "Elk Ridge New Homes",
-    category: "Web and AI",
+    category: "Client Websites",
+    label: "SilverSphere client · Jul 2025 to present",
     featured: 4,
     media: {
       kind: "image",
@@ -124,8 +152,8 @@ export const portfolio: PortfolioProject[] = [
     tags: ["Eleventy", "Decap CMS", "Express", "Prisma", "PostgreSQL", "Firebase Auth"],
     // Adapted into first person from the Elk Ridge case study in src/data/work.ts.
     description: [
-      "A fast, client-editable marketing site for a Texas homebuilder, with a homeowner warranty portal and a full lead pipeline behind it.",
-      "The front end is a static Eleventy build with Decap CMS across thirteen content collections, so the client's team publishes floorplans, communities and spec homes without a developer. One dataset generates 29+ county and city landing pages for local search. Behind it, an Express, Prisma and Postgres API runs six lead pipelines. Each lead lands in the database, notifies the team, syncs to Mailchimp and is mirrored into the Excel workbook the team runs their day from. Homeowners log in to submit warranty requests with photos and track them to resolution.",
+      "A fast, client-editable marketing site for a Texas homebuilder, with a homeowner warranty portal and a full lead pipeline behind it. Since launch in March 2026 its forms have captured more than 180 leads, plus 66 sign-ups during a two-week pre-launch countdown.",
+      "The front end is a static Eleventy build with Decap CMS across thirteen content collections, so the client's team publishes floorplans, communities and spec homes without a developer. One dataset generates 29 county and city landing pages for local search. Behind it, an Express, Prisma and Postgres API runs six lead pipelines. Each lead lands in the database, notifies the team, syncs to Mailchimp and is mirrored into the Excel workbook the team runs their day from. Homeowners log in to submit warranty requests with photos and track them to resolution; 16 have come in so far.",
       "I designed and built the site, and I continue to maintain and extend it.",
     ],
     link: { href: "https://www.elkridgenewhomes.com", label: "elkridgenewhomes.com" },
@@ -133,7 +161,8 @@ export const portfolio: PortfolioProject[] = [
   {
     slug: "self-hosted-automation",
     title: "Self-Hosted AI Automation Stack",
-    category: "Web and AI",
+    category: "AI and Product",
+    label: "Personal · Mar to Jun 2026",
     featured: 5,
     // Real n8n canvas (the Slack agent workflow), credential-warning badges removed.
     media: {
@@ -141,44 +170,39 @@ export const portfolio: PortfolioProject[] = [
       src: "/portfolio/n8n-slack-agent-v2.jpg",
       alt: "n8n workflow: a Slack-triggered Claude agent with session storage in Neon Postgres and Gmail, Google Calendar, Google Drive, Slack and Postgres tools",
     },
-    tags: ["n8n", "Docker", "DigitalOcean"],
+    tags: ["n8n", "Claude", "MCP", "Slack", "Neon Postgres", "DigitalOcean"],
+    // From the n8n exports (Main Workflow, Agent Tools, MCP Tools, Claude CLI), Mar to Jun 2026.
     description: [
-      "n8n and Claude-powered automations running on my own DigitalOcean infrastructure.",
+      "A private business assistant I ran on my own DigitalOcean server. I message it in Slack, and a Claude agent built in n8n researches, drafts and acts across my Gmail, Google Calendar, Google Drive and Google Tasks, and reads the client git repositories on the server.",
+      "It runs as four n8n workflows. Each Slack thread is a session stored in Neon Postgres. A DM trigger filters out bot messages, then the workflow loads or creates the session, pulls the thread history from Slack and formats it as the agent's conversation. The agent has Postgres chat memory and tools for Gmail, Calendar, Drive, Slack and Postgres. I also built three MCP servers in n8n, for Gmail, Calendar and Tasks, so other AI clients can use the same tools. After every turn it replies in the thread and writes what it looked up and what it did back to the session as structured JSON.",
+      "It never sends an email or creates an event on its own. It researches, presents a draft, and only executes once I approve it in the thread. Every executed action is logged with a type, timestamp and reference ID.",
     ],
   },
   {
     slug: "ai-seminar-may-2026",
-    title: "Practical AI for Professionals",
-    category: "Web and AI",
+    title: "Practical AI for Businesses & Professionals",
+    category: "AI and Product",
+    label: "Woodlands AI & Automations Meetup · May 2026",
     featured: 6,
     media: {
       kind: "image",
       src: "/portfolio/ai-seminar-poster.jpg",
       alt: "Event poster: Practical AI for Professionals, Saturday May 16, Kevin Brady Community Center, The Woodlands, TX",
     },
-    tags: ["Claude", "MCP", "n8n", "Next.js"],
+    tags: ["Claude", "MCP", "n8n", "Next.js", "Prisma", "Neon Postgres", "Resend"],
     description: [
       "Free 90-minute seminar for The Woodlands AI & Automations Meetup, May 2026, with live demos built using Claude, MCP and n8n.",
+      "I also built the signup and handout pages with Next.js, Prisma, Neon Postgres and Resend.",
     ],
     link: { href: "/seminar", label: "Seminar page" },
   },
   // ── From the /work page (copy adapted into first person from src/data/work.ts) ──
-  {
-    slug: "contemplay-platform",
-    title: "ContemPlay AI Platform",
-    category: "Web and AI",
-    media: { kind: "image", src: "/work/contemplay/home.webp", alt: "ContemPlay homepage" },
-    tags: ["Next.js", "React", "TypeScript", "Node / Express", "Prisma", "Postgres", "OpenAI", "Gemini", "Mixpanel"],
-    description: [
-      "An AI-guided contemplation platform: a consumer product, an embeddable widget that runs inside partner sites, and a CMS where those partners upload their own images and see how their audience engaged. Two and a half years from MVP to a platform serving two national enterprise clients.",
-      "As lead engineer across all three repositories, I built the original MVP and every layer since. That includes the Shadow-DOM widget that lets one component tree serve both the standalone product and embedded partner deployments, multi-tenant theming with per-partner facilitator personas and prompts, the AI stack (two LLM providers, semantic search, realtime voice and a moderation layer), and the client-facing analytics dashboards.",
-    ],
-    link: { href: "https://contemplay.ai", label: "contemplay.ai" },
-  },
+
   {
     slug: "trunorth-realty",
     title: "TruNorth Realty Group",
-    category: "Web and AI",
+    category: "Client Websites",
+    label: "SilverSphere client · Nov 2025 to present",
     media: { kind: "image", src: "/work/trunorth/home.webp", alt: "TruNorth Realty Group homepage" },
     tags: ["Eleventy", "Decap CMS", "IDX Broker", "Node / Express", "Prisma", "Postgres"],
     description: [
@@ -190,7 +214,8 @@ export const portfolio: PortfolioProject[] = [
   {
     slug: "dibella-baking",
     title: "DiBella Baking",
-    category: "Web and AI",
+    category: "Client Websites",
+    label: "SilverSphere client · Jan to Mar 2026",
     media: { kind: "image", src: "/work/dibella/home.webp", alt: "DiBella Baking storefront" },
     tags: ["Shopify", "Liquid", "CSS", "WordPress migration"],
     description: [
@@ -202,7 +227,8 @@ export const portfolio: PortfolioProject[] = [
   {
     slug: "courseswap",
     title: "CourseSwap",
-    category: "Web and AI",
+    category: "Client Websites",
+    label: "SilverSphere · advisor, engineer, designer · Nov 2025 to Feb 2026",
     media: { kind: "image", src: "/work/courseswap/home.webp", alt: "CourseSwap landing page" },
     tags: ["HTML", "SCSS", "JavaScript", "Vite", "React", "TypeScript"],
     description: [
@@ -214,7 +240,8 @@ export const portfolio: PortfolioProject[] = [
   {
     slug: "jake-bennett-realty",
     title: "Jake Bennett Luxury Realty (concept)",
-    category: "Web and AI",
+    category: "Client Websites",
+    label: "Demo project · May 2025",
     media: { kind: "image", src: "/work/jake-bennett/home.webp", alt: "Jake Bennett Luxury Realty concept site" },
     tags: ["Eleventy", "Nunjucks", "SASS", "JavaScript"],
     description: [
@@ -225,18 +252,20 @@ export const portfolio: PortfolioProject[] = [
   {
     slug: "high-tide-web-designs",
     title: "High Tide Web Designs",
-    category: "Web and AI",
+    category: "Client Websites",
+    label: "Personal · Mar 2025 to Jan 2026",
     media: { kind: "image", src: "/work/high-tide/home.webp", alt: "High Tide Web Designs homepage" },
     tags: ["Eleventy", "Nunjucks", "SASS", "Decap CMS", "Netlify"],
     description: [
-      "My agency brand before Silver Sphere: custom-coded sites for small businesses, with a full marketing site, CMS-backed blog and pricing funnel built for myself in 2024.",
-      "I designed and built the whole site (services, pricing, a five-step process, FAQ and portfolio), built the blog and lead capture, and wrote all the positioning and copy. Most of my agency clients, including ContemPlay, came in through it.",
+      "High Tide Web Designs was my 2025 agency brand: custom-coded sites for small businesses, with a full marketing site, CMS-backed blog and pricing funnel built for myself. In 2026 I rebranded it as Silver Sphere Tech, with a broader full-stack and AI focus.",
+      "I designed and built the whole site (services, pricing, a five-step process, FAQ and portfolio), built the blog and lead capture, and wrote all the positioning and copy.",
     ],
   },
   {
     slug: "animatediff",
     title: "AnimateDiff with Stable Diffusion",
-    category: "Web and AI",
+    category: "AI and Product",
+    label: "Personal · 2023 to 2024",
     media: {
       kind: "image",
       src: "/portfolio/animatediff.jpg",
@@ -254,6 +283,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "valentines-filter",
     title: "Valentine's Filter",
     category: "Meta Spark Studio",
+    label: "Personal · 2023 to 2024",
     media: clip("valentines-filter"),
     description: [
       "This filter was created using facial tracking to apply a face mesh mask created in GIMP, along with particle systems triggered through facial gestures. Two render passes are used to apply a LUT to the screen as well as the face retouch mesh.",
@@ -263,6 +293,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "robocop-filter",
     title: "RoboCop Filter",
     category: "Meta Spark Studio",
+    label: "Personal · 2023 to 2024",
     media: clip("robocop-filter"),
     youtube: "jOIr_dNMNlk",
     description: [
@@ -273,6 +304,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "crt-scanline",
     title: "CRT Scanline Shader",
     category: "Meta Spark Studio",
+    label: "Personal · 2023 to 2024",
     media: clip("crt-scanline"),
     description: [
       "This demo features a CRT scanline shader converted from an open-source Shadertoy project to Meta Spark SL in order to be used in a filter.",
@@ -282,6 +314,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "sunglasses-filter",
     title: "Audio Reactive Sunglasses",
     category: "Meta Spark Studio",
+    label: "Personal · 2023 to 2024",
     media: clip("sunglasses-filter"),
     description: [
       "This filter uses the audio analysis patch to loop through different pairs of sunglasses parented to the user's head. The pulse is obtained through the patch and reacted to in a custom script.",
@@ -291,6 +324,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "texture-shader",
     title: "Texture-Sampled Shader",
     category: "Meta Spark Studio",
+    label: "Personal · 2023 to 2024",
     media: clip("texture-shader"),
     description: [
       "This custom shader samples values from a provided texture in order to tint each grid segment by the corresponding color.",
@@ -300,6 +334,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "fruit-challenge",
     title: "Fruit Challenge Filter",
     category: "Meta Spark Studio",
+    label: "Personal · 2023 to 2024",
     media: clip("fruit-challenge"),
     description: [
       "This filter game uses a mix of patches and scripts to recognize the user's mouth closing and approximate the distance from any of the active fruit pieces. The game ends after 15 seconds and can be replayed indefinitely.",
@@ -309,6 +344,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "screen-ripple",
     title: "Screen Ripple Effect",
     category: "Meta Spark Studio",
+    label: "Personal · 2023 to 2024",
     media: clip("screen-ripple"),
     description: [
       "This project passes a screen-space position obtained through a tap gesture to a Shadertoy-converted shader in order to create a ripple effect in the desired location.",
@@ -318,6 +354,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "virtual-lighting",
     title: "Virtual Lighting Filter",
     category: "Meta Spark Studio",
+    label: "Personal · 2023 to 2024",
     media: clip("virtual-lighting"),
     description: [
       "This filter showcases an effect achieved by using virtual lighting on a transparent, reflective face mask.",
@@ -327,6 +364,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "glitch-shader",
     title: "Glitch Shader",
     category: "Meta Spark Studio",
+    label: "Personal · 2023 to 2024",
     media: clip("glitch-shader"),
     description: [
       "This demo features an open-source glitch shader converted to Meta Spark SL for use in a filter. The glitch effect is emphasized for demonstration purposes.",
@@ -338,6 +376,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "concert-posters",
     title: "Live Concert Posters",
     category: "8th Wall & A-Frame",
+    label: "Personal · 2023 to 2024",
     media: clip("concert-posters"),
     description: [
       "This demo was created using custom image targets with their respective audio, video, and artist information presented when tapped. These features give the user a deeper experience with the posters and significantly increase engagement time.",
@@ -347,6 +386,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "ar-music-visualizer",
     title: "AR Music Visualizer",
     category: "8th Wall & A-Frame",
+    label: "Personal · 2023 to 2024",
     media: clip("ar-music-visualizer"),
     youtube: "9gn8jwvvpyk",
     description: [
@@ -357,6 +397,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "ar-portal",
     title: "AR Portal Demo",
     category: "8th Wall & A-Frame",
+    label: "Personal · 2023 to 2024",
     media: clip("ar-portal"),
     description: [
       "This AR portal demo was created from the template portal project, utilizing the same occlusion setup to create the effect. The virtual environment objects were downloaded and edited in Blender and the sky is an equirectangular sunset texture.",
@@ -366,6 +407,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "photo-frame",
     title: "Photo Frame Memory Box",
     category: "8th Wall & A-Frame",
+    label: "Personal · 2023 to 2024",
     media: clip("photo-frame"),
     description: [
       "This demo showcases image tracking combined with anchored occluders to create an AR photo frame. Through a QR code on the back, the viewer can watch the original photo morph into others, timed to the beat of a song.",
@@ -375,6 +417,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "ar-balloons",
     title: "AR Animated Balloons",
     category: "8th Wall & A-Frame",
+    label: "Personal · 2023 to 2024",
     media: clip("ar-balloons"),
     description: [
       "These scene reflective balloons with realtime shadows were created and animated in Blender before being imported to 8th Wall. The tap-place, pinch-scale, and two-finger rotate components are implemented to correctly position the model.",
@@ -384,6 +427,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "ar-sky",
     title: "AR Sky Effect",
     category: "8th Wall & A-Frame",
+    label: "Personal · 2023 to 2024",
     media: clip("ar-sky"),
     description: [
       "This demo is built upon the sky effect template in 8th Wall. The robot animation was downloaded and converted to a GLTF in Blender before being imported and added to the sky scene component.",
@@ -395,19 +439,20 @@ export const portfolio: PortfolioProject[] = [
     slug: "steelcore",
     title: "SteelCore: Meta Mechs",
     category: "Unity",
+    label: "Chicken Waffle · Mar 2023 to May 2024",
     featured: 7,
     media: clip("steelcore"),
     youtube: "CPl52yt6_SI",
     tags: ["Unity", "Meta Presence Platform", "Passthrough", "Meta Avatars"],
     description: [
-      "SteelCore: Meta Mechs is a grant-funded Unity project designed to showcase Meta's Presence Platform API. As lead developer on this title, I worked directly with the documentation to create a room-scale wave shooter with 4 unique enemy types, 5 unique weapons, an original player-controller, and engaging gameplay. Passthrough, scene-information, spatialized audio, haptic-feedback, and Meta avatars were all combined to create a compelling XR experience.",
-      "Meta Mechs: Steel Core was created at Chicken Waffle Studios for Meta. As lead developer on this project, I had a hand in designing and implementing the enemies, weapons, player-controller, object-pooling, gameplay, sound effects, music and more.",
+      "SteelCore: Meta Mechs is a grant-funded Unity project created at Chicken Waffle Studios for Meta to showcase its Presence Platform API. As lead developer, I worked directly with the documentation to build a room-scale wave shooter with 4 unique enemy types, 5 unique weapons and an original player-controller, and I had a hand in designing and implementing the enemies, weapons, object-pooling, gameplay, sound effects and music. Passthrough, scene-information, spatialized audio, haptic-feedback and Meta avatars were all combined to create a compelling XR experience.",
     ],
   },
   {
     slug: "daydream-vr",
     title: "Daydream VR Experience",
     category: "Unity",
+    label: "Personal · Sep 2022 to Jan 2023",
     featured: 8,
     media: clip("daydream-vr"),
     youtube: "6Ksis3F5eLk",
@@ -421,6 +466,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "fusion-avatars",
     title: "Fusion-Networked Meta Avatars",
     category: "Unity",
+    label: "Personal · 2023 to 2024",
     media: clip("fusion-avatars"),
     description: [
       "This demo was built using the Photon Fusion networking API in order to create a smooth multiplayer experience in which each players' Meta Avatar is automatically loaded. Players can interact with physics objects and fly through the scene on physics-based hoverboards.",
@@ -430,6 +476,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "solo-dance-party",
     title: "Solo Dance Party",
     category: "Unity",
+    label: "Chicken Waffle · Mar 2023 to May 2024",
     media: clip("solo-dance-party"),
     description: [
       "Solo Dance Party was created for Meta's Presence Platform Hackathon. The app allows the user to record dance moves and see them played back on 'Ready Player Me' avatars before transitioning from AR to a full VR nightclub.",
@@ -439,6 +486,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "baby-hands",
     title: "Baby Hands",
     category: "Unity",
+    label: "Chicken Waffle · Mar 2023 to May 2024",
     media: clip("baby-hands"),
     description: [
       "Baby Hands is a VR title released in 2018. I have contributed to the recent update for the new generation of headsets and developed a new locomotion system that enables climbing.",
@@ -448,6 +496,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "shadow-of-valhalla",
     title: "Shadow of Valhalla",
     category: "Unity",
+    label: "Chicken Waffle · Mar 2023 to May 2024",
     media: clip("shadow-of-valhalla"),
     description: [
       "Shadow of Valhalla is a Chicken Waffle title officially released in December of 2023. My contribution to the project includes optimizing for Meta Quest headsets, updating out-of-date APIs, adding new enemies, creating a new level, improving gameplay, and general bug fixes.",
@@ -457,6 +506,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "particle-grid",
     title: "Audio Reactive Particle Grid",
     category: "Unity",
+    label: "Personal · Jan to Feb 2023",
     media: clip("particle-grid"),
     description: [
       "This project was created as a real time audio-reactivity test and demonstration. The particle positions are affected by audio amplitudes and noise values from a 2D noise map, which is 'scrolled' through in order to create a wave-like effect.",
@@ -466,6 +516,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "kings-court",
     title: "King's Court VR Tower Defense",
     category: "Unity",
+    label: "Personal · Dec 2022",
     media: clip("kings-court"),
     description: [
       "King's Court VR is a table-top tower defense game using AI navigation agents, XR Interaction toolkit, and custom locomotion for a fun and simple VR demo.",
@@ -475,6 +526,7 @@ export const portfolio: PortfolioProject[] = [
     slug: "phyllotactic",
     title: "Phyllotactic VR Music Visualizers",
     category: "Unity",
+    label: "Personal · Jan 2023",
     media: clip("phyllotactic"),
     description: [
       "This VR demo was created using phyllotactic spirals and line renderers driven by the beat of a song. The user has control over each parameter of the pattern to create infinitely customizable music visuals.",

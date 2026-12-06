@@ -55,8 +55,12 @@ function CategorySection({
                     sizes="(min-width: 768px) 33vw, 50vw"
                   />
                 </div>
-                <span className="font-headline font-medium text-center text-base md:text-xl leading-snug text-[#F8F8F8] group-hover:text-white">
-                  {p.title}
+                <span className="flex flex-col items-center gap-1.5">
+                  {p.caption && <Caption>{p.caption}</Caption>}
+                  <span className="font-headline font-medium text-center text-base md:text-xl leading-snug text-[#F8F8F8] group-hover:text-white">
+                    {p.title}
+                  </span>
+                  <Label className="text-center">{p.label}</Label>
                 </span>
               </button>
             </li>
@@ -85,24 +89,28 @@ export default function PortfolioBody() {
                   i % 2 ? "md:flex-row-reverse" : "md:flex-row"
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => setOpen(p)}
-                  aria-label={`Open ${p.title}`}
-                  className="group relative w-full md:w-[56%] shrink-0 aspect-[16/10] overflow-hidden rounded-2xl border border-[#007668]/40 bg-[#00363a]/20 shadow-[0_20px_60px_rgba(0,54,58,0.35)]"
-                >
-                  <MediaFrame
-                    media={p.media}
-                    fit="contain"
-                    sizes="(min-width: 768px) 56vw, 100vw"
-                  />
-                </button>
+                <div className="w-full md:w-[56%] shrink-0 flex flex-col gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setOpen(p)}
+                    aria-label={`Open ${p.title}`}
+                    className="group relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-[#007668]/40 bg-[#00363a]/20 shadow-[0_20px_60px_rgba(0,54,58,0.35)]"
+                  >
+                    <MediaFrame
+                      media={p.media}
+                      fit="contain"
+                      sizes="(min-width: 768px) 56vw, 100vw"
+                    />
+                  </button>
+                  {p.caption && <Caption>{p.caption}</Caption>}
+                </div>
 
                 <div className="flex flex-col gap-4 min-w-0 md:flex-1">
                   <Eyebrow>{p.category}</Eyebrow>
                   <h3 className="font-headline font-bold tracking-tight text-2xl md:text-[32px] leading-tight text-[#F8F8F8]">
                     {p.title}
                   </h3>
+                  <Label>{p.label}</Label>
                   {p.description ? (
                     <p className="text-[#a9b8b8] font-light leading-relaxed line-clamp-6">
                       {p.description[0]}
@@ -130,8 +138,8 @@ export default function PortfolioBody() {
         <div className="max-w-7xl mx-auto">
           <SectionHeading>All projects</SectionHeading>
           <p className="mt-5 text-[#909090] font-light">
-            {portfolio.length} projects in four groups. Click any project for the
-            video and write-up.
+            {portfolio.length} projects in {SECTIONS.length} groups. Click any
+            project for the video and write-up.
           </p>
           <nav aria-label="Project sections" className="mt-8 flex flex-wrap gap-2.5">
             {SECTIONS.map((s) => (
@@ -212,11 +220,19 @@ function ProjectDialog({
           </div>
 
           <DetailMedia project={project} />
+          {project.caption && (
+            <div className="px-5 md:px-7 pt-3">
+              <Caption>{project.caption}</Caption>
+            </div>
+          )}
 
           <div className="px-5 md:px-7 pt-6 pb-8 flex flex-col gap-4">
-            <h2 className="font-headline font-bold tracking-tight text-2xl md:text-3xl text-[#F8F8F8]">
-              {project.title}
-            </h2>
+            <div className="flex flex-col gap-2">
+              <h2 className="font-headline font-bold tracking-tight text-2xl md:text-3xl text-[#F8F8F8]">
+                {project.title}
+              </h2>
+              <Label>{project.label}</Label>
+            </div>
             {project.description ? (
               project.description.map((para, i) => (
                 <p key={i} className="text-[#a9b8b8] font-light leading-relaxed">
@@ -298,6 +314,21 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <span className="font-mono text-[11px] tracking-widest uppercase text-secondary">
+      {children}
+    </span>
+  );
+}
+
+/** Who the project was for and when. */
+function Label({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <span className={`text-[13px] leading-snug text-[#7d9a98] ${className}`}>{children}</span>
+  );
+}
+
+function Caption({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="font-mono text-[10px] uppercase tracking-widest text-[#8a8a8a]">
       {children}
     </span>
   );

@@ -10,6 +10,7 @@ const PAGES: { path: string; priority: number }[] = [
   { path: "/contact", priority: 0.8 },
   { path: "/events", priority: 0.6 },
   { path: "/seminar", priority: 0.5 },
+  { path: "/portfolio", priority: 0.7 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

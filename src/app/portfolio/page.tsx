@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import {
+  ContactStrip,
+  PortfolioFooter,
+  PortfolioHeader,
+} from "@/components/portfolio/PortfolioChrome";
 import PortfolioBody from "@/components/portfolio/PortfolioBody";
 import { portfolio } from "@/data/portfolio";
 
@@ -28,8 +31,8 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <>
-      <Navbar />
-      <main className="relative pt-20 overflow-x-clip" style={{ backgroundColor: "#0a0a0a" }}>
+      <PortfolioHeader />
+      <main id="top" className="relative pt-16 overflow-x-clip" style={{ backgroundColor: "#0a0a0a" }}>
         {/* Deep Mineral glow behind the hero */}
         <div
           aria-hidden
@@ -57,8 +60,11 @@ export default function PortfolioPage() {
                 style={{ animationDelay: "0.2s" }}
               >
                 Production web apps and AI systems, plus years of XR, AR and game
-                projects. Everything I&rsquo;ve built is on this page.
+                projects. A selection of projects is on this page.
               </p>
+              <div className="animate-fade-up" style={{ animationDelay: "0.25s" }}>
+                <ContactStrip />
+              </div>
               <div
                 className="animate-fade-up flex flex-wrap items-center gap-x-8 gap-y-4 mt-2"
                 style={{ animationDelay: "0.3s" }}
@@ -88,7 +94,7 @@ export default function PortfolioPage() {
           <PortfolioBody />
         </div>
       </main>
-      <Footer />
+      <PortfolioFooter />
     </>
   );
 }
