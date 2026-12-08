@@ -193,9 +193,10 @@
   .pf-root[data-fx~="reveal"] li.pf-reveal:nth-child(3n) { animation-range: entry 24% entry 84%; }
 }
 
-/* progress: a thin bar under the header fills as the page scrolls. */
+/* progress: a thin bar under the header. The gradient spans the full width
+   and stays put; scrolling uncovers it from the left. */
 .pf-progress { display: none; }
-@keyframes pf-progress { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes pf-progress { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @supports (animation-timeline: scroll()) {
   .pf-root[data-fx~="progress"] .pf-progress {
     display: block;
@@ -203,8 +204,7 @@
     inset: auto 0 -1px 0;
     height: 2px;
     background: linear-gradient(90deg, var(--lila), var(--amarillo), var(--celeste), var(--coral), var(--naranja));
-    transform-origin: 0 50%;
-    scale: 0 1;
+    clip-path: inset(0 100% 0 0);
     animation: pf-progress linear both;
     animation-timeline: scroll(root);
   }
