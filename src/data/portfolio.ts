@@ -145,6 +145,26 @@ export const portfolio: PortfolioProject[] = [
     ],
   },
   {
+    slug: "cook-smart",
+    title: "Cook Smart Voice Recipe Assistant",
+    category: "AI and Product",
+    label: "Personal project · Oct 2024 to Jan 2025",
+    // Recreation of the demo page; the dish photo is AI-generated.
+    media: {
+      kind: "image",
+      src: "/portfolio/cook-smart-demo.jpg",
+      alt: "Demo recipe page for a chocolate lava cake with a Cook Smart button in the corner",
+    },
+    caption: "Demo page",
+    tags: ["OpenAI Realtime API", "WebSockets", "React", "Node / Express", "Prisma", "PostgreSQL"],
+    // Checked against the recipe-assistant-frontend and -backend repos. The
+    // Chrome extension is from Matthew's own description, not in those repos.
+    description: [
+      "Cook Smart is a voice assistant for recipe pages. Tap the button and ask about the recipe you're cooking, such as the next step, a substitution or a conversion, without picking up your phone with messy hands. I built it in late 2024 while testing OpenAI's Realtime API.",
+      "It's a script a recipe site can drop into its pages, and it also ran as a Chrome extension. The script reads the recipe data already embedded in the page, so the assistant knows the dish, the ingredients and the steps. Audio streams over a WebSocket to a Node and Express relay server, which forwards it to OpenAI and keeps the API key out of the browser. Each site gets its own key, and every session's transcript and token usage is logged through Prisma, so a site owner can see what people ask most.",
+    ],
+  },
+  {
     slug: "elk-ridge",
     title: "Elk Ridge New Homes",
     category: "Client Websites",
