@@ -9,8 +9,11 @@ import {
   type PortfolioProject,
 } from "@/data/portfolio";
 import MediaFrame from "./MediaFrame";
+import { SectionMark } from "./PortfolioExtras";
 
 const byCategory = (c: Category) => portfolio.filter((p) => p.category === c);
+/** Section id for a category; `data-cat` gives each section its own colour. */
+const catId = (c: Category) => SECTIONS.find((s) => s.category === c)?.id;
 
 /** Card aspect and column count per section, matched to the source clips. */
 const SHAPE = {
@@ -28,26 +31,31 @@ function CategorySection({
 }) {
   const shape = SHAPE[section.shape];
   return (
-    <section id={section.id} className="scroll-mt-24 px-6 md:px-12 pt-20 md:pt-28">
+    <section
+      id={section.id}
+      data-cat={section.id}
+      className="scroll-mt-24 px-6 md:px-12 pt-20 md:pt-28"
+    >
       <div className={`${shape.max} mx-auto`}>
-        <div className="text-center">
-          <h2 className="font-headline font-bold tracking-tighter metal-text text-4xl sm:text-5xl md:text-6xl leading-none">
+        <div className="pf-reveal text-center">
+          <h2 className="pf-head text-4xl sm:text-5xl md:text-6xl leading-none">
+            <SectionMark id={section.id} />
             {section.heading}
           </h2>
-          <div className="mt-5 md:mt-6 h-1 w-full rounded-full bg-linear-to-r from-[#007668]/0 via-secondary to-[#007668]/0" />
-          <p className="mt-5 text-[#a9b8b8] font-light">Click any project for more information.</p>
+          <div className="pf-rule-wide mt-5 md:mt-6 w-full" />
+          <p className="pf-body mt-5">Click any project for more information.</p>
         </div>
 
         <ul className={`mt-10 md:mt-14 grid ${shape.grid} gap-x-4 gap-y-10 md:gap-x-8 md:gap-y-14`}>
           {byCategory(section.category).map((p) => (
-            <li key={p.slug}>
+            <li key={p.slug} className="pf-reveal">
               <button
                 type="button"
                 onClick={() => onOpen(p)}
                 className="group w-full flex flex-col items-center gap-4"
               >
                 <div
-                  className={`relative w-full ${shape.aspect} overflow-hidden rounded-xl border border-[#007668]/30 bg-[#00363a]/20 shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-[border-color,transform] duration-300 group-hover:border-secondary/70 group-hover:-translate-y-1`}
+                  className={`pf-frame relative w-full ${shape.aspect} overflow-hidden group-hover:-translate-y-1`}
                 >
                   <MediaFrame
                     media={p.media}
@@ -57,7 +65,7 @@ function CategorySection({
                 </div>
                 <span className="flex flex-col items-center gap-1.5">
                   {p.caption && <Caption>{p.caption}</Caption>}
-                  <span className="font-headline font-medium text-center text-base md:text-xl leading-snug text-[#F8F8F8] group-hover:text-white">
+                  <span className="pf-head text-center text-base md:text-xl leading-snug">
                     {p.title}
                   </span>
                   <Label className="text-center">{p.label}</Label>
@@ -85,7 +93,8 @@ export default function PortfolioBody() {
             {featured.map((p, i) => (
               <article
                 key={p.slug}
-                className={`flex flex-col gap-6 md:gap-12 md:items-center ${
+                data-cat={catId(p.category)}
+                className={`pf-reveal flex flex-col gap-6 md:gap-12 md:items-center ${
                   i % 2 ? "md:flex-row-reverse" : "md:flex-row"
                 }`}
               >
@@ -94,7 +103,7 @@ export default function PortfolioBody() {
                     type="button"
                     onClick={() => setOpen(p)}
                     aria-label={`Open ${p.title}`}
-                    className="group relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-[#007668]/40 bg-[#00363a]/20 shadow-[0_20px_60px_rgba(0,54,58,0.35)]"
+                    className="pf-frame pf-frame-lg pf-tilt group relative w-full aspect-[16/10] overflow-hidden"
                   >
                     <MediaFrame
                       media={p.media}
@@ -106,13 +115,16 @@ export default function PortfolioBody() {
                 </div>
 
                 <div className="flex flex-col gap-4 min-w-0 md:flex-1">
+                  <span aria-hidden className="pf-num">
+                    {String(i + 1).padStart(2, "0")}.
+                  </span>
                   <Eyebrow>{p.category}</Eyebrow>
-                  <h3 className="font-headline font-bold tracking-tight text-2xl md:text-[32px] leading-tight text-[#F8F8F8]">
+                  <h3 className="pf-head text-2xl md:text-[32px] leading-tight">
                     {p.title}
                   </h3>
                   <Label>{p.label}</Label>
                   {p.description ? (
-                    <p className="text-[#a9b8b8] font-light leading-relaxed line-clamp-6">
+                    <p className="pf-body leading-relaxed line-clamp-6">
                       {p.description[0]}
                     </p>
                   ) : (
@@ -122,7 +134,7 @@ export default function PortfolioBody() {
                   <button
                     type="button"
                     onClick={() => setOpen(p)}
-                    className="mt-2 w-fit font-mono text-[11px] uppercase tracking-widest text-secondary hover:text-[#b7ece2] transition-colors"
+                    className="pf-link mt-2 w-fit"
                   >
                     View project <span aria-hidden>→</span>
                   </button>
@@ -137,7 +149,7 @@ export default function PortfolioBody() {
       <section id="all" className="scroll-mt-28 px-6 md:px-12 pt-16">
         <div className="max-w-7xl mx-auto">
           <SectionHeading>All projects</SectionHeading>
-          <p className="mt-5 text-[#909090] font-light">
+          <p className="pf-body mt-5">
             {portfolio.length} projects in {SECTIONS.length} groups. Click any
             project for the video and write-up.
           </p>
@@ -146,10 +158,11 @@ export default function PortfolioBody() {
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="inline-flex items-center gap-2 min-h-11 px-5 rounded-full text-sm font-medium border border-[#007668]/60 text-[#cfe6e2] hover:border-secondary hover:text-white transition-colors"
+                data-cat={s.id}
+                className="pf-pill pf-magnet inline-flex items-center gap-2 min-h-11 px-5 text-sm font-medium"
               >
                 {s.heading}
-                <span className="text-[#7d9a98]">{byCategory(s.category).length}</span>
+                <span className="pf-pill-count">{byCategory(s.category).length}</span>
               </a>
             ))}
           </nav>
@@ -204,16 +217,17 @@ function ProjectDialog({
         if (e.target === e.currentTarget) ref.current?.close();
       }}
       aria-label={project?.title}
-      className="m-auto w-[min(1000px,calc(100vw-24px))] max-h-[calc(100dvh-24px)] overflow-y-auto rounded-2xl border border-[#007668]/40 bg-[#0b0f0f] p-0 text-on-surface backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+      data-cat={project ? catId(project.category) : undefined}
+      className="pf-dialog m-auto w-[min(1000px,calc(100vw-24px))] max-h-[calc(100dvh-24px)] overflow-y-auto p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
     >
       {project && (
         <div>
-          <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 md:px-7 h-14 bg-[#0b0f0f]/95 backdrop-blur border-b border-white/[0.07]">
+          <div className="pf-dialog-bar sticky top-0 z-10 flex items-center justify-between gap-4 px-5 md:px-7 h-14 backdrop-blur">
             <Eyebrow>{project.category}</Eyebrow>
             <button
               type="button"
               onClick={() => ref.current?.close()}
-              className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[#9a9a9a] hover:text-white border border-white/15 hover:border-white/40 rounded-full px-4 h-9 transition-colors"
+              className="pf-pill pf-navlink inline-flex items-center gap-2 px-4 h-9"
             >
               Close <span aria-hidden>✕</span>
             </button>
@@ -228,14 +242,14 @@ function ProjectDialog({
 
           <div className="px-5 md:px-7 pt-6 pb-8 flex flex-col gap-4">
             <div className="flex flex-col gap-2">
-              <h2 className="font-headline font-bold tracking-tight text-2xl md:text-3xl text-[#F8F8F8]">
+              <h2 className="pf-head text-2xl md:text-3xl">
                 {project.title}
               </h2>
               <Label>{project.label}</Label>
             </div>
             {project.description ? (
               project.description.map((para, i) => (
-                <p key={i} className="text-[#a9b8b8] font-light leading-relaxed">
+                <p key={i} className="pf-body leading-relaxed">
                   {para}
                 </p>
               ))
@@ -249,7 +263,7 @@ function ProjectDialog({
                 {...(project.link.href.startsWith("http")
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                className="w-fit font-mono text-[11px] uppercase tracking-widest text-secondary hover:text-[#b7ece2] transition-colors"
+                className="pf-link w-fit"
               >
                 {project.link.label} <span aria-hidden>→</span>
               </a>
@@ -303,17 +317,17 @@ function DetailMedia({ project }: { project: PortfolioProject }) {
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="font-headline font-bold tracking-tight text-3xl md:text-[40px] text-[#F8F8F8]">
+      <h2 className="pf-head text-3xl md:text-[40px]">
         {children}
       </h2>
-      <div className="mt-3 h-1 w-[72px] rounded-full bg-linear-to-r from-secondary to-[#007668]" />
+      <div className="pf-rule mt-3 w-[72px]" />
     </div>
   );
 }
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <span className="font-mono text-[11px] tracking-widest uppercase text-secondary">
+    <span className="pf-label">
       {children}
     </span>
   );
@@ -322,13 +336,13 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 /** Who the project was for and when. */
 function Label({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <span className={`text-[13px] leading-snug text-[#7d9a98] ${className}`}>{children}</span>
+    <span className={`pf-muted text-[13px] leading-snug ${className}`}>{children}</span>
   );
 }
 
 function Caption({ children }: { children: React.ReactNode }) {
   return (
-    <span className="font-mono text-[10px] uppercase tracking-widest text-[#8a8a8a]">
+    <span className="pf-caption">
       {children}
     </span>
   );
@@ -340,7 +354,7 @@ function Tags({ tags }: { tags: string[] }) {
       {tags.map((t) => (
         <li
           key={t}
-          className="text-[12px] px-2.5 py-1 rounded-full border border-[#007668]/60 text-[#cfe6e2]"
+          className="pf-tag text-[12px] px-2.5 py-1"
         >
           {t}
         </li>

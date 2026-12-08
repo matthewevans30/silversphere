@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
+import { DM_Mono } from "next/font/google";
 import {
   ContactStrip,
   PortfolioFooter,
   PortfolioHeader,
 } from "@/components/portfolio/PortfolioChrome";
 import PortfolioBody from "@/components/portfolio/PortfolioBody";
+import HeroShapes from "@/components/portfolio/HeroShapes";
+import { RiseText, ToolsRibbon } from "@/components/portfolio/PortfolioExtras";
+import PortfolioRoot, { CountUp } from "@/components/portfolio/PortfolioRoot";
+import "./portfolio.css";
 import { portfolio } from "@/data/portfolio";
+
+// Body font for this page (see portfolio.css). Only this page loads it.
+const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+});
 
 const TITLE = "Portfolio | Matthew Evans";
 const DESCRIPTION =
@@ -30,33 +42,24 @@ export const metadata: Metadata = {
 
 export default function PortfolioPage() {
   return (
-    <>
+    <PortfolioRoot className={dmMono.variable}>
       <PortfolioHeader />
-      <main id="top" className="relative pt-16 overflow-x-clip" style={{ backgroundColor: "#0a0a0a" }}>
-        {/* Deep Mineral glow behind the hero */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-[900px]"
-          style={{
-            background:
-              "radial-gradient(60% 55% at 15% 10%, rgba(0,118,104,0.28), transparent 70%), radial-gradient(45% 45% at 90% 30%, rgba(0,54,58,0.55), transparent 70%)",
-          }}
-        />
-
+      <main id="top" className="relative pt-16 overflow-x-clip">
         <section className="relative px-6 md:px-12 pt-16 pb-16 md:pt-28 md:pb-24">
-          <div className="max-w-7xl mx-auto">
-            <div className="max-w-3xl flex flex-col gap-5">
-              <span className="animate-fade-up font-mono text-[11px] tracking-widest uppercase text-secondary">
+          <div className="relative max-w-7xl mx-auto">
+            <HeroShapes />
+            <div className="relative max-w-3xl flex flex-col gap-5">
+              <span className="animate-fade-up pf-label">
                 Portfolio · Matthew Evans
               </span>
               <h1
-                className="animate-fade-up font-headline font-bold tracking-tighter metal-text text-4xl sm:text-5xl md:text-[64px] leading-[1.05]"
+                className="animate-fade-up pf-head text-4xl sm:text-5xl md:text-[64px] leading-[1.05]"
                 style={{ animationDelay: "0.1s" }}
               >
-                Full-stack and AI automation engineer
+                <RiseText text="Full-stack and AI automation engineer" />
               </h1>
               <p
-                className="animate-fade-up text-lg text-[#a9b8b8] font-light leading-relaxed"
+                className="animate-fade-up pf-body text-lg leading-relaxed"
                 style={{ animationDelay: "0.2s" }}
               >
                 Production web apps and AI systems, plus years of XR, AR and game
@@ -65,36 +68,33 @@ export default function PortfolioPage() {
               <div className="animate-fade-up" style={{ animationDelay: "0.25s" }}>
                 <ContactStrip />
               </div>
+              {/* Everything in this row sits on the big number's baseline. */}
               <div
-                className="animate-fade-up flex flex-wrap items-center gap-x-8 gap-y-4 mt-2"
+                className="animate-fade-up flex flex-wrap items-baseline gap-x-8 gap-y-3 mt-2"
                 style={{ animationDelay: "0.3s" }}
               >
                 <div className="flex items-baseline gap-3">
-                  <span className="font-headline font-bold text-5xl text-secondary">
-                    {portfolio.length}
-                  </span>
-                  <span className="font-mono text-[11px] tracking-widest uppercase text-[#8a8a8a]">
-                    Projects
-                  </span>
+                  <CountUp value={portfolio.length} className="pf-stat text-5xl" />
+                  <span className="pf-navlink">Projects</span>
                 </div>
-                <div className="flex gap-6 font-mono text-[11px] tracking-widest uppercase">
-                  <a href="#featured" className="text-outline hover:text-[#F8F8F8] transition-colors">
-                    Featured ↓
-                  </a>
-                  <a href="#all" className="text-outline hover:text-[#F8F8F8] transition-colors">
-                    All projects ↓
-                  </a>
-                </div>
+                <a href="#featured" className="pf-navlink">
+                  Featured ↓
+                </a>
+                <a href="#all" className="pf-navlink">
+                  All projects ↓
+                </a>
               </div>
             </div>
           </div>
         </section>
+
+        <ToolsRibbon />
 
         <div className="relative">
           <PortfolioBody />
         </div>
       </main>
       <PortfolioFooter />
-    </>
+    </PortfolioRoot>
   );
 }

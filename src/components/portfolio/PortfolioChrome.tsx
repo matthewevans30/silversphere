@@ -22,11 +22,12 @@ const external = (href: string) =>
 
 export function PortfolioHeader() {
   return (
-    <header className="fixed top-0 inset-x-0 z-50 h-16 bg-[#0a0a0a]/85 backdrop-blur border-b border-white/[0.06]">
-      <div className="h-full max-w-7xl mx-auto px-5 md:px-12 flex items-center justify-between gap-4">
+    <header className="pf-header fixed top-0 inset-x-0 z-50 h-16 px-6 md:px-12 backdrop-blur">
+      {/* Same padding and width as the page sections, so the name lines up with the headline. */}
+      <div className="h-full max-w-7xl mx-auto flex items-center justify-between gap-4">
         <a
           href="#top"
-          className="font-headline font-bold tracking-tight text-[#F8F8F8] text-base md:text-lg whitespace-nowrap"
+          className="pf-head text-base md:text-lg whitespace-nowrap"
         >
           Matthew Evans
         </a>
@@ -36,13 +37,14 @@ export function PortfolioHeader() {
               key={l.label}
               href={l.href}
               {...external(l.href)}
-              className="font-mono text-[11px] uppercase tracking-widest text-outline hover:text-[#F8F8F8] transition-colors"
+              className="pf-navlink"
             >
               {l.label}
             </a>
           ))}
         </nav>
       </div>
+      <span aria-hidden className="pf-progress" />
     </header>
   );
 }
@@ -56,13 +58,12 @@ export function ContactStrip() {
           key={l.label}
           href={l.href}
           {...external(l.href)}
-          className={`inline-flex items-center min-h-11 px-5 rounded-full text-sm font-medium border transition-colors ${
-            i === 0
-              ? "bg-secondary border-secondary text-[#00363a] hover:bg-[#b7ece2]"
-              : "border-[#007668]/60 text-[#cfe6e2] hover:border-secondary hover:text-white"
+          className={`pf-magnet inline-flex items-center min-h-11 px-5 text-sm font-medium ${
+            i === 0 ? "pf-btn" : "pf-pill"
           }`}
         >
           {i === 0 ? CONTACT.email : l.label}
+          {i === 0 && <span aria-hidden className="pf-beam" />}
         </a>
       ))}
     </div>
@@ -71,16 +72,17 @@ export function ContactStrip() {
 
 export function PortfolioFooter() {
   return (
-    <footer className="w-full px-6 md:px-12 py-16 bg-black border-t border-white/[0.06]">
+    <footer className="pf-footer relative w-full px-6 md:px-12 py-16">
       <div className="max-w-7xl mx-auto flex flex-col items-center gap-6 text-center">
-        <p className="font-headline font-bold tracking-tight text-2xl md:text-3xl text-[#F8F8F8]">
+        <p className="pf-cta pf-head text-2xl md:text-3xl">
           Hiring?{" "}
           <a
             href={`mailto:${CONTACT.email}`}
-            className="text-secondary hover:text-[#b7ece2] transition-colors"
+            className="pf-accent-link"
           >
             Email me
           </a>
+          <span aria-hidden className="pf-beam" />
         </p>
         <nav aria-label="Contact" className="flex flex-wrap justify-center gap-6 md:gap-8">
           {CONTACT_LINKS.map((l) => (
@@ -88,13 +90,13 @@ export function PortfolioFooter() {
               key={l.label}
               href={l.href}
               {...external(l.href)}
-              className="font-mono text-[11px] uppercase tracking-widest text-outline hover:text-[#F8F8F8] transition-colors"
+              className="pf-navlink"
             >
               {l.label}
             </a>
           ))}
         </nav>
-        <p className="font-mono text-[11px] uppercase tracking-widest text-outline opacity-50">
+        <p className="pf-caption opacity-70">
           &copy;{new Date().getFullYear()} Matthew Evans
         </p>
       </div>

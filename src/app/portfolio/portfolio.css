@@ -1,0 +1,375 @@
+/*
+ * /portfolio look: dark dot-grid page with a pastel colour per project
+ * section. Modelled on facttic.org.ar (palette values follow theirs; their
+ * site is AGPL and no code is copied).
+ *
+ * Optional effects only apply while their name is in data-fx on .pf-root
+ * (set in PortfolioRoot.tsx).
+ */
+
+/* ── Base look ───────────────────────────────────────────────────────────── */
+
+.pf-root {
+  --lila: #d6bbf2;
+  --amarillo: #e5f280;
+  --celeste: #57c3c8;
+  --coral: #ff6b7a;
+  --naranja: #ff522a;
+
+  --bg: #222222;
+  --bg-footer: #1a1a1a;
+  --surface: #2a2a2a;
+  --dialog: #262626;
+  --frame-line: rgba(242, 242, 242, 0.55);
+  --line-soft: rgba(242, 242, 242, 0.28);
+  --ink: #f2f2f2;
+  --text: rgba(242, 242, 242, 0.8);
+  --muted: rgba(242, 242, 242, 0.5);
+  --head-font: var(--font-inter), "Inter", sans-serif;
+  --body-font: var(--font-dm-mono), ui-monospace, monospace;
+  --r: 12px;
+  --r-lg: 16px;
+  --r-pill: 8px;
+  --r-tag: 6px;
+
+  /* --pop is the colour of whatever you're looking at: the section's pastel,
+     or the accent outside the project sections. */
+  --accent: var(--amarillo);
+  --pop: var(--accent);
+
+  background:
+    radial-gradient(70% 1000px at 85% 0%, rgba(255, 255, 255, 0.09), transparent 70%),
+    linear-gradient(180deg, #222222, #1d1d1d);
+  color: var(--text);
+  font-family: var(--body-font);
+}
+
+
+/* Each project section owns a colour. */
+.pf-root [data-cat="ai-and-product"] { --pop: var(--lila); }
+.pf-root [data-cat="client-websites"] { --pop: var(--amarillo); }
+.pf-root [data-cat="unity"] { --pop: var(--celeste); }
+.pf-root [data-cat="8th-wall"] { --pop: var(--coral); }
+.pf-root [data-cat="meta-spark"] { --pop: var(--naranja); }
+
+/* ── Parts ───────────────────────────────────────────────────────────────── */
+
+.pf-head {
+  font-family: var(--head-font);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.pf-body { color: var(--text); }
+.pf-muted { color: var(--muted); }
+.pf-stat {
+  font-family: var(--head-font);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-label,
+.pf-caption,
+.pf-navlink {
+  font-family: var(--head-font);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: color 0.15s;
+}
+.pf-label { color: var(--muted); }
+.pf-caption { color: var(--muted); font-size: 11px; }
+.pf-navlink { color: var(--text); }
+.pf-navlink:hover { color: var(--ink); }
+
+/* Inside a section the category label is a small pastel chip. */
+.pf-root [data-cat] .pf-label {
+  background: var(--pop);
+  color: #222;
+  padding: 3px 8px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.pf-link {
+  font-size: 14px;
+  color: var(--pop);
+  transition: color 0.15s, opacity 0.15s;
+}
+.pf-link:hover { opacity: 0.75; }
+.pf-accent-link { color: var(--pop); transition: opacity 0.15s; }
+.pf-accent-link:hover { opacity: 0.75; }
+
+.pf-frame {
+  border: 1px solid var(--frame-line);
+  background: var(--surface);
+  border-radius: var(--r);
+  transition: border-color 0.3s, translate 0.3s, transform 0.25s ease-out;
+}
+.pf-frame-lg { border-radius: var(--r-lg); }
+.group:hover > .pf-frame,
+.pf-frame.group:hover { border-color: var(--pop); }
+
+.pf-pill,
+.pf-tag {
+  border: 1px dashed rgba(242, 242, 242, 0.6);
+  color: var(--ink);
+  border-radius: var(--r-pill);
+  transition: border-color 0.15s, color 0.15s, translate 0.2s ease-out;
+}
+.pf-tag { border-radius: var(--r-tag); }
+.pf-pill:hover { border-color: var(--pop); border-style: solid; }
+.pf-pill-count { color: var(--muted); }
+.pf-root a.pf-pill[data-cat]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--pop);
+}
+
+.pf-btn {
+  position: relative;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: #222;
+  border-radius: var(--r-pill);
+  transition: background 0.15s, border-color 0.15s, translate 0.2s ease-out;
+}
+.pf-btn:hover { background: var(--pop); border-color: var(--pop); }
+
+.pf-rule,
+.pf-rule-wide { height: 1px; }
+.pf-rule { background: linear-gradient(90deg, var(--ink), transparent); }
+.pf-rule-wide {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--pop) 70%, transparent), transparent);
+}
+
+.pf-header {
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  border-bottom: 1px dashed var(--line-soft);
+}
+.pf-footer {
+  --pop: var(--accent);
+  background: var(--bg-footer);
+  border-top: 1px dashed var(--line-soft);
+}
+
+.pf-dialog {
+  background: var(--dialog);
+  border: 1px solid var(--frame-line);
+  border-radius: var(--r-lg);
+  color: var(--text);
+}
+.pf-dialog-bar {
+  background: color-mix(in srgb, var(--dialog) 95%, transparent);
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+/* ── Effects (each one only applies while its name is in data-fx) ────────── */
+
+/* reveal: blocks rise in as they scroll into view. Pure CSS, no fallback
+   needed: browsers without scroll timelines just show the block. */
+@keyframes pf-reveal {
+  from { opacity: 0; translate: 0 32px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@supports (animation-timeline: view()) {
+  @media not (prefers-reduced-motion: reduce) {
+    .pf-root[data-fx~="reveal"] .pf-reveal {
+      animation: pf-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@supports (animation-timeline: view()) {
+  /* Cards in a row arrive one after another. */
+  .pf-root[data-fx~="reveal"] li.pf-reveal:nth-child(3n + 2) { animation-range: entry 12% entry 72%; }
+  .pf-root[data-fx~="reveal"] li.pf-reveal:nth-child(3n) { animation-range: entry 24% entry 84%; }
+}
+
+/* progress: a thin bar under the header fills as the page scrolls. */
+.pf-progress { display: none; }
+@keyframes pf-progress { from { scale: 0 1; } to { scale: 1 1; } }
+@supports (animation-timeline: scroll()) {
+  .pf-root[data-fx~="progress"] .pf-progress {
+    display: block;
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--lila), var(--amarillo), var(--celeste), var(--coral), var(--naranja));
+    transform-origin: 0 50%;
+    scale: 0 1;
+    animation: pf-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* links: nav links get an underline that wipes in from the left. */
+.pf-root[data-fx~="links"] .pf-navlink {
+  background: linear-gradient(var(--pop), var(--pop)) 0 100% / 0 2px no-repeat;
+  padding-bottom: 5px;
+  transition: color 0.15s, background-size 0.25s ease-out;
+}
+.pf-root[data-fx~="links"] .pf-navlink:hover { background-size: 100% 2px; }
+.pf-root[data-fx~="links"] .pf-pill.pf-navlink { background: none; padding-bottom: 0; }
+
+/* tilt: featured images lean toward the cursor (at most 5 degrees). */
+@media not (prefers-reduced-motion: reduce) {
+  .pf-root[data-fx~="tilt"] .pf-tilt {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+}
+
+/* beam: a point of light travels round a border. */
+.pf-beam { display: none; }
+@keyframes pf-beam { to { offset-distance: 100%; } }
+@supports (offset-path: rect(0 auto auto 0)) {
+  @media not (prefers-reduced-motion: reduce) {
+    .pf-root[data-fx~="beam"] .pf-beam {
+      display: block;
+      position: absolute;
+      inset: -1px;
+      pointer-events: none;
+      border: 2px solid transparent;
+      border-radius: inherit;
+      /* Show only the 2px border ring: border-box minus padding-box. */
+      -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+      mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+      -webkit-mask-clip: padding-box, border-box;
+      mask-clip: padding-box, border-box;
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+    /* Round the solid button the beam orbits just outside the edge. */
+    .pf-root[data-fx~="beam"] .pf-btn > .pf-beam {
+      inset: -6px;
+      border-radius: calc(var(--r-pill) + 5px);
+      --beam-r: calc(var(--r-pill) + 5px);
+      --beam-size: 72px;
+    }
+    /* A round glow, not rotated along the path, so it looks the same on
+       straight edges and corners. Kept smaller than the box is tall so it
+       never reaches the opposite edge. */
+    .pf-root[data-fx~="beam"] .pf-beam::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--beam-size, 120px);
+      aspect-ratio: 1;
+      background: radial-gradient(closest-side, var(--pop), transparent);
+      offset-path: rect(0 100% 100% 0 round var(--beam-r, var(--r-pill)));
+      offset-rotate: 0deg;
+      offset-anchor: 50% 50%;
+      animation: pf-beam 7s linear infinite;
+    }
+  }
+}
+.pf-cta {
+  position: relative;
+  border: 1px dashed transparent;
+  border-radius: var(--r-pill);
+  padding: 28px 40px;
+  transition: border-color 0.3s;
+}
+.pf-root[data-fx~="beam"] .pf-cta { border-color: var(--line-soft); }
+
+/* numbers: big grey "01." above each featured project. */
+.pf-num { display: none; }
+.pf-root[data-fx~="numbers"] .pf-num {
+  display: block;
+  font-family: var(--head-font);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: rgba(242, 242, 242, 0.22);
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(242, 242, 242, 0.14);
+  margin-bottom: 4px;
+}
+
+/* words: the headline rises word by word. */
+.pf-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.pf-word > span { display: inline-block; }
+@keyframes pf-rise {
+  from { translate: 0 110%; }
+  to { translate: 0 0; }
+}
+@media not (prefers-reduced-motion: reduce) {
+  .pf-root[data-fx~="words"] .pf-word > span {
+    animation: pf-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+/* shapes: flat pastel geometry in the hero and beside section titles. */
+.pf-shapes,
+.pf-mark { display: none; }
+/* The hero composition needs the empty space beside the text: wide screens only. */
+@media (min-width: 1280px) {
+  .pf-root[data-fx~="shapes"] .pf-shapes { display: block; }
+}
+.pf-root[data-fx~="shapes"] .pf-mark { display: inline-block; }
+.pf-mark { color: var(--pop); }
+/* hero shapes: the layered stack in HeroShapes.tsx. */
+@keyframes sh-lift { to { translate: 0 calc(var(--i) * -26px); } }
+@keyframes sh-bounce {
+  0%, 100% { translate: 0 0; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+  50% { translate: 0 -46px; animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.4); }
+}
+@media not (prefers-reduced-motion: reduce) {
+  .sh-layer { animation: sh-lift 2.6s cubic-bezier(0.6, 0, 0.3, 1) infinite alternate; }
+  .sh-bounce { animation: sh-bounce 1.3s infinite; }
+}
+
+/* marquee: a slow ribbon of the tools used across the projects. */
+.pf-marquee { display: none; }
+.pf-root[data-fx~="marquee"] .pf-marquee {
+  display: block;
+  overflow: hidden;
+  margin-bottom: clamp(64px, 7vw, 96px);
+  border-block: 1px dashed var(--line-soft);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.pf-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: pf-marquee 80s linear infinite;
+}
+.pf-marquee:hover .pf-marquee-track { animation-play-state: paused; }
+@keyframes pf-marquee { to { translate: -50% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pf-marquee-track { animation: none; }
+}
+.pf-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding: 16px 14px;
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.pf-marquee-item::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--lila);
+}
+.pf-marquee-item:nth-child(5n + 2)::after { background: var(--amarillo); }
+.pf-marquee-item:nth-child(5n + 3)::after { background: var(--celeste); }
+.pf-marquee-item:nth-child(5n + 4)::after { background: var(--coral); }
+.pf-marquee-item:nth-child(5n)::after { background: var(--naranja); }
