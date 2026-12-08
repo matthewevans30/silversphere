@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   SECTIONS,
@@ -302,6 +303,29 @@ function DetailMedia({ project }: { project: PortfolioProject }) {
           controls
           className="max-h-[60dvh] w-auto max-w-full"
         />
+      </div>
+    );
+  }
+  if (project.detailExtra && project.mediaSize && project.media.kind === "image") {
+    // Two images side by side at the same height: each column's share of the
+    // width is its aspect ratio. They stack on a phone.
+    const pair = [{ ...project.media, ...project.mediaSize }, project.detailExtra];
+    return (
+      <div
+        className="grid gap-px bg-black md:[grid-template-columns:var(--cols)]"
+        style={{ "--cols": pair.map((m) => `${m.width / m.height}fr`).join(" ") } as React.CSSProperties}
+      >
+        {pair.map((m) => (
+          <Image
+            key={m.src}
+            src={m.src}
+            alt={m.alt}
+            width={m.width}
+            height={m.height}
+            sizes="(min-width: 768px) 660px, 100vw"
+            className="h-auto w-full"
+          />
+        ))}
       </div>
     );
   }

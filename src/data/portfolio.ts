@@ -49,6 +49,13 @@ export type PortfolioProject = {
   /** Who it was for and when, e.g. "ContemPlay · May 2024 to present". */
   label: string;
   media: Media;
+  /**
+   * A second image shown beside the main one in the detail view only, e.g. the
+   * event poster next to the meetup cover. Needs its pixel size for layout.
+   */
+  detailExtra?: { src: string; alt: string; width: number; height: number };
+  /** Size of the main image; only needed when `detailExtra` is set. */
+  mediaSize?: { width: number; height: number };
   /** Small note shown under the image (e.g. "Recreation with sample data"). */
   caption?: string;
   /** YouTube id; the detail view plays this instead of the loop. */
@@ -115,10 +122,10 @@ export const portfolio: PortfolioProject[] = [
       alt: "Voice-agent operations dashboard showing today's calls, urgent leads and upcoming appointments (sample data)",
     },
     caption: "Recreation with sample data",
-    tags: ["Vapi", "GoHighLevel", "Node.js", "Next.js", "PostgreSQL", "Google Cloud Run"],
+    tags: ["Vapi", "GoHighLevel", "Node.js", "Next.js", "PostgreSQL", "Google Cloud Run", "Two-factor auth"],
     description: [
       "An AI phone system for a licensed Medicare insurance broker. It turns a new lead into a pre-qualified, fully briefed enrollment call on the broker's calendar, without anyone on the team dialing first. A short qualifying call either handed the lead live to a second assistant or booked that assistant to call back later. The second assistant ran a full Medicare intake of about 30 data points and booked the broker's enrollment call. A third assistant answered every inbound call, identified the caller, and routed them or confirmed an existing appointment.",
-      "As lead developer, I built the backend that received new leads from the CRM, queued and placed the calls, served the assistants' calendar and booking tools mid-call, and wrote each outcome back to the contact record. I also built the operations dashboard for the team to use inside their CRM, with per-user login and two-factor authentication, call outcomes and recordings, and a daily view of urgent leads and appointments. The system ran on HIPAA-covered infrastructure under signed business associate agreements.",
+      "As lead developer, I built the backend that received new leads from the CRM, queued and placed the calls, served the assistants' calendar and booking tools mid-call, and wrote each outcome back to the contact record. I also built the operations dashboard for the team to use inside their CRM, with per-user login protected by two-factor authentication (authenticator-app codes, set up by scanning a QR code), call outcomes and recordings, and a daily view of urgent leads and appointments. The system ran on HIPAA-covered infrastructure under signed business associate agreements.",
       "I built it in about ten weeks, from May 19 to July 31, 2026, across 67 commits: three voice assistants, the calling backend and the dashboard. It was tested end to end on team test calls and handed off with full documentation before it took live leads.",
     ],
   },
@@ -127,7 +134,6 @@ export const portfolio: PortfolioProject[] = [
     title: "EasyStayAI Rental Assistant",
     category: "AI and Product",
     label: "Personal product · Jul 2024 to Mar 2025",
-    featured: 3,
     media: {
       kind: "image",
       src: "/portfolio/easystay.jpg",
@@ -143,7 +149,7 @@ export const portfolio: PortfolioProject[] = [
     title: "Elk Ridge New Homes",
     category: "Client Websites",
     label: "SilverSphere client · Jul 2025 to present",
-    featured: 4,
+    featured: 3,
     media: {
       kind: "image",
       src: "/work/elk-ridge/home.webp",
@@ -163,7 +169,7 @@ export const portfolio: PortfolioProject[] = [
     title: "Self-Hosted AI Automation Stack",
     category: "AI and Product",
     label: "Personal · Mar to Jun 2026",
-    featured: 5,
+    featured: 4,
     // Real n8n canvas (the Slack agent workflow), credential-warning badges removed.
     media: {
       kind: "image",
@@ -186,8 +192,15 @@ export const portfolio: PortfolioProject[] = [
     featured: 6,
     media: {
       kind: "image",
+      src: "/portfolio/woodlands-meetup-cover.jpg",
+      alt: "Cover image for The Woodlands AI & Automations Meetup: Practical AI & automations, in person",
+    },
+    mediaSize: { width: 1600, height: 1067 },
+    detailExtra: {
       src: "/portfolio/ai-seminar-poster.jpg",
       alt: "Event poster: Practical AI for Professionals, Saturday May 16, Kevin Brady Community Center, The Woodlands, TX",
+      width: 1200,
+      height: 1552,
     },
     tags: ["Claude", "MCP", "n8n", "Next.js", "Prisma", "Neon Postgres", "Resend"],
     description: [
@@ -248,6 +261,20 @@ export const portfolio: PortfolioProject[] = [
       "A spec build, not a client site: a luxury-realty concept made to show what the high end of a realtor's brand can look like. The agent is invented.",
       "I designed and built it from brand direction through to code and art-directed the imagery for a luxury price point. The pacing is deliberately unhurried so the properties feel expensive, and every section routes toward contacting the agent.",
     ],
+  },
+  {
+    slug: "silver-sphere-tech",
+    title: "Silver Sphere Tech",
+    category: "Client Websites",
+    label: "Personal · Apr 2026 to present",
+    media: { kind: "image", src: "/work/silver-sphere/home.webp", alt: "Silver Sphere Tech homepage" },
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Canvas", "Prisma", "Neon Postgres", "Resend"],
+    // Facts checked against this repo (first commit 2026-04-05, src/app/api, prisma schema).
+    description: [
+      "My own agency site. In April 2026 I rebranded High Tide Web Designs as Silver Sphere Tech, with a broader full-stack and AI focus, and designed and built the new site from scratch.",
+      "The homepage centres on a sphere drawn dot by dot on a 2D canvas. Behind the pages, a Next.js app handles the contact form, event sign-ups and a newsletter with one-click unsubscribe, storing submissions in Postgres through Prisma and sending email with Resend. The ten case studies on the work page are generated from a single data file.",
+    ],
+    link: { href: "https://www.silversphere.tech", label: "silversphere.tech" },
   },
   {
     slug: "high-tide-web-designs",
@@ -440,7 +467,7 @@ export const portfolio: PortfolioProject[] = [
     title: "SteelCore: Meta Mechs",
     category: "Unity",
     label: "Chicken Waffle · Mar 2023 to May 2024",
-    featured: 7,
+    featured: 5,
     media: clip("steelcore"),
     youtube: "CPl52yt6_SI",
     tags: ["Unity", "Meta Presence Platform", "Passthrough", "Meta Avatars"],
@@ -453,7 +480,6 @@ export const portfolio: PortfolioProject[] = [
     title: "Daydream VR Experience",
     category: "Unity",
     label: "Personal · Sep 2022 to Jan 2023",
-    featured: 8,
     media: clip("daydream-vr"),
     youtube: "6Ksis3F5eLk",
     tags: ["Unity", "PC-VR", "Real-time audio analysis"],
