@@ -6,7 +6,7 @@
 
 export const CONTACT = {
   email: "matthew@silversphere.tech",
-  linkedin: "https://www.linkedin.com/in/matthewevansxr/",
+  linkedin: "https://www.linkedin.com/in/matthew-evans-dev/",
   github: "https://github.com/matthewevans30",
   // Add `resume: "/matthew-evans-resume.pdf"` once the PDF exists.
 };

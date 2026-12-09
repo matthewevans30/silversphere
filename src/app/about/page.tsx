@@ -130,7 +130,7 @@ export default function AboutPage() {
               </p>
 
               <a
-                href="https://www.linkedin.com/in/matthewevansxr/"
+                href="https://www.linkedin.com/in/matthew-evans-dev/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="animate-fade-up hero-btn-secondary inline-flex items-center gap-2 mt-7 text-[15px] font-light text-[#909090] hover:text-[#F8F8F8] transition-colors"
