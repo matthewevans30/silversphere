@@ -54,8 +54,17 @@ export type PortfolioProject = {
    * event poster next to the meetup cover. Needs its pixel size for layout.
    */
   detailExtra?: { src: string; alt: string; width: number; height: number };
-  /** Size of the main image; only needed when `detailExtra` is set. */
+  /**
+   * Pixel size of the main image (or video poster). Featured cards take their
+   * shape from it; also required when `detailExtra` is set.
+   */
   mediaSize?: { width: number; height: number };
+  /**
+   * More images for the detail view, stepped through with arrows after the
+   * main one. They are shown in the main image's frame, so keep them close to
+   * its shape.
+   */
+  gallery?: { src: string; alt: string }[];
   /** Small note shown under the image (e.g. "Recreation with sample data"). */
   caption?: string;
   /** YouTube id; the detail view plays this instead of the loop. */
@@ -64,6 +73,12 @@ export type PortfolioProject = {
   description: string[] | null;
   tags?: string[];
   link?: { href: string; label: string };
+  /**
+   * Media for the Featured card when it differs from the grid's, e.g. a
+   * widescreen clip where the grid uses a square one. `mediaSize` then
+   * describes this.
+   */
+  featuredMedia?: Media;
   /** Position in the Featured section; omitted = grid only. */
   featured?: number;
 };
@@ -82,31 +97,39 @@ export const portfolio: PortfolioProject[] = [
     category: "AI and Product",
     label: "ContemPlay · May 2024 to present",
     featured: 1,
-    media: { kind: "image", src: "/work/contemplay/home.webp", alt: "ContemPlay homepage" },
+    media: {
+      kind: "image",
+      src: "/portfolio/contemplay-home-hero.webp",
+      alt: "ContemPlay homepage hero: Content that asks",
+    },
+    mediaSize: { width: 2400, height: 1251 },
+    gallery: [
+      {
+        src: "/portfolio/contemplay-home-listen.webp",
+        alt: "ContemPlay homepage section: Most content talks at people. Contemplay makes it ask, and listen",
+      },
+      {
+        src: "/portfolio/sites/contemplay-art-3-full.webp",
+        alt: "The ContemPlay web app: a painting fills the screen while the AI facilitator and the user trade observations in a chat beside it",
+      },
+      {
+        src: "/portfolio/sites/contemplay-apartment-therapy-full.webp",
+        alt: "ContemPlay embedded on apartmenttherapy.com, inside Apartment Therapy's own navigation and branding",
+      },
+      {
+        src: "/portfolio/sites/contemplay-apartment-therapy-3-full.webp",
+        alt: "A ContemPlay session on Apartment Therapy: a reader looking at a room while the AI facilitator asks what caught their eye",
+      },
+    ],
     tags: ["Next.js", "React", "Node / Express", "Prisma", "Postgres", "OpenAI", "Gemini", "Stripe", "Firebase Auth", "Webpack", "Mixpanel"],
     // From git history across the Q3 app/widget, backend, CMS and v2 repos (Dec 2026 inventory).
     description: [
-      "An AI-guided contemplation platform: a consumer product, an embeddable widget that runs inside partner sites, and a CMS where those partners upload their own images and see how their audience engaged. Two and a half years from MVP to a platform serving two national enterprise clients, Apartment Therapy and Homegrown National Park. From February to October 2026 it logged about 27,000 plays, and it now has more than 10,000 registered user accounts.",
+      "An AI-guided contemplation platform: a consumer product, an embeddable widget that runs inside partner sites, and a CMS where those partners upload their own images and see how their audience engaged. Two and a half years from MVP to a platform serving two national enterprise clients, Apartment Therapy and Homegrown National Park. It began as a daily art-reflection web app with two landing pages, which I built in React and Next.js with AI-generated prompts from the OpenAI API. From February to October 2026 it logged about 27,000 plays, and it now has more than 10,000 registered user accounts.",
       "I started both core codebases, the web app and the Node/Express API, and wrote about 85% of their 2,700-plus commits. I built the embeddable widget on my own: a Shadow DOM bundle a partner drops into their site with one init call, domain-locked embed keys, and three auth modes, including signed single sign-on so a partner's logged-in users arrive already identified.",
       "The AI stack is mine too: facilitator personas on OpenAI (Assistants, then the Responses API with structured output) and Gemini, embeddings and per-experience vector stores for semantic search, Whisper and AssemblyAI transcription, realtime voice, and an LLM moderation layer that scores community comments before they are shown.",
       "I also built Google sign-in, the Stripe backend (checkout, webhooks, customer portal and subscription changes), the Airtable content sync and scheduled image publishing, the email system with streak reminders and new-image announcements, the Mixpanel analytics pipeline and admin dashboard, and deployment across Vercel, DigitalOcean and Firebase Hosting. I'm now engineering lead on the v2 rebuild in Next.js, Fastify and Prisma.",
     ],
     link: { href: "https://contemplay.ai", label: "contemplay.ai" },
-  },  {
-    slug: "contemplay-original",
-    title: "ContemPlay: Original Web App",
-    category: "AI and Product",
-    label: "ContemPlay · May 2024 to present",
-    media: {
-      kind: "image",
-      src: "/portfolio/contemplay-original.jpg",
-      alt: "The original ContemPlay web app on a phone",
-    },
-    caption: "Original app",
-    tags: ["React", "Next.js", "OpenAI API"],
-    description: [
-      "The original ContemPlay web app: an interactive experience for building visual and critical thinking through daily art engagement. As lead developer I built the fully responsive app and two custom landing pages with React and Next.js. It uses the OpenAI API to generate AI-driven prompts that guide users through reflection on art, and it became the foundation for the platform below.",
-    ],
   },
 
   {
@@ -115,13 +138,25 @@ export const portfolio: PortfolioProject[] = [
     category: "AI and Product",
     label: "ContemPlay client · May to Jul 2026",
     featured: 2,
-    // Recreation of the client dashboard with invented data; client not named.
+    // Concept illustrations plus a recreation of the client dashboard. All
+    // names, dates and numbers are invented; the client is not named.
     media: {
       kind: "image",
-      src: "/portfolio/medicare-voice-ai.jpg",
-      alt: "Voice-agent operations dashboard showing today's calls, urgent leads and upcoming appointments (sample data)",
+      src: "/portfolio/medicare-voice-call-1b.webp",
+      alt: "Sample qualifying call: the assistant discloses that it is an AI and that the call is recorded, the lead asks for a call back tomorrow at two, and the booking tool call, saved outcome and scheduled call back are shown beside the transcript",
     },
-    caption: "Recreation with sample data",
+    mediaSize: { width: 2400, height: 1500 },
+    gallery: [
+      {
+        src: "/portfolio/medicare-voice-flow.webp",
+        alt: "Diagram: a new lead from the CRM is called by a qualifying voice assistant, passed by live handoff or scheduled call back to a Medicare intake assistant, and ends as an enrollment call booked on the broker's calendar. A third assistant answers inbound calls",
+      },
+      {
+        src: "/portfolio/medicare-voice-ai.jpg",
+        alt: "Voice-agent operations dashboard showing today's calls, urgent leads and upcoming appointments (sample data)",
+      },
+    ],
+    caption: "Illustrations and dashboard recreation, with sample data",
     tags: ["Vapi", "GoHighLevel", "Node.js", "Next.js", "PostgreSQL", "Google Cloud Run", "Two-factor auth"],
     description: [
       "An AI phone system for a licensed Medicare insurance broker. It turns a new lead into a pre-qualified, fully briefed enrollment call on the broker's calendar, without anyone on the team dialing first. A short qualifying call either handed the lead live to a second assistant or booked that assistant to call back later. The second assistant ran a full Medicare intake of about 30 data points and booked the broker's enrollment call. A third assistant answered every inbound call, identified the caller, and routed them or confirmed an existing appointment.",
@@ -172,9 +207,10 @@ export const portfolio: PortfolioProject[] = [
     featured: 3,
     media: {
       kind: "image",
-      src: "/work/elk-ridge/home.webp",
+      src: "/portfolio/sites/elk-ridge-full.webp",
       alt: "Elk Ridge New Homes home page",
     },
+    mediaSize: { width: 2320, height: 1227 },
     tags: ["Eleventy", "Decap CMS", "Express", "Prisma", "PostgreSQL", "Firebase Auth"],
     // Adapted into first person from the Elk Ridge case study in src/data/work.ts.
     description: [
@@ -191,11 +227,25 @@ export const portfolio: PortfolioProject[] = [
     label: "Personal · Mar to Jun 2026",
     featured: 4,
     // Real n8n canvas (the Slack agent workflow), credential-warning badges removed.
+    // Real n8n canvas (the Slack agent workflow), credential-warning badges
+    // removed. The lead image is the agent half enlarged; the gallery adds an
+    // architecture drawing and the whole workflow rearranged into two rows.
     media: {
       kind: "image",
-      src: "/portfolio/n8n-slack-agent-v2.jpg",
-      alt: "n8n workflow: a Slack-triggered Claude agent with session storage in Neon Postgres and Gmail, Google Calendar, Google Drive, Slack and Postgres tools",
+      src: "/portfolio/automation-agent-tools.webp",
+      alt: "n8n workflow, agent section: a Claude agent with a chat model, Postgres memory and Gmail, Calendar, Drive, Slack and Postgres tools, replying in the Slack thread and updating the session in Neon",
     },
+    mediaSize: { width: 2400, height: 1500 },
+    gallery: [
+      {
+        src: "/portfolio/automation-blueprint.webp",
+        alt: "Architecture drawing: a Slack DM talks to a Claude agent inside n8n on my DigitalOcean server, alongside three MCP servers and the client git repos, connected to Gmail, Calendar, Drive and Tasks, with one session per thread in Neon Postgres",
+      },
+      {
+        src: "/portfolio/automation-n8n-workflow.webp",
+        alt: "n8n workflow: a Slack-triggered Claude agent with session storage in Neon Postgres and Gmail, Google Calendar, Google Drive, Slack and Postgres tools",
+      },
+    ],
     tags: ["n8n", "Claude", "MCP", "Slack", "Neon Postgres", "DigitalOcean"],
     // From the n8n exports (Main Workflow, Agent Tools, MCP Tools, Claude CLI), Mar to Jun 2026.
     description: [
@@ -236,7 +286,7 @@ export const portfolio: PortfolioProject[] = [
     title: "TruNorth Realty Group",
     category: "Client Websites",
     label: "SilverSphere client · Nov 2025 to present",
-    media: { kind: "image", src: "/work/trunorth/home.webp", alt: "TruNorth Realty Group homepage" },
+    media: { kind: "image", src: "/portfolio/sites/trunorth-full.webp", alt: "TruNorth Realty Group homepage" },
     tags: ["Eleventy", "Decap CMS", "IDX Broker", "Node / Express", "Prisma", "Postgres"],
     description: [
       "A brand-forward site for a Houston-area brokerage, with MLS search folded in to match the rest of the site. Buyers search every listing without leaving, and their inquiries go straight to the agent.",
@@ -249,7 +299,7 @@ export const portfolio: PortfolioProject[] = [
     title: "DiBella Baking",
     category: "Client Websites",
     label: "SilverSphere client · Jan to Mar 2026",
-    media: { kind: "image", src: "/work/dibella/home.webp", alt: "DiBella Baking storefront" },
+    media: { kind: "image", src: "/portfolio/sites/dibella-full.webp", alt: "DiBella Baking storefront" },
     tags: ["Shopify", "Liquid", "CSS", "WordPress migration"],
     description: [
       "A broken WordPress store rebuilt on Shopify for a fifth-generation Italian baking company, established in 1863, without losing the brand it took a century to build.",
@@ -262,7 +312,7 @@ export const portfolio: PortfolioProject[] = [
     title: "CourseSwap",
     category: "Client Websites",
     label: "SilverSphere · advisor, engineer, designer · Nov 2025 to Feb 2026",
-    media: { kind: "image", src: "/work/courseswap/home.webp", alt: "CourseSwap landing page" },
+    media: { kind: "image", src: "/portfolio/sites/courseswap-full.webp", alt: "CourseSwap landing page" },
     tags: ["HTML", "SCSS", "JavaScript", "Vite", "React", "TypeScript"],
     description: [
       "A launch landing page for an edtech tool that shows students which AP exams and community-college credits actually transfer toward their major, and what that's worth in tuition.",
@@ -275,7 +325,7 @@ export const portfolio: PortfolioProject[] = [
     title: "Jake Bennett Luxury Realty (concept)",
     category: "Client Websites",
     label: "Demo project · May 2025",
-    media: { kind: "image", src: "/work/jake-bennett/home.webp", alt: "Jake Bennett Luxury Realty concept site" },
+    media: { kind: "image", src: "/portfolio/sites/jake-bennett-full.webp", alt: "Jake Bennett Luxury Realty concept site" },
     tags: ["Eleventy", "Nunjucks", "SASS", "JavaScript"],
     description: [
       "A spec build, not a client site: a luxury-realty concept made to show what the high end of a realtor's brand can look like. The agent is invented.",
@@ -301,7 +351,7 @@ export const portfolio: PortfolioProject[] = [
     title: "High Tide Web Designs",
     category: "Client Websites",
     label: "Personal · Mar 2025 to Jan 2026",
-    media: { kind: "image", src: "/work/high-tide/home.webp", alt: "High Tide Web Designs homepage" },
+    media: { kind: "image", src: "/portfolio/sites/high-tide-full.webp", alt: "High Tide Web Designs homepage" },
     tags: ["Eleventy", "Nunjucks", "SASS", "Decap CMS", "Netlify"],
     description: [
       "High Tide Web Designs was my 2025 agency brand: custom-coded sites for small businesses, with a full marketing site, CMS-backed blog and pricing funnel built for myself. In 2026 I rebranded it as Silver Sphere Tech, with a broader full-stack and AI focus.",
@@ -489,6 +539,9 @@ export const portfolio: PortfolioProject[] = [
     label: "Chicken Waffle · Mar 2023 to May 2024",
     featured: 5,
     media: clip("steelcore"),
+    // 0:56 to 1:03 of the AR teaser trailer.
+    featuredMedia: clip("steelcore-wide"),
+    mediaSize: { width: 1280, height: 720 },
     youtube: "CPl52yt6_SI",
     tags: ["Unity", "Meta Presence Platform", "Passthrough", "Meta Avatars"],
     description: [

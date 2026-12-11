@@ -91,7 +91,14 @@ export default function PortfolioBody() {
           <SectionHeading>Featured</SectionHeading>
 
           <div className="mt-12 md:mt-16 flex flex-col gap-16 md:gap-24">
-            {featured.map((p, i) => (
+            {featured.map((p, i) => {
+              // The frame takes the media's own shape, so nothing is letterboxed.
+              // Squarer media is narrowed so it stands no taller than a 16:10 card.
+              const ratio = p.mediaSize ? p.mediaSize.width / p.mediaSize.height : null;
+              const frameStyle = ratio
+                ? { aspectRatio: ratio, width: ratio < 1.4 ? `${(ratio / 1.6) * 100}%` : undefined }
+                : undefined;
+              return (
               <article
                 key={p.slug}
                 data-cat={catId(p.category)}
@@ -104,11 +111,14 @@ export default function PortfolioBody() {
                     type="button"
                     onClick={() => setOpen(p)}
                     aria-label={`Open ${p.title}`}
-                    className="pf-frame pf-frame-lg pf-tilt group relative w-full aspect-[16/10] overflow-hidden"
+                    style={frameStyle}
+                    className={`pf-frame pf-frame-lg pf-tilt group relative mx-auto w-full overflow-hidden ${
+                      ratio ? "" : "aspect-[16/10]"
+                    }`}
                   >
                     <MediaFrame
-                      media={p.media}
-                      fit="contain"
+                      media={p.featuredMedia ?? p.media}
+                      fit={ratio ? "cover" : "contain"}
                       sizes="(min-width: 768px) 56vw, 100vw"
                     />
                   </button>
@@ -141,7 +151,8 @@ export default function PortfolioBody() {
                   </button>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -198,6 +209,8 @@ function ProjectDialog({
     if (!d) return;
     if (project && !d.open) {
       d.showModal();
+      // The dialog element is reused, so start each project at the top.
+      d.scrollTop = 0;
       document.documentElement.style.overflow = "hidden";
     } else if (!project && d.open) {
       d.close();
@@ -234,7 +247,7 @@ function ProjectDialog({
             </button>
           </div>
 
-          <DetailMedia project={project} />
+          <DetailMedia key={project.slug} project={project} />
           {project.caption && (
             <div className="px-5 md:px-7 pt-3">
               <Caption>{project.caption}</Caption>
@@ -329,9 +342,91 @@ function DetailMedia({ project }: { project: PortfolioProject }) {
       </div>
     );
   }
+  if (project.media.kind === "image") {
+    return <DetailImages project={project} main={project.media} />;
+  }
   return (
     <div className="relative aspect-[16/10] bg-black">
       <MediaFrame media={project.media} fit="contain" sizes="1000px" />
+    </div>
+  );
+}
+
+/**
+ * The detail image at its own shape (no bars above or below). With a
+ * `gallery`, arrows step through the extra images in the same frame.
+ */
+function DetailImages({
+  project,
+  main,
+}: {
+  project: PortfolioProject;
+  main: { src: string; alt: string };
+}) {
+  const slides = [main, ...(project.gallery ?? [])];
+  const [index, setIndex] = useState(0);
+  const step = (by: number) => setIndex((i) => (i + by + slides.length) % slides.length);
+
+  if (slides.length === 1 || !project.mediaSize) {
+    // Width and height of 0 with `h-auto` lets the image set its own height.
+    return (
+      <Image
+        src={main.src}
+        alt={main.alt}
+        width={0}
+        height={0}
+        sizes="1000px"
+        className="block h-auto w-full"
+      />
+    );
+  }
+
+  const { width, height } = project.mediaSize;
+  return (
+    <div
+      className="pf-gallery relative bg-black"
+      style={{ aspectRatio: width / height }}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft") step(-1);
+        if (e.key === "ArrowRight") step(1);
+      }}
+    >
+      {slides.map((s, i) => (
+        <Image
+          key={s.src}
+          src={s.src}
+          alt={s.alt}
+          fill
+          sizes="1000px"
+          aria-hidden={i !== index}
+          className={`object-cover transition-opacity duration-300 ${
+            i === index ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
+      <button
+        type="button"
+        onClick={() => step(-1)}
+        aria-label="Previous image"
+        className="pf-gallery-btn left-3"
+      >
+        <svg aria-hidden width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9 2.5 4.5 7 9 11.5" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        onClick={() => step(1)}
+        aria-label="Next image"
+        className="pf-gallery-btn right-3"
+      >
+        <svg aria-hidden width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 2.5 9.5 7 5 11.5" />
+        </svg>
+      </button>
+      <span className="pf-gallery-count" aria-live="polite">
+        {index + 1} / {slides.length}
+      </span>
     </div>
   );
 }

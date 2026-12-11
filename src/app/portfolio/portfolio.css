@@ -110,6 +110,42 @@
   transition: border-color 0.3s, translate 0.3s, transform 0.25s ease-out;
 }
 .pf-frame-lg { border-radius: var(--r-lg); }
+
+/* Arrows and counter over the detail-view image gallery. Kept quiet: small
+   translucent chevrons that firm up when the image is hovered or focused. */
+.pf-gallery-btn {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.35);
+  color: #fff;
+  opacity: 0.45;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: opacity 0.2s, background 0.2s;
+}
+.pf-gallery:hover .pf-gallery-btn { opacity: 0.8; }
+.pf-gallery-btn:hover,
+.pf-gallery-btn:focus-visible { opacity: 1; background: rgb(0 0 0 / 0.6); }
+.pf-gallery-count {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  translate: -50% 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.35);
+  color: rgb(255 255 255 / 0.8);
+  font-family: var(--body-font);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
 .group:hover > .pf-frame,
 .pf-frame.group:hover { border-color: var(--pop); }
 
